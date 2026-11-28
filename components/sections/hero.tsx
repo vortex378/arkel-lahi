@@ -110,7 +110,7 @@ export function Hero() {
               </div>
               <a
                 href="#certifications"
-                className="flex items-center gap-2 px-4 py-2 rounded-full bg-white text-primary font-semibold shadow-lg text-sm hover:bg-white/90 transition-colors"
+                className="flex items-center gap-2 px-4 py-2 rounded-full bg-white text-gray-900 font-semibold shadow-lg text-sm hover:bg-white/90 transition-colors"
               >
                 <Sparkles className="h-4 w-4" />
                 <span>View Certifications</span>
