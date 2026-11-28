@@ -6,7 +6,7 @@ Personal website of Arkel Lahi: full-stack software engineer, Microsoft Certifie
 
 ## Pages
 
-- **Home**: WebGL light-field hero, stack marquee, pinned horizontal project gallery, capabilities, holographic certificate cards
+- **Home**: interactive 3D globe hero (arcs from Tirana), stack marquee, pinned horizontal project gallery, capabilities, holographic certificate cards
 - **Work**: filterable project grid and a case study per project (the preview morphs in from the card)
 - **About**: bio, military service, the National Cybersecurity Marathon 2025 award (SimSpace), timeline, toolkit
 - **Credentials**: Microsoft, HackerRank and Udemy certificates, each linked to the issuer's verification page
@@ -15,9 +15,9 @@ Personal website of Arkel Lahi: full-stack software engineer, Microsoft Certifie
 
 ## Stack
 
-Next.js 16 (App Router, Cache Components, View Transitions), TypeScript, Tailwind CSS 4, GSAP (ScrollTrigger, SplitText, Flip, ScrambleText), Lenis, raw WebGL, Mona Sans and Geist Mono (self-hosted). Deployed on Vercel.
+Next.js 16 (App Router, Cache Components, View Transitions), TypeScript, Tailwind CSS 4, GSAP (ScrollTrigger, SplitText, Flip, ScrambleText), Lenis, three.js, Mona Sans and Geist Mono (self-hosted). Deployed on Vercel.
 
-Motion respects `prefers-reduced-motion`: the shader renders one still frame, text appears without animation and the custom cursor is disabled.
+Motion respects `prefers-reduced-motion`: the globe renders one still frame (and can still be dragged) and text appears without animation. The system cursor is used everywhere.
 
 ## Editing content
 
