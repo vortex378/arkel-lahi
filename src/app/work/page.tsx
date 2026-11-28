@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
-import { PageIntro } from "@/components/page-intro"
-import { ProjectList } from "@/components/project-list"
+import { Page } from "@/components/page"
+import { PageHero } from "@/components/page-hero"
+import { WorkGrid } from "@/components/work-grid"
 import { person, projects } from "@/content/site"
 
 export const metadata: Metadata = {
@@ -12,25 +13,21 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
   return (
-    <>
-      <PageIntro
-        seed={31}
-        legend="Live demos and public code"
-        title="Work"
-        lead={<>Each project has a live demo or preview and its full source on GitHub. Where a demo simplifies the backend, the case study says so.</>}
+    <Page>
+      <PageHero
+        kicker="Work"
+        title="Things I've built and shipped."
+        lead="Every project has a live demo or preview and its full source on GitHub. Where a demo simplifies the backend, the case study says so."
       />
-      <section className="shell pb-20" aria-label="Projects">
-        <ProjectList items={projects} />
-      </section>
-      <section className="shell pb-28">
-        <p className="measure text-ink-soft">
+      <section className="shell pb-24 md:pb-32" aria-label="Projects">
+        <WorkGrid projects={projects} />
+        <p data-reveal className="mt-16 text-mist">
           More on GitHub, including SlotRent, Vitrina, RentSpace and TableGo:{" "}
-          <a href={person.github} target="_blank" rel="noopener noreferrer" className="link-map font-[600]">
+          <a href={person.github} target="_blank" rel="noopener noreferrer" className="link-glow font-[600] text-ink">
             github.com/vortex378
           </a>
-          .
         </p>
       </section>
-    </>
+    </Page>
   )
 }

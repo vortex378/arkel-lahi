@@ -67,8 +67,7 @@ export function ContactForm() {
     setSentVia(via)
   }
 
-  const field =
-    "mt-2 w-full rounded-xl border-[1.5px] border-contour bg-paper px-4 py-3.5 text-lg text-ink placeholder:text-ink-soft/60 transition-colors focus:border-ink focus:outline-none aria-[invalid=true]:border-signal-deep"
+  const field = "field"
 
   return (
     <form
@@ -80,17 +79,17 @@ export function ContactForm() {
       className="space-y-7"
       aria-describedby={`${id}-how`}
     >
-      <p id={`${id}-how`} className="text-ink-soft">
+      <p id={`${id}-how`} className="text-mist">
         This opens your email app or WhatsApp with your message ready to send.
       </p>
 
       <fieldset>
-        <legend className="type-label text-ink-soft">What&apos;s it about?</legend>
+        <legend className="text-[0.9rem] font-[600] text-mist">What&apos;s it about?</legend>
         <div className="mt-3 flex flex-wrap gap-2">
           {reasons.map((r) => (
             <label
               key={r.value}
-              className="cursor-pointer rounded-full border-[1.5px] border-contour px-4 py-2.5 font-[560] transition-colors has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-paper has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-signal"
+              className="cursor-pointer rounded-full border border-[rgb(140_165_255/0.22)] bg-[rgb(255_255_255/0.03)] px-4 py-2.5 font-[560] text-mist transition-all duration-500 ease-[var(--ease-out-expo)] hover:border-[rgb(88_230_255/0.5)] hover:text-white has-[:checked]:border-transparent has-[:checked]:bg-white has-[:checked]:text-void has-[:checked]:shadow-[0_0_30px_-4px_rgb(255_255_255/0.55)] has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-cyan"
             >
               <input
                 type="radio"
@@ -108,7 +107,7 @@ export function ContactForm() {
 
       <div className="grid gap-7 sm:grid-cols-2">
         <div>
-          <label htmlFor={`${id}-name`} className="type-label text-ink-soft">
+          <label htmlFor={`${id}-name`} className="text-[0.9rem] font-[600] text-mist">
             Your name
           </label>
           <input
@@ -121,13 +120,13 @@ export function ContactForm() {
             aria-describedby={errors.name ? `${id}-name-err` : undefined}
           />
           {errors.name && (
-            <p id={`${id}-name-err`} className="mt-2 text-[0.95rem] font-[560] text-signal-deep">
+            <p id={`${id}-name-err`} className="mt-2 text-[0.92rem] font-[560] text-[#ffb08f]">
               {errors.name}
             </p>
           )}
         </div>
         <div>
-          <label htmlFor={`${id}-email`} className="type-label text-ink-soft">
+          <label htmlFor={`${id}-email`} className="text-[0.9rem] font-[600] text-mist">
             Your email
           </label>
           <input
@@ -142,7 +141,7 @@ export function ContactForm() {
             aria-describedby={errors.email ? `${id}-email-err` : undefined}
           />
           {errors.email && (
-            <p id={`${id}-email-err`} className="mt-2 text-[0.95rem] font-[560] text-signal-deep">
+            <p id={`${id}-email-err`} className="mt-2 text-[0.92rem] font-[560] text-[#ffb08f]">
               {errors.email}
             </p>
           )}
@@ -150,14 +149,14 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor={`${id}-org`} className="type-label text-ink-soft">
+        <label htmlFor={`${id}-org`} className="text-[0.9rem] font-[600] text-mist">
           Company or business <span className="font-[450]">(optional)</span>
         </label>
         <input id={`${id}-org`} className={field} value={org} onChange={(e) => setOrg(e.target.value)} autoComplete="organization" />
       </div>
 
       <div>
-        <label htmlFor={`${id}-message`} className="type-label text-ink-soft">
+        <label htmlFor={`${id}-message`} className="text-[0.9rem] font-[600] text-mist">
           {reason === "hire" ? "The role and what you're looking for" : reason === "project" ? "Your business and what the site should do" : "Your message"}
         </label>
         <textarea
@@ -171,22 +170,22 @@ export function ContactForm() {
           data-lenis-prevent
         />
         {errors.message && (
-          <p id={`${id}-message-err`} className="mt-2 text-[0.95rem] font-[560] text-signal-deep">
+          <p id={`${id}-message-err`} className="mt-2 text-[0.92rem] font-[560] text-[#ffb08f]">
             {errors.message}
           </p>
         )}
       </div>
 
       <div className="flex flex-wrap gap-3">
-        <button type="submit" className="btn-signal cursor-pointer">
+        <button type="submit" data-magnetic="0.2" className="btn-primary cursor-pointer">
           Send by email
         </button>
-        <button type="button" className="btn-line cursor-pointer" onClick={() => send("whatsapp")}>
+        <button type="button" data-magnetic="0.15" className="btn-ghost cursor-pointer" onClick={() => send("whatsapp")}>
           Send on WhatsApp
         </button>
       </div>
 
-      <p role="status" aria-live="polite" className="min-h-6 font-[560]">
+      <p role="status" aria-live="polite" className="min-h-6 font-[560] text-live">
         {sentVia === "email" && "Your email app should be open with the message ready. If nothing happened, write to me at " + person.email + "."}
         {sentVia === "whatsapp" && "WhatsApp opened in a new tab with your message ready to send."}
       </p>

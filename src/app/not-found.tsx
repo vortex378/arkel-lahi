@@ -1,20 +1,20 @@
 import Link from "next/link"
-import { PageIntro } from "@/components/page-intro"
+import { PageHero } from "@/components/page-hero"
 
 export default function NotFound() {
   return (
-    <PageIntro seed={404} legend="Off the map" title="Page not found" lead={<>That page doesn&apos;t exist or has moved. Pick a direction:</>}>
-      <div className="mt-8 flex flex-wrap gap-3">
-        <Link href="/" className="btn-signal">
+    <PageHero kicker="Error 404" title="This page drifted off the map." lead="It doesn't exist or has moved. Here's where you can go instead:" tone="violet">
+      <div data-reveal className="mt-10 flex flex-wrap gap-4">
+        <Link href="/" className="btn-primary">
           Go to home
         </Link>
-        <Link href="/work" className="btn-line">
+        <Link href="/work" className="btn-ghost">
           See my work
         </Link>
-        <Link href="/contact" className="btn-line">
+        <Link href="/contact" className="btn-ghost">
           Contact me
         </Link>
       </div>
-    </PageIntro>
+    </PageHero>
   )
 }

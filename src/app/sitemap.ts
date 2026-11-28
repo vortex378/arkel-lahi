@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next"
 import { person, projects } from "@/content/site"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["", "/service", "/credentials", "/work", "/studio", "/contact"]
+  const pages = ["", "/work", "/about", "/credentials", "/studio", "/contact"]
   return [
     ...pages.map((path) => ({
       url: `${person.site}${path}`,
