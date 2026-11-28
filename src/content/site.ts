@@ -1,0 +1,443 @@
+// All site copy lives here. Rule for every line: a recruiter or client must be
+// able to check it — a credential page, a live project, public code, or an
+// official results page.
+
+export const person = {
+  name: "Arkel Lahi",
+  rank: "Second Lieutenant",
+  specialization: "Cyber, Networks and AI Intelligence",
+  role: "Full-stack developer",
+  location: "Tirana, Albania",
+  coordinates: "41.3275° N, 19.8187° E",
+  email: "arkellahi82@gmail.com",
+  whatsappNumber: "355697807864",
+  whatsappDisplay: "+355 69 780 7864",
+  linkedin: "https://www.linkedin.com/in/arkel-lahi",
+  github: "https://github.com/vortex378",
+  githubAlt: "https://github.com/silivex",
+  githubLegacy: "https://github.com/arkellahi82-tech",
+  instagramStudio: "https://www.instagram.com/bluegrid_al",
+  // The apex domain redirects here, so this is the canonical address.
+  site: "https://www.arkellahi.com",
+} as const
+
+export const whatsappLink = (text: string) =>
+  `https://wa.me/${person.whatsappNumber}?text=${encodeURIComponent(text)}`
+
+export const transcriptUrl = "https://learn.microsoft.com/en-us/users/arkellahi-2802/transcript/vn99ki9ryn38xye"
+
+export type Certification = {
+  name: string
+  issuer: "Microsoft" | "HackerRank" | "Udemy"
+  exam?: string
+  issued: string
+  expires?: string
+  credentialId?: string
+  verifyUrl: string
+  skills: string[]
+}
+
+export const microsoftCerts: Certification[] = [
+  {
+    name: "Azure AI Cloud Developer Associate",
+    issuer: "Microsoft",
+    exam: "AI-200",
+    issued: "September 14, 2026",
+    expires: "September 14, 2027",
+    credentialId: "22FFCBC8D0A4E937",
+    verifyUrl:
+      "https://learn.microsoft.com/api/credentials/share/en-us/ArkelLahi-2802/22FFCBC8D0A4E937?sharingId=148EDE65C2B05920",
+    skills: [
+      "Containerized solutions on Azure",
+      "AI solutions with Azure data services",
+      "Connecting to and consuming Azure services",
+      "Securing, monitoring and troubleshooting",
+    ],
+  },
+  {
+    name: "Azure AI Apps and Agents Developer Associate",
+    issuer: "Microsoft",
+    exam: "AI-103",
+    issued: "September 21, 2026",
+    expires: "September 21, 2027",
+    credentialId: "B40900221697D1E",
+    verifyUrl:
+      "https://learn.microsoft.com/api/credentials/share/en-us/ArkelLahi-2802/B40900221697D1E?sharingId=148EDE65C2B05920",
+    skills: [
+      "Planning and managing Azure AI solutions",
+      "Generative AI and agentic solutions",
+      "Computer vision",
+      "Text analysis and information extraction",
+    ],
+  },
+]
+
+export const otherCerts: Certification[] = [
+  {
+    name: "Software Engineer",
+    issuer: "HackerRank",
+    issued: "May 2026",
+    credentialId: "5450E4A1F617",
+    verifyUrl: "https://www.hackerrank.com/certificates/5450e4a1f617",
+    skills: ["Role certificate", "SQL", "REST APIs"],
+  },
+  {
+    name: "Frontend Developer (React)",
+    issuer: "HackerRank",
+    issued: "May 2026",
+    credentialId: "FB6BF266E559",
+    verifyUrl: "https://www.hackerrank.com/certificates/fb6bf266e559",
+    skills: ["Role certificate", "React", "CSS", "JavaScript"],
+  },
+  {
+    name: "SQL (Advanced)",
+    issuer: "HackerRank",
+    issued: "May 2026",
+    credentialId: "CB212E193142",
+    verifyUrl: "https://www.hackerrank.com/certificates/cb212e193142",
+    skills: ["Skill certificate"],
+  },
+  {
+    name: "SQL (Intermediate)",
+    issuer: "HackerRank",
+    issued: "May 2026",
+    credentialId: "CB63A7E9E103",
+    verifyUrl: "https://www.hackerrank.com/certificates/cb63a7e9e103",
+    skills: ["Skill certificate"],
+  },
+  {
+    name: "Node.js (Intermediate)",
+    issuer: "HackerRank",
+    issued: "May 2026",
+    credentialId: "918F662C04C2",
+    verifyUrl: "https://www.hackerrank.com/certificates/918f662c04c2",
+    skills: ["Skill certificate"],
+  },
+  {
+    name: "JavaScript (Intermediate)",
+    issuer: "HackerRank",
+    issued: "May 2026",
+    credentialId: "8921B8D30F5F",
+    verifyUrl: "https://www.hackerrank.com/certificates/8921b8d30f5f",
+    skills: ["Skill certificate"],
+  },
+  {
+    name: "Angular (Intermediate)",
+    issuer: "HackerRank",
+    issued: "May 2026",
+    credentialId: "99E6F691D5DD",
+    verifyUrl: "https://www.hackerrank.com/certificates/99e6f691d5dd",
+    skills: ["Skill certificate"],
+  },
+  {
+    name: "C#",
+    issuer: "Udemy",
+    issued: "April 2025",
+    credentialId: "UC-8f6ffa05-daff-4536-bb07-dda522257225",
+    verifyUrl: "https://www.udemy.com/certificate/UC-8f6ffa05-daff-4536-bb07-dda522257225/",
+    skills: ["Course certificate"],
+  },
+]
+
+export const award = {
+  title: "3rd place, National Cybersecurity Marathon 2025",
+  category: "Student category",
+  detail:
+    "Competed individually in the on-site final on the SimSpace cyber range, representing the Armed Forces Academy (AFA). The marathon was organized by Albania's National Cyber Security Authority (AKSK) with support from the U.S. Department of State.",
+  date: "December 2025",
+  sources: [
+    {
+      label: "Official results (AKSK)",
+      href: "https://aksk.gov.al/en/the-national-cybersecurity-marathon-2025-concludes/",
+    },
+    {
+      label: "Final on the SimSpace platform",
+      href: "https://epoka.edu.al/en/MTExMTI=/news/2026-01-05-epoka-university-students-participate-in-national-cybersecurity-marathon-2025",
+    },
+  ],
+}
+
+export type ProjectCategory = "Product" | "Backend" | "Security" | "Client"
+
+export type Project = {
+  slug: string
+  name: string
+  kind: string
+  category: ProjectCategory
+  accent: string
+  summary: string
+  stack: string[]
+  highlights: string[]
+  honestNote?: string
+  live?: { label: string; href: string }
+  code: string
+}
+
+export const projects: Project[] = [
+  {
+    slug: "floorline",
+    name: "Floorline",
+    kind: "Real-estate pre-sales platform",
+    category: "Product",
+    accent: "#4C8DFF",
+    summary:
+      "Buyers pick an apartment floor by floor on a live, clickable building. The sales team runs reservations, pricing and leads from a back office, and every status change shows up on the public site instantly.",
+    stack: ["Next.js 16", "TypeScript", "GSAP", "Zod", "Playwright"],
+    highlights: [
+      "Building → floor → unit picker with filters stored in the URL, so a filtered view can be shared as a link",
+      "Prerendered unit pages with floor plans, €/m², similar homes, print styles and JSON-LD, in English, Albanian and Italian",
+      "Sales office with a dashboard, a unit state machine, bulk price changes with a diff preview and a leads kanban with CSV export",
+      "Business rules written as pure, unit-tested functions; two agents reserving the same unit — exactly one wins, and a test proves it",
+      "Roles enforced in the domain layer: an agent can't change prices or undo a sale",
+    ],
+    honestNote:
+      "Demo build: a browser-side sandbox stands in for the backend, so each visitor gets their own copy of the data.",
+    live: { label: "Open the live demo", href: "https://floorline-liart.vercel.app" },
+    code: "https://github.com/vortex378/floorline",
+  },
+  {
+    slug: "afa-bank",
+    name: "AFA BANK",
+    kind: "Cybersecurity training platform",
+    category: "Security",
+    accent: "#FF7A45",
+    summary:
+      "A multiplayer training platform built around a virtual bank. Students join Red or Blue teams, work inside a simulated banking system, investigate an incident with correlated evidence and submit reports that an instructor judges.",
+    stack: ["React 19", "TypeScript", "Cloudflare Workers", "Cloudflare D1", "Three.js", "Vitest", "Playwright"],
+    highlights: [
+      "Ledger stores money as integer minor units; debit and credit run in one atomic batch, and idempotency keys stop duplicate transfers",
+      "Salted PBKDF2 passwords, hashed short-lived sessions, rate limiting, same-origin checks, parameterized SQL and CSP headers",
+      "Game flow from lobby to verdict that ordinary bank APIs cannot bypass; case answers live in a private vault, never in the repo",
+      "Two playable phases, including a supervised payment-authorization lab",
+      "Bilingual interface (Albanian and English) with reduced-motion fallbacks for the 3D scene",
+    ],
+    honestNote: "For education only: no real money, payment network or bank integration.",
+    live: { label: "Open the live app", href: "https://afa-bank-next.cobra-public-community.workers.dev" },
+    code: "https://github.com/vortex378/afa-bank",
+  },
+  {
+    slug: "workforceos",
+    name: "WorkforceOS",
+    kind: "Timesheets and approvals",
+    category: "Product",
+    accent: "#58E6FF",
+    summary:
+      "Employees create and submit time entries; managers approve or reject them. Server-side role checks, transactional state changes and an audit trail keep every decision accountable.",
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Vercel"],
+    highlights: [
+      "Role checks on the server, not just hidden buttons",
+      "Transactional state changes backed by database constraints",
+      "Full audit history of every approval and rejection",
+      "Each visitor gets a private demo workspace with synthetic records and a role switcher",
+      "Unit tests and CI",
+    ],
+    live: { label: "Open the live app", href: "https://workforceos-sigma.vercel.app" },
+    code: "https://github.com/vortex378/workforceos",
+  },
+  {
+    slug: "dispatchly",
+    name: "Dispatchly",
+    kind: "Field service dispatch",
+    category: "Backend",
+    accent: "#8B6CFF",
+    summary:
+      "A scheduling and dispatch dashboard: create jobs, assign technicians, block overlapping assignments and move work through a status workflow.",
+    stack: [".NET 10", "ASP.NET Core", "EF Core", "React", "TypeScript", "xUnit"],
+    highlights: [
+      "Minimal APIs with EF Core, SQLite locally and a SQL Server provider for cloud",
+      "Assignments are rejected when they overlap another job for the same technician",
+      "xUnit tests cover the scheduling and status rules",
+      "Docker image for the API",
+    ],
+    honestNote: "The public preview runs in browser demo mode; the database-backed .NET API runs locally.",
+    live: { label: "Open the preview", href: "https://vortex378.github.io/dispatchly/" },
+    code: "https://github.com/vortex378/dispatchly",
+  },
+  {
+    slug: "routepulse",
+    name: "RoutePulse",
+    kind: "Event-driven shipment tracking",
+    category: "Backend",
+    accent: "#3CE38A",
+    summary:
+      "A shipment operations pipeline: a Go API writes scans to a transactional outbox, a publisher sends them to Kafka keyed by shipment, and a worker updates the projection while handling retries, duplicates and out-of-order events.",
+    stack: ["Go", "Apache Kafka", "PostgreSQL", "React", "TypeScript", "Docker Compose"],
+    highlights: [
+      "Transactional outbox so no scan is lost between the database and Kafka",
+      "Event IDs and sequence numbers handle duplicates and stale scans",
+      "Go tests and GitHub Actions for backend and frontend",
+    ],
+    honestNote: "The public preview simulates events in the browser; the Go, Kafka and PostgreSQL pipeline runs with Docker Compose.",
+    live: { label: "Open the preview", href: "https://vortex378.github.io/routepulse/" },
+    code: "https://github.com/vortex378/routepulse",
+  },
+  {
+    slug: "albanian-tours-hub",
+    name: "Albanian Tours Hub",
+    kind: "Live client website",
+    category: "Client",
+    accent: "#FFC24B",
+    summary:
+      "A multilingual tour website for a real client, with detailed itineraries, travel guides and booking planned through WhatsApp.",
+    stack: ["Next.js", "TypeScript", "i18n", "SEO"],
+    highlights: [
+      "English, Albanian, German and French pages with localized search metadata",
+      "Nine detailed tour itineraries and travel guides",
+      "Responsive design and WhatsApp booking",
+    ],
+    live: { label: "Visit the live site", href: "https://albaniatours-hub.com/en" },
+    code: "https://github.com/vortex378/albania-travel-agency",
+  },
+]
+
+export const studio = {
+  name: "BlueGrid",
+  instagramHandle: "@bluegrid_al",
+  offers: [
+    {
+      title: "Business websites",
+      body: "Fast, mobile-first sites that explain what you do and make it easy to contact you — in Albanian, English or both.",
+    },
+    {
+      title: "Booking and ordering",
+      body: "Let customers book a slot, request a tour or place an order online, with WhatsApp built in where your customers already are.",
+    },
+    {
+      title: "Online stores",
+      body: "Product pages, checkout and a simple way to manage what you sell.",
+    },
+    {
+      title: "AI features",
+      body: "Add an assistant that answers from your own documents, or automate repetitive work — built on Microsoft Azure AI.",
+    },
+  ],
+  process: [
+    { title: "Talk", body: "A short call or WhatsApp chat about your business, your customers and what the site must do." },
+    { title: "Plan", body: "A written scope with pages, features, price and delivery date before any work starts." },
+    { title: "Build", body: "You see progress on a private preview link and give feedback as it takes shape." },
+    { title: "Launch", body: "Your domain, analytics and search setup, plus a handover so you can update the basics yourself." },
+  ],
+  clients: [
+    { name: "Albanian Tours Hub", note: "Multilingual tour booking", href: "https://albaniatours-hub.com/en" },
+    { name: "Lujon Flowers", note: "Bilingual florist website", href: "https://joniz.vercel.app" },
+    { name: "Geni Manuka", note: "Online honey store", href: "https://manuka-albania-xi.vercel.app" },
+  ],
+}
+
+export const skills = [
+  { group: "Languages", items: ["TypeScript", "JavaScript", "C#", "SQL", "Python", "Go"] },
+  { group: "Web and APIs", items: ["Next.js", "React", "Node.js", "NestJS", "ASP.NET Core", "EF Core"] },
+  { group: "AI and cloud", items: ["Microsoft Azure", "Microsoft Foundry", "AI agents", "Vercel", "Cloudflare Workers", "Docker"] },
+  { group: "Data", items: ["PostgreSQL", "Supabase", "SQL Server", "SQLite", "Kafka"] },
+  { group: "Quality", items: ["Playwright", "Vitest", "xUnit", "pytest", "GitHub Actions"] },
+]
+
+export const nav = [
+  { href: "/work", label: "Work" },
+  { href: "/about", label: "About" },
+  { href: "/credentials", label: "Credentials" },
+  { href: "/studio", label: "Studio" },
+  { href: "/contact", label: "Contact" },
+] as const
+
+export const stackMarquee = [
+  "Next.js",
+  "React",
+  "TypeScript",
+  "Node.js",
+  "NestJS",
+  ".NET",
+  "ASP.NET Core",
+  "PostgreSQL",
+  "Supabase",
+  "Microsoft Azure",
+  "Azure AI",
+  "Go",
+  "Kafka",
+  "Docker",
+  "Cloudflare Workers",
+  "Playwright",
+  "GSAP",
+  "Tailwind CSS",
+]
+
+export const capabilities = [
+  {
+    title: "Full-stack products",
+    body: "Web apps with real business rules: roles, approvals, booking, payments and audit trails, from the database to the last pixel.",
+  },
+  {
+    title: "AI features on Azure",
+    body: "Assistants that answer from your own documents, agents that automate busywork, built and deployed on Microsoft Azure.",
+  },
+  {
+    title: "Secure by default",
+    body: "Hashed sessions, rate limiting, parameterized SQL and strict headers are the starting point, not an afterthought.",
+  },
+  {
+    title: "Tested and shipped",
+    body: "Unit and end-to-end tests, CI on every push and preview deploys, so changes reach production safely.",
+  },
+]
+
+export const about = {
+  intro:
+    "I'm a full-stack software engineer from Tirana. I build fast, secure web apps and AI features with Next.js, TypeScript, .NET and PostgreSQL, and I'm Microsoft Certified in Azure AI.",
+  paragraphs: [
+    "I care about the parts users never see as much as the parts they do: business rules that can't be bypassed, data that stays consistent when two people click at once, and interfaces that feel quick on a cheap phone.",
+    "I also serve as a Second Lieutenant in the Albanian Armed Forces, specializing in cyber, networks and AI intelligence. That training shapes how I build: assume something will go wrong, and design so it fails safely.",
+    "Outside of service I run BlueGrid, a small studio building websites for local businesses, and I'm open to full-time engineering roles, remote or in Tirana.",
+  ],
+}
+
+export const service = {
+  rank: "Second Lieutenant",
+  force: "Albanian Armed Forces",
+  academy: "Armed Forces Academy (AFA)",
+  specialization: [
+    {
+      title: "Cyber",
+      body: "Defensive security and incident investigation, and the secure-by-default habits that carry into every system I build.",
+    },
+    {
+      title: "Networks",
+      body: "How systems connect, where they break, and how to keep services reliable when data arrives late, twice or out of order.",
+    },
+    {
+      title: "AI intelligence",
+      body: "Turning data into decisions with AI, backed by two Microsoft certifications in Azure AI apps, agents and cloud solutions.",
+    },
+  ],
+}
+
+// Milestones with dates that can be checked.
+export const timeline = [
+  {
+    date: "December 2025",
+    title: "3rd place, National Cybersecurity Marathon",
+    body: "Student category, final round on the SimSpace cyber range, representing the Armed Forces Academy.",
+    href: "https://aksk.gov.al/en/the-national-cybersecurity-marathon-2025-concludes/",
+  },
+  {
+    date: "January – March 2026",
+    title: "Software Engineer, Filtonhayes Digital",
+    body: "Part-time and remote: backend work on a fintech product with Node.js and NestJS.",
+  },
+  {
+    date: "May 2026",
+    title: "Seven HackerRank certificates",
+    body: "Including the Software Engineer and Frontend Developer (React) role certificates and SQL (Advanced).",
+    href: "https://www.hackerrank.com/certificates/5450e4a1f617",
+  },
+  {
+    date: "September 2026",
+    title: "Microsoft Certified, twice",
+    body: "Azure AI Cloud Developer Associate (AI-200) and Azure AI Apps and Agents Developer Associate (AI-103).",
+    href: "https://learn.microsoft.com/en-us/users/arkellahi-2802/transcript/vn99ki9ryn38xye",
+  },
+  {
+    date: "Now",
+    title: "Open to full-time roles",
+    body: "Building products, running BlueGrid and looking for an engineering team to join.",
+  },
+]
