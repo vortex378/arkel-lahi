@@ -179,7 +179,7 @@ html.lenis body {
     background-position: center top;
     mask-image: radial-gradient(ellipse 60% 55% at 50% 72%, #000 15%, transparent 78%);
   }
-  @media (min-width: 1024px) {
+  @media (min-width: 43.75rem) {
     .hero-grid {
       mask-image: radial-gradient(ellipse 48% 62% at 72% 48%, #000 15%, transparent 80%);
     }

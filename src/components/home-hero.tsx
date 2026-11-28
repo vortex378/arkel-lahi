@@ -12,7 +12,7 @@ export function HomeHero() {
         <div className="absolute inset-x-0 bottom-0 h-48 bg-[linear-gradient(to_bottom,transparent,#03050c)]" />
       </div>
 
-      <div className="shell grid items-center gap-y-6 pb-14 pt-32 sm:pt-36 lg:min-h-[100svh] lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-x-8 lg:pb-20 lg:pt-28">
+      <div className="shell grid items-center gap-y-6 pb-14 pt-32 sm:pt-36 min-[43.75rem]:min-h-[100svh] min-[43.75rem]:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] min-[43.75rem]:gap-x-8 min-[43.75rem]:pb-20 min-[43.75rem]:pt-28">
         <div className="relative z-10 min-w-0">
           <Link
             href="/contact#hire"
@@ -21,7 +21,7 @@ export function HomeHero() {
           >
             <span className="h-2.5 w-2.5 rounded-full bg-live animate-pulse-live" />
             <span>
-              Available for full-time roles<span className="hidden sm:inline">, remote or in Tirana</span>
+              Available for full-time roles<span className="hidden sm:inline min-[43.75rem]:hidden lg:inline">, remote or in Tirana</span>
             </span>
             <span className="text-cyan transition-transform duration-500 group-hover:translate-x-1" aria-hidden="true">
               ›
@@ -32,7 +32,7 @@ export function HomeHero() {
             id="hero-title"
             data-split="now"
             data-delay="0.15"
-            className="display lit mt-8 max-w-[11ch] text-[clamp(2.9rem,11.5vw,5.6rem)] lg:text-[clamp(3.4rem,5.7vw,6.1rem)]"
+            className="display lit mt-8 max-w-[11ch] text-[clamp(2.9rem,11.5vw,5.6rem)] min-[43.75rem]:text-[clamp(2.9rem,8.2vw,4.6rem)] lg:text-[clamp(3.4rem,5.7vw,6.1rem)]"
           >
             Full-stack software engineer.
           </h1>
@@ -66,8 +66,8 @@ export function HomeHero() {
           </Link>
         </div>
 
-        <div className="relative mx-auto aspect-square w-full max-w-[34rem] lg:max-w-none">
-          <Globe className="absolute left-1/2 top-1/2 aspect-square w-[122%] -translate-x-1/2 -translate-y-1/2 lg:w-[min(132%,88svh)]" />
+        <div className="relative mx-auto aspect-square w-full max-w-[34rem] min-[43.75rem]:max-w-none">
+          <Globe className="absolute left-1/2 top-1/2 aspect-square w-[122%] -translate-x-1/2 -translate-y-1/2 min-[43.75rem]:w-[min(132%,88svh)]" />
         </div>
       </div>
 

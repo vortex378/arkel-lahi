@@ -18,7 +18,7 @@ import {
   Vector3,
   WebGLRenderer,
 } from "three"
-import { GLOBE_LAND, GLOBE_POINTS } from "@/lib/globe-land"
+import { GLOBE_MASKS } from "@/lib/globe-land"
 
 type City = { lat: number; lng: number }
 
@@ -44,13 +44,13 @@ function toVec({ lat, lng }: City) {
   return new Vector3(Math.cos(la) * Math.cos(lo), Math.sin(la), -Math.cos(la) * Math.sin(lo))
 }
 
-function landPositions() {
-  const bits = atob(GLOBE_LAND)
+function landPositions(points: number, land: string) {
+  const bits = atob(land)
   const golden = Math.PI * (3 - Math.sqrt(5))
   const out: number[] = []
-  for (let i = 0; i < GLOBE_POINTS; i++) {
+  for (let i = 0; i < points; i++) {
     if (!(bits.charCodeAt(i >> 3) & (1 << (i & 7)))) continue
-    const y = 1 - ((i + 0.5) * 2) / GLOBE_POINTS
+    const y = 1 - ((i + 0.5) * 2) / points
     const r = Math.sqrt(1 - y * y)
     const phi = i * golden
     out.push(Math.cos(phi) * r, y, Math.sin(phi) * r)
@@ -211,8 +211,6 @@ export function mountGlobe({ el, canvas, label, onReady, onInteract }: Options) 
 
   const home = toVec(HOME)
 
-  const dotGeo = new BufferGeometry()
-  dotGeo.setAttribute("position", new BufferAttribute(landPositions(), 3))
   const dotMat = new ShaderMaterial({
     vertexShader: DOT_VERT,
     fragmentShader: DOT_FRAG,
@@ -221,7 +219,26 @@ export function mountGlobe({ el, canvas, label, onReady, onInteract }: Options) 
     depthWrite: false,
     blending: AdditiveBlending,
   })
-  globe.add(new Points(dotGeo, dotMat))
+  const dots = new Points(new BufferGeometry(), dotMat)
+  globe.add(dots)
+
+  // Keep roughly 4.6 CSS px between dots whatever the rendered size: a dense
+  // grid at a small size aliases into moiré bands.
+  let mask = -1
+  const fitDots = (size: number) => {
+    const r = size * 0.36
+    const want = (4 * Math.PI * r * r) / (4.6 * 4.6)
+    let next = GLOBE_MASKS.findIndex((m) => m.points >= want * 0.8)
+    if (next === -1) next = GLOBE_MASKS.length - 1
+    const { points, land } = GLOBE_MASKS[next]
+    dotMat.uniforms.uSize.value = Math.min(3.4, Math.max(1.4, 0.62 * Math.sqrt((4 * Math.PI) / points) * r))
+    if (next === mask) return
+    mask = next
+    const geo = new BufferGeometry()
+    geo.setAttribute("position", new BufferAttribute(landPositions(points, land), 3))
+    dots.geometry.dispose()
+    dots.geometry = geo
+  }
 
   const atmos = new Mesh(
     sphere,
@@ -379,7 +396,7 @@ export function mountGlobe({ el, canvas, label, onReady, onInteract }: Options) 
     renderer.setSize(width, height, false)
     camera.aspect = width / height
     camera.updateProjectionMatrix()
-    dotMat.uniforms.uSize.value = Math.max(1.2, Math.min(width, height) * 0.004)
+    fitDots(Math.min(width, height))
     if (reduce) requestAnimationFrame(frame)
   }
   const ro = new ResizeObserver(resize)
