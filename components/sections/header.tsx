@@ -53,7 +53,7 @@ export function Header() {
                   <div className="text-lg font-bold text-foreground group-hover:text-primary transition-colors duration-300 neon-text">
                     {personalInfo.name.split(" ")[0]}
                   </div>
-                  <div className="text-xs text-muted-foreground">Senior Developer</div>
+                  <div className="text-xs text-muted-foreground">{personalInfo.title}</div>
                 </div>
               </motion.div>
             </Link>

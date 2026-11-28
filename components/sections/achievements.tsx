@@ -9,12 +9,15 @@ function Counter({ value, duration = 2 }: { value: string; duration?: number }) 
   const nodeRef = useRef<HTMLSpanElement>(null)
   // Count up only once the number is actually on screen.
   const inView = useInView(nodeRef, { once: true, margin: "-10% 0px" })
+  // Only animate plain counts like "7" or "15+"; values such as "3rd" or "#2"
+  // are shown exactly as written.
+  const isCount = /^\d+\+?$/.test(value)
   const numericValue = Number.parseInt(value.replace(/\D/g, ""))
   const hasPlus = value.includes("+")
 
   useEffect(() => {
     const node = nodeRef.current
-    if (!node || !inView || isNaN(numericValue)) return
+    if (!node || !inView || !isCount || isNaN(numericValue)) return
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
 
     const controls = animate(0, numericValue, {
@@ -25,7 +28,7 @@ function Counter({ value, duration = 2 }: { value: string; duration?: number }) 
     })
 
     return () => controls.stop()
-  }, [inView, numericValue, hasPlus, duration])
+  }, [inView, isCount, numericValue, hasPlus, duration])
 
   // Server-rendered with the real value, so crawlers, link previews and
   // no-JS visitors never see "0".
@@ -54,7 +57,7 @@ export function Achievements() {
           >
             Achievements
           </motion.span>
-          <h2 className="text-4xl md:text-5xl font-bold gradient-text">Proven Track Record</h2>
+          <h2 className="text-4xl md:text-5xl font-bold gradient-text">By the Numbers</h2>
         </motion.div>
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-6">
@@ -71,8 +74,15 @@ export function Achievements() {
                 stiffness: 100,
               }}
             >
+              <a
+                href={achievement.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={achievement.description}
+                className="block h-full rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
               <GradientCard
-                className="h-full bg-card/50 backdrop-blur-sm border border-border/50"
+                className="h-full bg-card/50 backdrop-blur-sm border border-border/50 hover:border-primary/40 transition-colors"
                 gradient="bg-gradient-to-br from-primary/10 to-secondary/10"
               >
                 <div className="p-6 text-center space-y-2">
@@ -90,6 +100,7 @@ export function Achievements() {
                   </div>
                 </div>
               </GradientCard>
+              </a>
             </motion.div>
           ))}
         </div>
