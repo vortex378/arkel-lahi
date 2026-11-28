@@ -24,6 +24,8 @@ export const metadata: Metadata = {
   authors: [{ name: person.name, url: person.site }],
   keywords: ["Arkel Lahi", "software engineer", "full-stack developer", "Next.js", "TypeScript", ".NET", "Azure AI", "AI-200", "AI-103", "Tirana", "Albania"],
   alternates: { canonical: "/" },
+  // Search Console ownership for https://www.arkellahi.com/
+  verification: { google: "MM4x4jpmcs4Y2ZoXoH_ijo24paHW_KwZvsJ7zlv-Srw" },
   openGraph: {
     type: "profile",
     url: person.site,
