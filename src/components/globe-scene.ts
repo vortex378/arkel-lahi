@@ -389,10 +389,17 @@ export function mountGlobe({ el, canvas, label, onReady, onInteract }: Options) 
 
   let width = 1
   let height = 1
+  let left = 0
+  let viewport = 0
+  let pillWidth = 0
+  const pill = label?.querySelector<HTMLElement>("[data-pill]") ?? null
   const resize = () => {
     const r = el.getBoundingClientRect()
     width = Math.max(1, r.width)
     height = Math.max(1, r.height)
+    left = r.left
+    viewport = document.documentElement.clientWidth
+    pillWidth = pill?.offsetWidth ?? 0
     renderer.setSize(width, height, false)
     camera.aspect = width / height
     camera.updateProjectionMatrix()
@@ -410,7 +417,11 @@ export function mountGlobe({ el, canvas, label, onReady, onInteract }: Options) 
     world.copy(home).multiplyScalar(1.006).applyMatrix4(globe.matrixWorld)
     const facing = toCam.copy(camera.position).sub(world).normalize().dot(head.copy(world).normalize())
     world.project(camera)
-    label.style.transform = `translate3d(${((world.x + 1) / 2) * width}px, ${((1 - world.y) / 2) * height}px, 0)`
+    const x = ((world.x + 1) / 2) * width
+    // Flip the tag to the left of the marker when it would run off the screen.
+    const side = left + x - 16 + pillWidth > viewport - 12 ? "left" : "right"
+    if (label.dataset.side !== side) label.dataset.side = side
+    label.style.transform = `translate3d(${x}px, ${((1 - world.y) / 2) * height}px, 0)`
     label.style.opacity = String(Math.max(0, Math.min(1, (facing - 0.2) * 4)))
   }
 
