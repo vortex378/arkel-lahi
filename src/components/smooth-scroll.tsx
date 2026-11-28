@@ -7,6 +7,8 @@ import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 
 gsap.registerPlugin(ScrollTrigger)
+// Phones resize the viewport as the address bar slides; re-measuring then causes jumps.
+ScrollTrigger.config({ ignoreMobileResize: true })
 
 let lenis: Lenis | null = null
 

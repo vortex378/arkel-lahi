@@ -5,6 +5,7 @@ import { PageHero } from "@/components/page-hero"
 import { HoloCard } from "@/components/holo-card"
 import { Arrow } from "@/components/project-card"
 import { award, microsoftCerts, otherCerts, transcriptUrl } from "@/content/site"
+import { glowBox } from "@/lib/glow"
 
 export const metadata: Metadata = {
   title: "Credentials",
@@ -84,7 +85,7 @@ export default function CredentialsPage() {
           className="spot group relative mt-10 flex flex-col gap-8 overflow-hidden p-8 md:flex-row md:items-center md:p-12"
           style={{ "--spot-color": "255 122 69" } as CSSProperties}
         >
-          <div aria-hidden="true" className="pointer-events-none absolute -left-10 top-1/2 h-72 w-72 -translate-y-1/2 rounded-full bg-ember/20 blur-[90px]" />
+          <div aria-hidden="true" className="pointer-events-none" style={glowBox("255 122 69", 0.22, "29rem", { left: "-8rem", top: "calc(50% - 14.5rem)" })} />
           <span className="display relative bg-[linear-gradient(160deg,#ffb08f,#ff7a45_45%,#8b6cff)] bg-clip-text text-[clamp(5rem,12vw,9rem)] leading-[0.8] text-transparent">
             3rd
           </span>

@@ -13,10 +13,13 @@ gsap.registerPlugin(ScrollTrigger, SplitText, ScrambleTextPlugin)
  * Page-wide motion, driven by data attributes so pages stay server components:
  *  data-split            headline lines rise out of a mask when scrolled into view
  *  data-split="now"      same, but plays on load (hero headlines)
- *  data-reveal           block fades and un-blurs upward (siblings are staggered)
+ *  data-reveal           block fades and rises (siblings are staggered)
  *  data-scramble         text decodes from random glyphs when it enters
  *  data-parallax="0.15"  drifts against the scroll by that fraction
  *  data-draw             SVG strokes draw in when the element enters
+ *  data-play             CSS animations inside pause while the element is off screen
+ *
+ * Everything animates transform and opacity only, so motion stays on the GPU.
  */
 export function MotionManager() {
   const pathname = usePathname()
@@ -69,8 +72,8 @@ export function MotionManager() {
           els.forEach((el) => el.classList.add("is-in"))
           gsap.fromTo(
             els,
-            { opacity: 0, y: 42, filter: "blur(10px)" },
-            { opacity: 1, y: 0, filter: "blur(0px)", duration: 1.1, ease: "expo.out", stagger: 0.09, clearProps: "filter,transform" },
+            { opacity: 0, y: 42 },
+            { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: 0.09, force3D: true, clearProps: "transform" },
           )
         },
       })
@@ -114,8 +117,21 @@ export function MotionManager() {
       })
     })
 
+    // Pause looping CSS animations that are off screen, so scrolling only pays for what you see.
+    const play = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) e.target.removeAttribute("data-paused")
+          else e.target.setAttribute("data-paused", "")
+        }
+      },
+      { rootMargin: "160px 0px" },
+    )
+    document.querySelectorAll("[data-play]").forEach((el) => play.observe(el))
+
     root.classList.add("motion-ready")
     return () => {
+      play.disconnect()
       splits.forEach((s) => s.revert())
       ctx.revert()
     }

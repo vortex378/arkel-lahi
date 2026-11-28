@@ -4,6 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { nav, person } from "@/content/site"
+import { glowBox } from "@/lib/glow"
 
 function isActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`)
@@ -86,7 +87,7 @@ export function Header() {
         <div
           className={`flex h-16 items-center justify-between gap-4 rounded-full pl-3 pr-2 transition-[background-color,border-color,box-shadow] duration-500 ${
             scrolled || open
-              ? "border border-[rgb(140_165_255/0.16)] bg-[rgb(6_10_23/0.62)] shadow-[0_10px_40px_-12px_rgb(0_0_0/0.7),inset_0_1px_0_rgb(255_255_255/0.06)] backdrop-blur-xl"
+              ? "border border-[rgb(140_165_255/0.16)] bg-[rgb(6_10_23/0.62)] shadow-[0_10px_40px_-12px_rgb(0_0_0/0.7),inset_0_1px_0_rgb(255_255_255/0.06)] backdrop-blur-md backdrop-saturate-150"
               : "border border-transparent"
           }`}
         >
@@ -148,9 +149,9 @@ export function Header() {
         id="mobile-menu"
         data-lenis-prevent
         inert={!open}
-        className={`fixed inset-0 -z-10 overflow-y-auto bg-[rgb(3_5_12/0.94)] backdrop-blur-2xl transition-[opacity,visibility] duration-500 lg:hidden ${open ? "visible opacity-100" : "invisible opacity-0"}`}
+        className={`fixed inset-0 -z-10 overflow-y-auto bg-[rgb(3_5_12/0.97)] transition-[opacity,visibility] duration-500 lg:hidden ${open ? "visible opacity-100" : "invisible opacity-0"}`}
       >
-        <div aria-hidden="true" className="pointer-events-none absolute -right-32 top-10 h-96 w-96 rounded-full bg-azure/25 blur-[100px]" />
+        <div aria-hidden="true" className="pointer-events-none" style={glowBox("76 141 255", 0.25, "36rem", { right: "-14rem", top: "-2rem" })} />
         <nav aria-label="Mobile" className="shell relative pb-12 pt-32">
           <ul>
             {[{ href: "/", label: "Home" }, ...nav].map((item, i) => {

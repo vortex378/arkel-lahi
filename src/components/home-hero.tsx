@@ -4,7 +4,7 @@ import { Seal } from "@/components/holo-card"
 
 export function HomeHero() {
   return (
-    <section className="relative isolate overflow-hidden" aria-labelledby="hero-title">
+    <section className="relative isolate overflow-hidden" aria-labelledby="hero-title" data-play>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="hero-grid absolute inset-0" />
         <div className="absolute -left-[20rem] -top-[24rem] h-[52rem] w-[52rem] rounded-full bg-[radial-gradient(closest-side,rgb(139_108_255/0.2),transparent)]" />
@@ -19,7 +19,7 @@ export function HomeHero() {
             data-reveal
             className="glass group inline-flex w-fit items-center gap-3 rounded-full py-2 pl-3 pr-4 text-[0.9rem] text-mist transition-colors hover:text-white"
           >
-            <span className="h-2.5 w-2.5 rounded-full bg-live animate-pulse-live" />
+            <span className="live-dot h-2.5 w-2.5" />
             <span>
               Available for full-time roles<span className="hidden lg:inline">, remote or in Tirana</span>
             </span>

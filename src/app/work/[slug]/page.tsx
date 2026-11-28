@@ -6,6 +6,7 @@ import { Page } from "@/components/page"
 import { ProjectVisual } from "@/components/project-visuals"
 import { Arrow, rgbOf } from "@/components/project-card"
 import { projects } from "@/content/site"
+import { glow, glowBox } from "@/lib/glow"
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }))
@@ -32,10 +33,10 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
 
   return (
     <Page>
-      <section className="relative isolate overflow-hidden" style={{ "--spot-color": rgb } as CSSProperties}>
+      <section className="relative isolate overflow-hidden" data-play style={{ "--spot-color": rgb } as CSSProperties}>
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute -right-[10%] -top-[25%] h-[44rem] w-[44rem] rounded-full blur-[130px] animate-drift" style={{ background: `rgb(${rgb} / 0.35)` }} />
-          <div className="absolute -left-[20%] top-[30%] h-[30rem] w-[30rem] rounded-full bg-violet/20 blur-[130px] animate-drift [animation-delay:-9s]" />
+          <div className="animate-drift" style={glowBox(rgb, 0.35, "76rem", { right: "calc(-10% - 16rem)", top: "calc(-25% - 16rem)" })} />
+          <div className="animate-drift [animation-delay:-9s]" style={glowBox("139 108 255", 0.2, "62rem", { left: "calc(-20% - 16rem)", top: "calc(30% - 16rem)" })} />
         </div>
         <div className="shell pt-36 md:pt-44">
           <Link data-reveal href="/work" className="inline-flex items-center gap-2 text-[0.95rem] text-mist transition-colors hover:text-white">
@@ -72,7 +73,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
             </div>
           </div>
 
-          <div className="relative mt-16 rounded-[1.75rem] p-px md:mt-20">
+          <div className="relative mt-16 rounded-[1.75rem] p-px md:mt-20" data-live="always">
             <span className="ring-light" aria-hidden="true" />
             <div className="relative rounded-[calc(1.75rem-1px)] bg-void p-2 md:p-3">
               <ViewTransition name={`project-${project.slug}`} share="morph" default="none">
@@ -81,7 +82,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
                 </div>
               </ViewTransition>
             </div>
-            <div aria-hidden="true" className="pointer-events-none absolute inset-x-[10%] -bottom-10 -z-10 h-24 rounded-full blur-[60px]" style={{ background: `rgb(${rgb} / 0.45)` }} />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-x-[2%] -bottom-24 -z-10 h-56" style={{ background: glow(rgb, 0.45) }} />
           </div>
         </div>
       </section>

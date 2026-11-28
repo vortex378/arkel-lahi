@@ -8,6 +8,7 @@ import { ProjectCard, Arrow } from "@/components/project-card"
 import { HoloCard } from "@/components/holo-card"
 import { CodeVisual, ChatVisual, ShieldVisual, PipelineVisual } from "@/components/capability-visuals"
 import { capabilities, microsoftCerts, projects, stackMarquee, studio } from "@/content/site"
+import { glowBox } from "@/lib/glow"
 
 const spot = (rgb: string) => ({ "--spot-color": rgb }) as CSSProperties
 
@@ -39,7 +40,7 @@ export default function Home() {
       </HorizontalGallery>
 
       {/* What I build */}
-      <section className="shell py-24 md:py-36" aria-labelledby="build">
+      <section className="shell py-24 md:py-36" aria-labelledby="build" data-play>
         <h2 id="build" data-split className="heading max-w-[20ch] text-[clamp(2.4rem,5vw,4.4rem)]">
           From the database to the last pixel, with AI where it helps.
         </h2>
@@ -78,7 +79,7 @@ export default function Home() {
 
       {/* Credentials */}
       <section className="relative isolate overflow-hidden py-28 md:py-40" aria-labelledby="creds">
-        <div aria-hidden="true" className="aurora pointer-events-none absolute inset-0 -z-10">
+        <div aria-hidden="true" className="aurora pointer-events-none absolute inset-0 -z-10" data-play>
           <span className="aurora-a" />
           <span className="aurora-b" />
           <span className="aurora-c" />
@@ -111,7 +112,7 @@ export default function Home() {
       <section className="shell pb-24 md:pb-36" aria-label="More about me">
         <div className="grid gap-5 md:grid-cols-2">
           <Link href="/about" data-reveal className="spot group relative overflow-hidden p-8 md:p-10" style={spot("255 122 69")}>
-            <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-ember/20 blur-[80px]" />
+            <div aria-hidden="true" className="pointer-events-none" style={glowBox("255 122 69", 0.22, "26rem", { right: "-10rem", top: "-10rem" })} />
             <h2 className="heading text-[clamp(1.9rem,3.2vw,2.8rem)]">Second Lieutenant, cyber, networks and AI intelligence.</h2>
             <p className="mt-4 max-w-md text-mist">
               Officer in the Albanian Armed Forces, and 3rd place in Albania&apos;s National Cybersecurity Marathon 2025.
@@ -122,7 +123,7 @@ export default function Home() {
             </span>
           </Link>
           <Link href="/studio" data-reveal className="spot group relative overflow-hidden p-8 md:p-10" style={spot("255 194 75")}>
-            <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[rgb(255_194_75/0.16)] blur-[80px]" />
+            <div aria-hidden="true" className="pointer-events-none" style={glowBox("255 194 75", 0.17, "26rem", { right: "-10rem", top: "-10rem" })} />
             <h2 className="heading text-[clamp(1.9rem,3.2vw,2.8rem)]">Need a website? {studio.name} builds them.</h2>
             <p className="mt-4 max-w-md text-mist">Websites, booking and online stores for businesses in Albania and beyond.</p>
             <span className="mt-8 inline-flex items-center gap-2 font-[620]">

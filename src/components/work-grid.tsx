@@ -37,7 +37,7 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
       ease: "expo.out",
       absolute: true,
       nested: true,
-      onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: 0.94, filter: "blur(8px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }),
+      onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.6, ease: "expo.out" }),
       onLeave: (els) => gsap.to(els, { opacity: 0, scale: 0.94, duration: 0.35 }),
       onComplete: () => ScrollTrigger.refresh(),
     })

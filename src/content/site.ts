@@ -17,7 +17,8 @@ export const person = {
   githubAlt: "https://github.com/silivex",
   githubLegacy: "https://github.com/arkellahi82-tech",
   instagramStudio: "https://www.instagram.com/bluegrid_al",
-  site: "https://arkellahi.com",
+  // The apex domain redirects here, so this is the canonical address.
+  site: "https://www.arkellahi.com",
 } as const
 
 export const whatsappLink = (text: string) =>

@@ -184,16 +184,18 @@ type Options = {
 }
 
 export function mountGlobe({ el, canvas, label, onReady, onInteract }: Options) {
-  let renderer: WebGLRenderer
-  try {
-    renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" })
-  } catch {
-    return null
-  }
-
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
   const small = window.matchMedia("(max-width: 767px)").matches
   const dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 2)
+
+  // On dense screens the pixels already smooth the edges; skipping MSAA there keeps
+  // each frame well inside a 120 Hz budget.
+  let renderer: WebGLRenderer
+  try {
+    renderer = new WebGLRenderer({ canvas, antialias: dpr < 1.5, alpha: true, powerPreference: "high-performance" })
+  } catch {
+    return null
+  }
   renderer.setPixelRatio(dpr)
   renderer.setClearColor(0x000000, 0)
 
@@ -204,7 +206,7 @@ export function mountGlobe({ el, canvas, label, onReady, onInteract }: Options) 
   const globe = new Group()
   scene.add(globe)
 
-  const sphere = new SphereGeometry(1, 96, 64)
+  const sphere = new SphereGeometry(1, 72, 48)
   const body = new Mesh(sphere, new ShaderMaterial({ vertexShader: SHELL_VERT, fragmentShader: BODY_FRAG }))
   body.scale.setScalar(0.992)
   globe.add(body)

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import { glowBox } from "@/lib/glow"
 
 type Props = {
   kicker: string
@@ -8,21 +9,21 @@ type Props = {
   tone?: "azure" | "violet" | "ember" | "cyan"
 }
 
-const tones = {
-  azure: ["rgb(76 141 255 / 0.45)", "rgb(139 108 255 / 0.3)"],
-  violet: ["rgb(139 108 255 / 0.45)", "rgb(76 141 255 / 0.28)"],
-  ember: ["rgb(255 122 69 / 0.35)", "rgb(139 108 255 / 0.3)"],
-  cyan: ["rgb(88 230 255 / 0.38)", "rgb(76 141 255 / 0.3)"],
+const tones: Record<string, [[string, number], [string, number]]> = {
+  azure: [["76 141 255", 0.45], ["139 108 255", 0.3]],
+  violet: [["139 108 255", 0.45], ["76 141 255", 0.28]],
+  ember: [["255 122 69", 0.35], ["139 108 255", 0.3]],
+  cyan: [["88 230 255", 0.38], ["76 141 255", 0.3]],
 }
 
 // Inner-page header: drifting light, a fine grid revealed under the glow, a split-reveal title.
 export function PageHero({ kicker, title, lead, children, tone = "azure" }: Props) {
   const [a, b] = tones[tone]
   return (
-    <section className="relative isolate overflow-hidden">
+    <section className="relative isolate overflow-hidden" data-play>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -right-[10%] -top-[30%] h-[46rem] w-[46rem] rounded-full blur-[120px] animate-drift" style={{ background: a }} />
-        <div className="absolute -left-[15%] top-[10%] h-[34rem] w-[34rem] rounded-full blur-[120px] animate-drift [animation-delay:-8s]" style={{ background: b, opacity: 0.6 }} />
+        <div className="animate-drift" style={glowBox(a[0], a[1], "76rem", { right: "calc(-10% - 15rem)", top: "calc(-30% - 15rem)" })} />
+        <div className="animate-drift [animation-delay:-8s]" style={glowBox(b[0], b[1] * 0.6, "64rem", { left: "calc(-15% - 15rem)", top: "calc(10% - 15rem)" })} />
         <div className="absolute inset-0 bg-[linear-gradient(rgb(140_165_255/0.07)_1px,transparent_1px),linear-gradient(90deg,rgb(140_165_255/0.07)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_70%_60%_at_70%_20%,#000_20%,transparent_75%)]" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-void" />
       </div>

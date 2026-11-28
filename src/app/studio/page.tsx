@@ -4,6 +4,7 @@ import { Page } from "@/components/page"
 import { PageHero } from "@/components/page-hero"
 import { Arrow } from "@/components/project-card"
 import { studio, whatsappLink, person } from "@/content/site"
+import { glow, glowBox } from "@/lib/glow"
 
 export const metadata: Metadata = {
   title: "Studio",
@@ -40,7 +41,7 @@ export default function StudioPage() {
         <ul className="mt-12 grid gap-5 sm:grid-cols-2">
           {studio.offers.map((o, i) => (
             <li key={o.title} data-reveal className="spot relative overflow-hidden p-8 md:p-10" style={{ "--spot-color": offerTints[i] } as CSSProperties}>
-              <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full blur-[70px]" style={{ background: `rgb(${offerTints[i]} / 0.16)` }} />
+              <div aria-hidden="true" className="pointer-events-none" style={glowBox(offerTints[i], 0.17, "21rem", { right: "-8.5rem", top: "-8.5rem" })} />
               <h3 className="heading relative text-[1.8rem]">{o.title}</h3>
               <p className="relative mt-3 max-w-md text-mist">{o.body}</p>
             </li>
@@ -49,7 +50,7 @@ export default function StudioPage() {
       </section>
 
       <section className="relative isolate overflow-hidden border-y border-[rgb(140_165_255/0.12)] bg-[rgb(6_10_23/0.6)]" aria-labelledby="process">
-        <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-0 -z-10 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-azure/15 blur-[120px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute left-1/2 -top-[7.5rem] -z-10 h-[35rem] w-[75rem] -translate-x-1/2" style={{ background: glow("76 141 255", 0.16) }} />
         <div className="shell py-24 md:py-32">
           <h2 id="process" data-split className="heading text-[clamp(2.4rem,5vw,4.2rem)]">
             How it works

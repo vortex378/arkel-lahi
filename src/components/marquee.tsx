@@ -10,7 +10,7 @@ export function Marquee({ items }: { items: readonly string[] }) {
     </ul>
   )
   return (
-    <div className="group relative overflow-hidden border-y border-[rgb(140_165_255/0.1)] py-8 [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
+    <div data-play className="group relative overflow-hidden border-y border-[rgb(140_165_255/0.1)] py-8 [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
       <p className="sr-only">Technologies I work with: {items.join(", ")}</p>
       <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused]" aria-hidden="true">
         {row(false)}

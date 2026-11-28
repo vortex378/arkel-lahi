@@ -6,6 +6,7 @@ import { PageHero } from "@/components/page-hero"
 import { Monogram } from "@/components/header"
 import { Arrow } from "@/components/project-card"
 import { about, award, person, service, skills, timeline } from "@/content/site"
+import { glowBox } from "@/lib/glow"
 
 export const metadata: Metadata = {
   title: "About",
@@ -47,10 +48,10 @@ export default function AboutPage() {
 
       {/* Bio */}
       <section className="shell grid gap-10 pb-24 md:grid-cols-[minmax(0,22rem)_1fr] md:gap-16 md:pb-32">
-        <aside data-reveal className="relative self-start overflow-hidden rounded-[1.75rem] p-px">
+        <aside data-reveal data-play className="relative self-start overflow-hidden rounded-[1.75rem] p-px">
           <span className="ring-light" aria-hidden="true" />
           <div className="relative rounded-[calc(1.75rem-1px)] bg-[linear-gradient(160deg,#101a3c,#060a17_70%)] p-8">
-            <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-violet/30 blur-[70px]" />
+            <div aria-hidden="true" className="pointer-events-none" style={glowBox("139 108 255", 0.3, "21rem", { right: "-8.5rem", top: "-8.5rem" })} />
             <Monogram size={84} />
             <p className="heading relative mt-8 text-[1.9rem]">{person.name}</p>
             <p className="relative mt-1 text-mist">{person.location}</p>
@@ -83,7 +84,7 @@ export default function AboutPage() {
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute inset-0 bg-[linear-gradient(rgb(140_165_255/0.06)_1px,transparent_1px),linear-gradient(90deg,rgb(140_165_255/0.06)_1px,transparent_1px)] bg-[size:44px_44px] [mask-image:radial-gradient(ellipse_80%_70%_at_50%_40%,#000,transparent)]" />
           <div className="absolute inset-x-0 top-0 h-40 animate-scan bg-[linear-gradient(to_bottom,transparent,rgb(88_230_255/0.08),transparent)] [animation-duration:9s]" />
-          <div className="absolute -left-40 top-1/3 h-[30rem] w-[30rem] rounded-full bg-ember/10 blur-[120px]" />
+          <div style={glowBox("255 122 69", 0.11, "60rem", { left: "-25rem", top: "calc(33% - 15rem)" })} />
         </div>
         <div className="shell py-24 md:py-32">
           <p data-reveal className="kicker">
@@ -160,7 +161,7 @@ export default function AboutPage() {
             <li key={t.title} data-reveal className="relative pb-12 last:pb-0">
               <span
                 aria-hidden="true"
-                className={`absolute -left-[calc(2rem+6px)] top-1.5 h-3 w-3 rounded-full md:-left-[calc(3rem+6px)] ${i === timeline.length - 1 ? "bg-live shadow-[0_0_16px_rgb(60_227_138)] animate-pulse-live" : "bg-cyan shadow-[0_0_16px_rgb(88_230_255)]"}`}
+                className={`absolute -left-[calc(2rem+6px)] top-1.5 h-3 w-3 rounded-full md:-left-[calc(3rem+6px)] ${i === timeline.length - 1 ? "live-dot shadow-[0_0_16px_rgb(60_227_138)]" : "bg-cyan shadow-[0_0_16px_rgb(88_230_255)]"}`}
               />
               <p className="text-[0.9rem] font-[600] text-cyan">{t.date}</p>
               <h3 className="heading mt-2 text-[clamp(1.4rem,2.2vw,1.9rem)]">{t.title}</h3>

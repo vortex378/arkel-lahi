@@ -29,6 +29,7 @@ export function HoloCard({ cert, showSkills = false }: { cert: Certification; sh
       target="_blank"
       rel="noopener noreferrer"
       data-tilt="7"
+      data-play
       className="holo group relative block rounded-[1.75rem] p-px [transform-style:preserve-3d]"
     >
       <span className="holo-border" aria-hidden="true" />

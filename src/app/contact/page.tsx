@@ -29,7 +29,7 @@ export default function ContactPage() {
       <section className="shell grid gap-10 pb-24 md:pb-32 lg:grid-cols-[1.45fr_1fr] lg:gap-14">
         <div id="hire" className="scroll-mt-32">
           <span id="project" className="block scroll-mt-32" aria-hidden="true" />
-          <div data-reveal className="relative rounded-[1.75rem] p-px">
+          <div data-play data-reveal className="relative rounded-[1.75rem] p-px">
             <span className="ring-light opacity-40" aria-hidden="true" />
             <div className="relative rounded-[calc(1.75rem-1px)] bg-[linear-gradient(160deg,#0d1533,#060a17_65%)] p-6 md:p-10">
               <ContactForm />
@@ -59,7 +59,7 @@ export default function ContactPage() {
             </a>
           ))}
           <div data-reveal className="glass flex items-center gap-3 rounded-2xl p-5 text-mist">
-            <span className="h-2.5 w-2.5 rounded-full bg-live animate-pulse-live" />
+            <span className="live-dot h-2.5 w-2.5" />
             {person.location}, open to remote work
           </div>
         </aside>

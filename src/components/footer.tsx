@@ -9,12 +9,12 @@ export function Footer() {
     <footer className="relative isolate mt-auto overflow-hidden border-t border-[rgb(140_165_255/0.12)]">
       {/* Light rising from the floor */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[38rem]">
-        <div className="absolute bottom-[-18rem] left-1/2 h-[34rem] w-[70rem] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgb(76_141_255/0.55),rgb(139_108_255/0.25)_55%,transparent)] blur-2xl" />
+        <div className="absolute bottom-[-18rem] left-1/2 h-[34rem] w-[70rem] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgb(76_141_255/0.55),rgb(139_108_255/0.25)_55%,transparent)]" />
       </div>
 
       <div className="shell pb-10">
         <FooterCta>
-          <div className="pb-24 pt-24 md:pt-32">
+          <div className="pb-24 pt-24 md:pt-32" data-play>
             <p className="kicker">Have a role or a project in mind?</p>
             <h2 data-split className="display lit mt-6 max-w-[14ch] text-[clamp(3rem,8.5vw,7.5rem)]">
               Let&apos;s build something great.
@@ -42,7 +42,7 @@ export function Footer() {
               Full-stack software engineer in {person.location}. Microsoft Certified in Azure AI. Open to remote roles.
             </p>
             <p className="mt-6 inline-flex items-center gap-2.5 text-sm text-mist">
-              <span className="h-2 w-2 rounded-full bg-live animate-pulse-live" />
+              <span className="live-dot h-2 w-2" />
               Available for new work
             </p>
           </div>
