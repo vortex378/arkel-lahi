@@ -21,7 +21,6 @@ export function ProjectCard({ project, className = "" }: { project: Project; cla
   return (
     <Link
       href={`/work/${project.slug}`}
-      data-cursor="View"
       className={`spot group block p-2.5 ${className}`}
       style={{ "--spot-color": rgbOf(project.accent) } as CSSProperties}
     >

@@ -148,10 +148,7 @@ export default function AboutPage() {
 
       {/* Timeline */}
       <section className="shell pb-24 md:pb-36" aria-labelledby="timeline">
-        <p data-reveal className="kicker">
-          Timeline
-        </p>
-        <h2 id="timeline" data-split className="heading mt-5 text-[clamp(2.4rem,5vw,4.4rem)]">
+        <h2 id="timeline" data-split className="heading text-[clamp(2.4rem,5vw,4.4rem)]">
           The last year, in order.
         </h2>
         <ol className="relative mt-14 border-l border-[rgb(140_165_255/0.18)] pl-8 md:ml-4 md:pl-12">
@@ -182,15 +179,16 @@ export default function AboutPage() {
 
       {/* Toolkit */}
       <section className="shell pb-24 md:pb-36" aria-labelledby="toolkit">
-        <p data-reveal className="kicker">
-          Toolkit
-        </p>
-        <h2 id="toolkit" data-split className="heading mt-5 text-[clamp(2.4rem,5vw,4.4rem)]">
+        <h2 id="toolkit" data-split className="heading text-[clamp(2.4rem,5vw,4.4rem)]">
           What I use every day.
         </h2>
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {skills.map((s) => (
-            <div key={s.group} data-reveal className="spot p-7">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+          {skills.map((s, i) => (
+            <div
+              key={s.group}
+              data-reveal
+              className={`spot p-7 ${i < 3 ? "lg:col-span-2" : "lg:col-span-3"} ${i === skills.length - 1 && skills.length % 2 ? "sm:col-span-2 lg:col-span-3" : ""}`}
+            >
               <h3 className="text-[0.95rem] font-[600] text-mist">{s.group}</h3>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {s.items.map((item) => (

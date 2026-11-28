@@ -76,7 +76,7 @@ export default function StudioPage() {
         <ul className="mt-10">
           {studio.clients.map((c) => (
             <li key={c.name} data-reveal className="border-b border-[rgb(140_165_255/0.12)]">
-              <a href={c.href} target="_blank" rel="noopener noreferrer" data-cursor="Visit" className="group flex items-center justify-between gap-6 py-8">
+              <a href={c.href} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between gap-6 py-8">
                 <span>
                   <span className="display block text-[clamp(2rem,5vw,4rem)] text-[rgb(238_241_251/0.75)] transition-colors duration-500 group-hover:text-white">
                     {c.name}

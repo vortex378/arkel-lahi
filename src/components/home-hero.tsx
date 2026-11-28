@@ -1,77 +1,80 @@
 import Link from "next/link"
-import { LightField } from "@/components/light-field"
+import { Globe } from "@/components/globe"
 import { Seal } from "@/components/holo-card"
-import { microsoftCerts } from "@/content/site"
 
 export function HomeHero() {
   return (
-    <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden" aria-labelledby="hero-title">
-      <div className="absolute inset-0 -z-10">
-        <LightField />
+    <section className="relative isolate overflow-hidden" aria-labelledby="hero-title">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="hero-grid absolute inset-0" />
+        <div className="absolute -left-[20rem] -top-[24rem] h-[52rem] w-[52rem] rounded-full bg-[radial-gradient(closest-side,rgb(139_108_255/0.2),transparent)]" />
+        <div className="absolute -right-[18rem] top-[6%] h-[64rem] w-[64rem] rounded-full bg-[radial-gradient(closest-side,rgb(76_141_255/0.17),transparent)]" />
+        <div className="absolute inset-x-0 bottom-0 h-48 bg-[linear-gradient(to_bottom,transparent,#03050c)]" />
       </div>
 
-      <div className="shell flex flex-1 flex-col justify-center pb-28 pt-36 md:pb-32">
-        <Link
-          href="/contact#hire"
-          data-reveal
-          className="glass group inline-flex w-fit items-center gap-3 rounded-full py-2 pl-2.5 pr-4 text-[0.9rem] text-mist transition-colors hover:text-white"
-        >
-          <span className="relative flex h-2.5 w-2.5">
+      <div className="shell grid items-center gap-y-6 pb-14 pt-32 sm:pt-36 lg:min-h-[100svh] lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-x-8 lg:pb-20 lg:pt-28">
+        <div className="relative z-10 min-w-0">
+          <Link
+            href="/contact#hire"
+            data-reveal
+            className="glass group inline-flex w-fit items-center gap-3 rounded-full py-2 pl-3 pr-4 text-[0.9rem] text-mist transition-colors hover:text-white"
+          >
             <span className="h-2.5 w-2.5 rounded-full bg-live animate-pulse-live" />
-          </span>
-          <span>
-            Available for full-time roles<span className="hidden sm:inline">, remote or in Tirana</span>
-          </span>
-          <span className="text-cyan transition-transform duration-500 group-hover:translate-x-1" aria-hidden="true">
-            ›
-          </span>
-        </Link>
-
-        <h1 id="hero-title" data-split="now" data-delay="0.15" className="display lit mt-8 max-w-[13ch] text-[clamp(3.2rem,7vw,7.6rem)]">
-          Full-stack software engineer.
-        </h1>
-
-        <p data-reveal className="mt-8 max-w-[40rem] text-[clamp(1.15rem,1.7vw,1.45rem)] leading-relaxed text-mist">
-          I&apos;m Arkel Lahi. I build fast, secure web apps and AI features with Next.js, TypeScript, .NET and Azure, from the
-          database to the last pixel.
-        </p>
-
-        <div data-reveal className="mt-10 flex flex-wrap items-center gap-4">
-          <Link href="/work" data-magnetic="0.3" className="btn-primary text-lg">
-            See my work
+            <span>
+              Available for full-time roles<span className="hidden sm:inline">, remote or in Tirana</span>
+            </span>
+            <span className="text-cyan transition-transform duration-500 group-hover:translate-x-1" aria-hidden="true">
+              ›
+            </span>
           </Link>
-          <Link href="/contact#hire" data-magnetic="0.2" className="btn-ghost text-lg">
-            Hire me
+
+          <h1
+            id="hero-title"
+            data-split="now"
+            data-delay="0.15"
+            className="display lit mt-8 max-w-[11ch] text-[clamp(2.9rem,11.5vw,5.6rem)] lg:text-[clamp(3.4rem,5.7vw,6.1rem)]"
+          >
+            Full-stack software engineer.
+          </h1>
+
+          <p data-reveal className="mt-7 max-w-[34rem] text-[clamp(1.1rem,1.55vw,1.32rem)] leading-relaxed text-mist">
+            I&apos;m Arkel Lahi. I build fast, secure web apps and AI features with Next.js, TypeScript, .NET and Azure, from
+            the database to the last pixel.
+          </p>
+
+          <div data-reveal className="mt-9 flex flex-wrap items-center gap-4">
+            <Link href="/work" data-magnetic="0.3" className="btn-primary text-lg">
+              See my work
+            </Link>
+            <Link href="/contact#hire" data-magnetic="0.2" className="btn-ghost text-lg">
+              Hire me
+            </Link>
+          </div>
+
+          <Link
+            href="/credentials"
+            data-reveal
+            className="group mt-12 flex w-fit items-center gap-3.5 rounded-2xl py-1 pr-2 text-left"
+          >
+            <Seal className="h-11 w-11 shrink-0 transition-transform duration-700 group-hover:rotate-[20deg]" />
+            <span className="leading-snug">
+              <span className="block text-[0.98rem] font-[650] text-ink">Microsoft Certified in Azure AI</span>
+              <span className="block text-balance text-[0.86rem] text-dim transition-colors group-hover:text-mist">
+                AI-200 and AI-103, verified on Microsoft Learn
+              </span>
+            </span>
           </Link>
         </div>
 
-        <ul data-reveal className="mt-14 flex flex-wrap gap-3" aria-label="Certifications">
-          {microsoftCerts.map((c) => (
-            <li key={c.credentialId}>
-              <a
-                href={c.verifyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="glass flex items-center gap-3 rounded-2xl py-2.5 pl-2.5 pr-4 transition-[border-color,box-shadow] duration-500 hover:border-[rgb(88_230_255/0.5)] hover:shadow-[0_0_40px_-10px_rgb(88_230_255/0.7)]"
-              >
-                <Seal className="h-9 w-9" />
-                <span className="leading-tight">
-                  <span className="block text-[0.75rem] text-dim">Microsoft Certified, {c.exam}</span>
-                  <span className="block text-[0.92rem] font-[600]">{c.name}</span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className="relative mx-auto aspect-square w-full max-w-[34rem] lg:max-w-none">
+          <Globe className="absolute left-1/2 top-1/2 aspect-square w-[122%] -translate-x-1/2 -translate-y-1/2 lg:w-[min(132%,88svh)]" />
+        </div>
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-8 flex justify-center" aria-hidden="true">
-        <div className="flex flex-col items-center gap-3 text-[0.75rem] text-dim">
-          Scroll
-          <span className="relative h-12 w-px overflow-hidden bg-[rgb(140_165_255/0.2)]">
-            <span className="absolute inset-x-0 top-0 h-5 animate-scan bg-[linear-gradient(to_bottom,transparent,#58e6ff)]" />
-          </span>
-        </div>
+      <div className="pointer-events-none absolute inset-x-0 bottom-7 hidden justify-center lg:flex" aria-hidden="true">
+        <span className="relative h-12 w-px overflow-hidden bg-[rgb(140_165_255/0.18)]">
+          <span className="absolute inset-x-0 top-0 h-5 animate-scan bg-[linear-gradient(to_bottom,transparent,#58e6ff)]" />
+        </span>
       </div>
     </section>
   )

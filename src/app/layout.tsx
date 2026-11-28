@@ -7,7 +7,6 @@ import { Footer } from "@/components/footer"
 import { SmoothScroll } from "@/components/smooth-scroll"
 import { MotionManager } from "@/components/motion-manager"
 import { Interactions } from "@/components/interactions"
-import { Cursor } from "@/components/cursor"
 import { ScrollProgress } from "@/components/scroll-progress"
 import { microsoftCerts, person } from "@/content/site"
 
@@ -76,7 +75,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {children}
         </main>
         <Footer />
-        <Cursor />
         <div className="grain" aria-hidden="true" />
       </body>
     </html>

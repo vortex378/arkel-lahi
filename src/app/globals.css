@@ -158,16 +158,31 @@ html.lenis body {
 
   /* Display type: extra-wide, heavy, tight. */
   .display {
-    font-stretch: 122%;
-    font-weight: 840;
-    line-height: 0.94;
-    letter-spacing: -0.035em;
+    font-stretch: 118%;
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
   }
   .heading {
-    font-stretch: 112%;
-    font-weight: 760;
-    line-height: 1.02;
-    letter-spacing: -0.03em;
+    font-stretch: 110%;
+    font-weight: 720;
+    line-height: 1.04;
+    letter-spacing: -0.032em;
+  }
+
+  /* Faint map grid behind the hero globe. */
+  .hero-grid {
+    background-image:
+      linear-gradient(to right, rgb(140 165 255 / 0.065) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(140 165 255 / 0.065) 1px, transparent 1px);
+    background-size: 72px 72px;
+    background-position: center top;
+    mask-image: radial-gradient(ellipse 60% 55% at 50% 72%, #000 15%, transparent 78%);
+  }
+  @media (min-width: 1024px) {
+    .hero-grid {
+      mask-image: radial-gradient(ellipse 48% 62% at 72% 48%, #000 15%, transparent 80%);
+    }
   }
   .kicker {
     display: inline-flex;
@@ -419,6 +434,51 @@ html.lenis body {
   }
 }
 
+/* Colour field behind the credentials: three slow, soft light sources. */
+.aurora {
+  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+}
+.aurora > span {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  will-change: transform;
+}
+.aurora-a {
+  left: 4%;
+  top: 18%;
+  width: min(44rem, 70vw);
+  height: 26rem;
+  background: rgb(76 141 255 / 0.42);
+  animation: aurora-a 18s ease-in-out infinite alternate;
+}
+.aurora-b {
+  right: 2%;
+  top: 34%;
+  width: min(40rem, 64vw);
+  height: 24rem;
+  background: rgb(139 108 255 / 0.4);
+  animation: aurora-b 22s ease-in-out infinite alternate;
+}
+.aurora-c {
+  left: 34%;
+  bottom: 8%;
+  width: min(30rem, 50vw);
+  height: 16rem;
+  background: rgb(88 230 255 / 0.26);
+  animation: aurora-a 26s ease-in-out infinite alternate-reverse;
+}
+@keyframes aurora-a {
+  to {
+    transform: translate3d(8%, 10%, 0) scale(1.12);
+  }
+}
+@keyframes aurora-b {
+  to {
+    transform: translate3d(-10%, -8%, 0) scale(0.92);
+  }
+}
+
 /* Film grain over everything: keeps gradients from banding and adds texture. */
 .grain {
   pointer-events: none;
@@ -559,12 +619,6 @@ html.js:not(.motion-ready) [data-split] {
 .split-line {
   padding-bottom: 0.08em;
   margin-bottom: -0.08em;
-}
-
-/* Native cursor hidden only while the custom one is active. */
-html.has-cursor,
-html.has-cursor * {
-  cursor: none !important;
 }
 
 /* ───────────────────────────── View transitions ───────────────────────────── */

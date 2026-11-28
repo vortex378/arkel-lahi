@@ -134,7 +134,6 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
       <section className="border-t border-[rgb(140_165_255/0.12)]">
         <Link
           href={`/work/${next.slug}`}
-          data-cursor="Next"
           className="shell group flex flex-col gap-3 py-20 md:flex-row md:items-end md:justify-between md:py-28"
         >
           <span className="kicker">Next project</span>

@@ -12,9 +12,9 @@ export function Footer() {
         <div className="absolute bottom-[-18rem] left-1/2 h-[34rem] w-[70rem] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgb(76_141_255/0.55),rgb(139_108_255/0.25)_55%,transparent)] blur-2xl" />
       </div>
 
-      <div className="shell pb-10 pt-24 md:pt-32">
+      <div className="shell pb-10">
         <FooterCta>
-          <div className="pb-24">
+          <div className="pb-24 pt-24 md:pt-32">
             <p className="kicker">Have a role or a project in mind?</p>
             <h2 data-split className="display lit mt-6 max-w-[14ch] text-[clamp(3rem,8.5vw,7.5rem)]">
               Let&apos;s build something great.
@@ -29,9 +29,10 @@ export function Footer() {
               <CopyEmail email={person.email} />
             </div>
           </div>
+          <div aria-hidden="true" className="border-t border-[rgb(140_165_255/0.12)]" />
         </FooterCta>
 
-        <div className="grid gap-12 border-t border-[rgb(140_165_255/0.12)] pt-12 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="grid gap-12 pt-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
             <Link href="/" className="inline-flex items-center gap-3" aria-label={`${person.name}, home`}>
               <Monogram size={44} />
