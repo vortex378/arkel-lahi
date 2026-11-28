@@ -9,6 +9,7 @@ import { Footer } from "@/components/sections/footer"
 import { MobileNav } from "@/components/sections/mobile-nav"
 import { FloatingCTA } from "@/components/sections/floating-cta"
 import { PageTransition } from "@/components/page-transition"
+import { certifications, personalInfo } from "@/content/data"
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -28,24 +29,64 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
 })
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Arkel Lahi",
+  url: "https://arkellahi.com",
+  jobTitle: "Full-Stack Developer",
+  address: { "@type": "PostalAddress", addressLocality: "Tirana", addressCountry: "AL" },
+  sameAs: [
+    personalInfo.linkedin,
+    personalInfo.github,
+    personalInfo.githubAlt,
+    personalInfo.githubLegacy,
+  ],
+  hasCredential: certifications
+    .filter((c) => c.featured)
+    .map((c) => ({
+      "@type": "EducationalOccupationalCredential",
+      name: c.name,
+      credentialCategory: "certification",
+      recognizedBy: { "@type": "Organization", name: c.issuer },
+      url: c.verifyUrl,
+    })),
+}
+
+const siteDescription =
+  "Arkel Lahi is a full-stack developer in Tirana, Albania, and a Microsoft Certified Azure AI Developer (AI-200, AI-103). Next.js, TypeScript, .NET and PostgreSQL — business software with AI where it helps."
+
 export const metadata: Metadata = {
-  title: "Arkel Lahi - Senior Full-Stack Developer | AI · Fintech · Healthcare",
-  description:
-    "Senior Full-Stack Developer with 8+ years of experience specializing in AI, Fintech, and Healthcare. Expert in React, Next.js, Node.js, and cloud technologies.",
-  keywords: ["Full Stack Developer", "React", "Next.js", "AI", "Fintech", "Healthcare", "TypeScript", "Node.js"],
-  authors: [{ name: "Arkel Lahi" }],
+  metadataBase: new URL("https://arkellahi.com"),
+  title: "Arkel Lahi — Full-Stack Developer | Microsoft Certified Azure AI Developer",
+  description: siteDescription,
+  keywords: [
+    "Arkel Lahi",
+    "Full Stack Developer",
+    "Microsoft Certified",
+    "Azure AI",
+    "AI-200",
+    "AI-103",
+    "Next.js",
+    "TypeScript",
+    ".NET",
+    "Tirana",
+    "Albania",
+  ],
+  authors: [{ name: "Arkel Lahi", url: "https://arkellahi.com" }],
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Arkel Lahi - Senior Full-Stack Developer",
-    description: "Senior Full-Stack Developer with 8+ years of experience specializing in AI, Fintech, and Healthcare.",
+    title: "Arkel Lahi — Full-Stack Developer | Microsoft Certified Azure AI Developer",
+    description: siteDescription,
     url: "https://arkellahi.com",
-    siteName: "Arkel Lahi Portfolio",
+    siteName: "Arkel Lahi",
     locale: "en_US",
-    type: "website",
+    type: "profile",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Arkel Lahi - Senior Full-Stack Developer",
-    description: "Senior Full-Stack Developer with 8+ years of experience specializing in AI, Fintech, and Healthcare.",
+    title: "Arkel Lahi — Full-Stack Developer | Microsoft Certified Azure AI Developer",
+    description: siteDescription,
   },
   robots: {
     index: true,
@@ -67,6 +108,11 @@ export default function RootLayout({
       style={{ colorScheme: "dark" }}
     >
       <body className="dark">
+        <script
+          type="application/ld+json"
+          // Person schema helps search engines link this site, LinkedIn, GitHub and credentials to one name.
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"

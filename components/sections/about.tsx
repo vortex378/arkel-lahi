@@ -3,12 +3,12 @@
 import { motion } from "framer-motion"
 import { aboutBio, achievements } from "@/content/data"
 import { GradientCard } from "@/components/ui/gradient-card"
-import { MapPin, Briefcase, Target, Award } from "lucide-react"
+import { MapPin, BadgeCheck, Target, Award, ExternalLink } from "lucide-react"
 
 export function About() {
   const stats = [
     { icon: MapPin, label: "Location", value: aboutBio.location },
-    { icon: Briefcase, label: "Experience", value: aboutBio.experience },
+    { icon: BadgeCheck, label: "Certified", value: aboutBio.certified },
     { icon: Target, label: "Focus", value: aboutBio.focus },
   ]
 
@@ -113,6 +113,17 @@ export function About() {
                     <div className="text-4xl font-bold gradient-text">{achievement.value}</div>
                     <div className="font-semibold text-lg">{achievement.label}</div>
                     <p className="text-sm text-muted-foreground leading-relaxed">{achievement.description}</p>
+                    {achievement.href && (
+                      <a
+                        href={achievement.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline"
+                      >
+                        Verify
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
                 </GradientCard>
               </motion.div>

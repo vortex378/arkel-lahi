@@ -15,12 +15,11 @@ export function Hero() {
   }, [])
 
   const typewriterWords = [
-    "Senior Full-Stack Developer",
-    "Front-End Specialist",
-    "Back-End Expert",
-    "Cloud Architect",
-    "React & Next.js Developer",
-    ".NET Expert",
+    "Full-Stack Developer",
+    "Microsoft Certified: Azure AI",
+    "React & Next.js",
+    ".NET & PostgreSQL",
+    "AI Apps & Agents",
   ]
 
   return (
@@ -86,8 +85,8 @@ export function Hero() {
               transition={{ duration: 0.8, delay: 0.3 }}
               className="text-lg text-white/80 max-w-xl leading-relaxed"
             >
-              Delivering enterprise-grade web applications and cloud solutions with 8+ years of experience. Specializing
-              in Azure cloud-native development and system integration.
+              I build business software — approvals, scheduling, booking and payments — and add AI where it saves real
+              time. Microsoft Certified in Azure AI app and cloud development (AI-200, AI-103).
             </motion.p>
 
             {/* Tags */}
@@ -107,8 +106,15 @@ export function Hero() {
               </div>
               <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-sm">
                 <Server className="h-4 w-4" />
-                <span>Node.js & APIs</span>
+                <span>.NET & Azure</span>
               </div>
+              <a
+                href="#certifications"
+                className="flex items-center gap-2 px-4 py-2 rounded-full bg-white text-primary font-semibold shadow-lg text-sm hover:bg-white/90 transition-colors"
+              >
+                <Sparkles className="h-4 w-4" />
+                <span>View Certifications</span>
+              </a>
             </motion.div>
           </div>
 
