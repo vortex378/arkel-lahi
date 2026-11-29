@@ -25,7 +25,10 @@ export const metadata: Metadata = {
   keywords: ["Arkel Lahi", "software engineer", "full-stack developer", "Next.js", "TypeScript", ".NET", "Azure AI", "AI-200", "AI-103", "Tirana", "Albania", "AKSK", "National Cybersecurity Marathon"],
   alternates: { canonical: "/" },
   // Search Console ownership for https://www.arkellahi.com/
-  verification: { google: "MM4x4jpmcs4Y2ZoXoH_ijo24paHW_KwZvsJ7zlv-Srw" },
+  verification: {
+    google: "MM4x4jpmcs4Y2ZoXoH_ijo24paHW_KwZvsJ7zlv-Srw",
+    other: { "msvalidate.01": "98FD32F316154C152482E4FD04632545" },
+  },
   openGraph: {
     type: "profile",
     url: person.site,
