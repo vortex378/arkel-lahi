@@ -16,6 +16,7 @@ export const person = {
   github: "https://github.com/vortex378",
   githubAlt: "https://github.com/silivex",
   githubLegacy: "https://github.com/arkellahi82-tech",
+  microsoftLearn: "https://learn.microsoft.com/en-us/users/arkellahi-2802/",
   instagramStudio: "https://www.instagram.com/bluegrid_al",
   // The apex domain redirects here, so this is the canonical address.
   site: "https://www.arkellahi.com",
