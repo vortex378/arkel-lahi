@@ -11,18 +11,18 @@ import { ScrollProgress } from "@/components/scroll-progress"
 import { microsoftCerts, person } from "@/content/site"
 
 const description =
-  "Arkel Lahi is a full-stack software engineer in Tirana, Albania, building fast, secure web apps and AI features with Next.js, TypeScript, .NET and Azure. Microsoft Certified in Azure AI (AI-200, AI-103)."
+  "Arkel Lahi is a full-stack software engineer in Tirana, Albania. Microsoft Certified in Azure AI (AI-200, AI-103) and 3rd place in AKSK's National Cybersecurity Marathon 2025. Builds fast, secure web apps and AI features."
 
 export const metadata: Metadata = {
   metadataBase: new URL(person.site),
   title: {
-    default: "Arkel Lahi — Full-stack software engineer, Microsoft Certified in Azure AI",
+    default: "Arkel Lahi — Software engineer, Microsoft Certified, 3rd place AKSK Cybersecurity Marathon",
     template: "%s — Arkel Lahi",
   },
   description,
   applicationName: "Arkel Lahi",
   authors: [{ name: person.name, url: person.site }],
-  keywords: ["Arkel Lahi", "software engineer", "full-stack developer", "Next.js", "TypeScript", ".NET", "Azure AI", "AI-200", "AI-103", "Tirana", "Albania"],
+  keywords: ["Arkel Lahi", "software engineer", "full-stack developer", "Next.js", "TypeScript", ".NET", "Azure AI", "AI-200", "AI-103", "Tirana", "Albania", "AKSK", "National Cybersecurity Marathon"],
   alternates: { canonical: "/" },
   // Search Console ownership for https://www.arkellahi.com/
   verification: { google: "MM4x4jpmcs4Y2ZoXoH_ijo24paHW_KwZvsJ7zlv-Srw" },
@@ -49,6 +49,7 @@ const personJsonLd = {
   name: person.name,
   url: person.site,
   jobTitle: "Full-Stack Software Engineer",
+  award: "3rd place, National Cybersecurity Marathon 2025 (AKSK, student category)",
   knowsAbout: ["Software engineering", "Web development", "Artificial intelligence", "Microsoft Azure", "Cybersecurity", "Computer networks"],
   address: { "@type": "PostalAddress", addressLocality: "Tirana", addressCountry: "AL" },
   sameAs: [person.linkedin, person.github, person.githubAlt, person.githubLegacy],
