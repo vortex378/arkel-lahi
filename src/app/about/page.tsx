@@ -11,7 +11,7 @@ import { glowBox } from "@/lib/glow"
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Arkel Lahi: full-stack software engineer from Tirana and Second Lieutenant in the Albanian Armed Forces, specializing in cyber, networks and AI intelligence.",
+    "Arkel Lahi: full-stack software engineer from Tirana and officer cadet at Albania's Armed Forces Academy, focused on cyber, networks and AI intelligence.",
   alternates: { canonical: "/about" },
 }
 
@@ -44,7 +44,7 @@ const tint = (rgb: string) => ({ "--spot-color": rgb }) as CSSProperties
 export default function AboutPage() {
   return (
     <Page>
-      <PageHero kicker="About me" title="Engineer by craft. Officer by service." lead={about.intro} tone="violet" />
+      <PageHero kicker="About me" title="Engineer by craft. Officer in training." lead={about.intro} tone="violet" />
 
       {/* Bio */}
       <section className="shell grid gap-10 pb-24 md:grid-cols-[minmax(0,22rem)_1fr] md:gap-16 md:pb-32">
@@ -88,13 +88,13 @@ export default function AboutPage() {
         </div>
         <div className="shell py-24 md:py-32">
           <p data-reveal className="kicker">
-            Military service, {service.force}
+            {service.academy}, graduating {service.graduation}
           </p>
           <h2 id="service" className="display mt-6 text-[clamp(3rem,9vw,8rem)]">
             <span data-scramble>{service.rank}</span>
           </h2>
           <p data-reveal className="mt-6 max-w-2xl text-[clamp(1.1rem,1.6vw,1.35rem)] text-mist">
-            Specializing in cyber, networks and AI intelligence. Trained at the {service.academy}.
+            Studying Information Technology and Cyber Security, with a focus on cyber, networks and AI intelligence.
           </p>
 
           <div className="mt-14 grid gap-5 md:grid-cols-3">

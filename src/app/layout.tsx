@@ -48,7 +48,7 @@ const personJsonLd = {
   "@type": "Person",
   name: person.name,
   url: person.site,
-  jobTitle: ["Full-Stack Software Engineer", "Second Lieutenant"],
+  jobTitle: "Full-Stack Software Engineer",
   knowsAbout: ["Software engineering", "Web development", "Artificial intelligence", "Microsoft Azure", "Cybersecurity", "Computer networks"],
   address: { "@type": "PostalAddress", addressLocality: "Tirana", addressCountry: "AL" },
   sameAs: [person.linkedin, person.github, person.githubAlt, person.githubLegacy],

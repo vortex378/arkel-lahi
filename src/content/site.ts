@@ -4,7 +4,7 @@
 
 export const person = {
   name: "Arkel Lahi",
-  rank: "Second Lieutenant",
+  rank: "Officer Cadet",
   specialization: "Cyber, Networks and AI Intelligence",
   role: "Full-stack developer",
   location: "Tirana, Albania",
@@ -385,13 +385,14 @@ export const about = {
     "I'm a full-stack software engineer from Tirana. I build fast, secure web apps and AI features with Next.js, TypeScript, .NET and PostgreSQL, and I'm Microsoft Certified in Azure AI.",
   paragraphs: [
     "I care about the parts users never see as much as the parts they do: business rules that can't be bypassed, data that stays consistent when two people click at once, and interfaces that feel quick on a cheap phone.",
-    "I also serve as a Second Lieutenant in the Albanian Armed Forces, specializing in cyber, networks and AI intelligence. That training shapes how I build: assume something will go wrong, and design so it fails safely.",
+    "I'm also an officer cadet at Albania's Armed Forces Academy, studying Information Technology and Cyber Security and graduating in 2027. That training shapes how I build: assume something will go wrong, and design so it fails safely.",
     "Outside of service I run BlueGrid, a small studio building websites for local businesses, and I'm open to full-time engineering roles, remote or in Tirana.",
   ],
 }
 
 export const service = {
-  rank: "Second Lieutenant",
+  rank: "Officer Cadet",
+  graduation: "2027",
   force: "Albanian Armed Forces",
   academy: "Armed Forces Academy (AFA)",
   specialization: [
