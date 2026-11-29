@@ -55,7 +55,7 @@ const personJsonLd = {
   award: "3rd place, National Cybersecurity Marathon 2025 (AKSK, student category)",
   knowsAbout: ["Software engineering", "Web development", "Artificial intelligence", "Microsoft Azure", "Cybersecurity", "Computer networks"],
   address: { "@type": "PostalAddress", addressLocality: "Tirana", addressCountry: "AL" },
-  sameAs: [person.linkedin, person.github, person.githubAlt, person.githubLegacy],
+  sameAs: [person.linkedin, person.github, person.githubAlt, person.githubLegacy, person.microsoftLearn],
   hasCredential: microsoftCerts.map((c) => ({
     "@type": "EducationalOccupationalCredential",
     name: `Microsoft Certified: ${c.name}`,
