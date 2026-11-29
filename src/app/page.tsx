@@ -113,9 +113,9 @@ export default function Home() {
         <div className="grid gap-5 md:grid-cols-2">
           <Link href="/about" data-reveal className="spot group relative overflow-hidden p-8 md:p-10" style={spot("255 122 69")}>
             <div aria-hidden="true" className="pointer-events-none" style={glowBox("255 122 69", 0.22, "26rem", { right: "-10rem", top: "-10rem" })} />
-            <h2 className="heading text-[clamp(1.9rem,3.2vw,2.8rem)]">Second Lieutenant, cyber, networks and AI intelligence.</h2>
+            <h2 className="heading text-[clamp(1.9rem,3.2vw,2.8rem)]">Officer cadet in cyber, networks and AI intelligence.</h2>
             <p className="mt-4 max-w-md text-mist">
-              Officer in the Albanian Armed Forces, and 3rd place in Albania&apos;s National Cybersecurity Marathon 2025.
+              At Albania&apos;s Armed Forces Academy, graduating in 2027, and 3rd place in the National Cybersecurity Marathon 2025.
             </p>
             <span className="mt-8 inline-flex items-center gap-2 font-[620]">
               <span className="link-glow">Read about me</span>

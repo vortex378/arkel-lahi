@@ -1,6 +1,6 @@
 # arkellahi.com
 
-Personal website of Arkel Lahi: full-stack software engineer, Microsoft Certified in Azure AI, and Second Lieutenant specializing in cyber, networks and AI intelligence.
+Personal website of Arkel Lahi: full-stack software engineer, Microsoft Certified in Azure AI, and officer cadet at the Armed Forces Academy (graduating 2027), focused on cyber, networks and AI intelligence.
 
 **Live:** [arkellahi.com](https://arkellahi.com)
 
