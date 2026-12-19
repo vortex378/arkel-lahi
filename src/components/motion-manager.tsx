@@ -6,6 +6,7 @@ import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { SplitText } from "gsap/SplitText"
 import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin"
+import { introDelay } from "@/lib/intro"
 
 gsap.registerPlugin(ScrollTrigger, SplitText, ScrambleTextPlugin)
 
@@ -18,6 +19,13 @@ gsap.registerPlugin(ScrollTrigger, SplitText, ScrambleTextPlugin)
  *  data-parallax="0.15"  drifts against the scroll by that fraction
  *  data-draw             SVG strokes draw in when the element enters
  *  data-play             CSS animations inside pause while the element is off screen
+ *  data-words            each word lights up from dim to full as the text scrolls through the view
+ *  data-x-scrub="-12"    slides sideways by that many percent as it scrolls past (for big type rows);
+ *                        add data-x-scrub-md to keep it still on phones
+ *  data-rise             tips up from the floor in 3D as it scrolls into view (cards)
+ *  data-hero-out="-20"   hero content drifts by that many percent and fades as the hero scrolls away
+ *  data-mark             giant wordmark whose letters rise one by one as it comes into view
+ *  data-track            a timeline whose rail fills with the scroll and lights each step
  *
  * Everything animates transform and opacity only, so motion stays on the GPU.
  */
@@ -31,7 +39,7 @@ export function MotionManager() {
 
     const ctx = gsap.context(() => {
       if (reduce) {
-        document.querySelectorAll("[data-split],[data-reveal]").forEach((el) => el.classList.add("is-in"))
+        document.querySelectorAll("[data-split],[data-reveal],[data-words]").forEach((el) => el.classList.add("is-in"))
         return
       }
 
@@ -39,7 +47,7 @@ export function MotionManager() {
       document.fonts.ready.then(() => {
         document.querySelectorAll<HTMLElement>("[data-split]").forEach((el) => {
           const now = el.dataset.split === "now"
-          const delay = Number(el.dataset.delay ?? 0)
+          const delay = Number(el.dataset.delay ?? 0) + (now ? introDelay() : 0)
           const split = SplitText.create(el, {
             type: "lines",
             mask: "lines",
@@ -73,7 +81,7 @@ export function MotionManager() {
           gsap.fromTo(
             els,
             { opacity: 0, y: 42 },
-            { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: 0.09, force3D: true, clearProps: "transform" },
+            { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: 0.09, delay: introDelay(), force3D: true, clearProps: "transform" },
           )
         },
       })
@@ -96,6 +104,108 @@ export function MotionManager() {
           ease: "none",
           scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true },
         })
+      })
+
+      // Words that light up with the scroll (read-along text)
+      document.fonts.ready.then(() => {
+        document.querySelectorAll<HTMLElement>("[data-words]").forEach((el) => {
+          const split = SplitText.create(el, { type: "words", wordsClass: "lit-word" })
+          splits.push(split)
+          gsap.fromTo(
+            split.words,
+            { opacity: 0.16 },
+            {
+              opacity: 1,
+              ease: "none",
+              stagger: 0.12,
+              scrollTrigger: { trigger: el, start: "top 82%", end: "bottom 48%", scrub: 0.6 },
+            },
+          )
+        })
+        ScrollTrigger.refresh()
+      })
+
+      // Big type rows that drift sideways with the scroll
+      document.querySelectorAll<HTMLElement>("[data-x-scrub]").forEach((el) => {
+        // data-x-scrub-md: wraps on phones, so it only drifts from tablet width up.
+        if (el.hasAttribute("data-x-scrub-md") && window.innerWidth < 768) return
+        const amount = Number(el.dataset.xScrub ?? -10)
+        gsap.fromTo(
+          el,
+          { xPercent: amount * -0.5 },
+          {
+            xPercent: amount * 0.5,
+            ease: "none",
+            scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: 0.5 },
+          },
+        )
+      })
+
+      // Cards that tip up out of the floor
+      document.querySelectorAll<HTMLElement>("[data-rise]").forEach((el, i) => {
+        gsap.fromTo(
+          el,
+          { rotateX: -38, y: 90, opacity: 0, transformPerspective: 1100, transformOrigin: "50% 100%" },
+          {
+            rotateX: 0,
+            y: 0,
+            opacity: 1,
+            ease: "power2.out",
+            scrollTrigger: { trigger: el, start: `top ${98 - (i % 4) * 2}%`, end: "top 62%", scrub: 0.6 },
+          },
+        )
+      })
+
+      // Timelines: the rail fills with the scroll and each step lights up as the fill reaches it
+      document.querySelectorAll<HTMLElement>("[data-track]").forEach((track) => {
+        track.classList.add("track-live")
+        const fill = track.querySelector("[data-track-fill]")
+        const items = Array.from(track.querySelectorAll<HTMLElement>("[data-track-item]"))
+        if (fill) {
+          gsap.fromTo(
+            fill,
+            { scaleY: 0 },
+            { scaleY: 1, ease: "none", scrollTrigger: { trigger: track, start: "top 62%", end: "bottom 62%", scrub: 0.4 } },
+          )
+        }
+        items.forEach((item) => {
+          ScrollTrigger.create({
+            trigger: item,
+            start: "top 62%",
+            onEnter: () => item.classList.add("is-lit"),
+            onLeaveBack: () => item.classList.remove("is-lit"),
+          })
+        })
+      })
+
+      // Hero content that drifts and fades as the hero leaves the screen
+      document.querySelectorAll<HTMLElement>("[data-hero-out]").forEach((el) => {
+        const section = el.closest("section") ?? el
+        gsap.to(el, {
+          yPercent: Number(el.dataset.heroOut || -18),
+          opacity: 0.15,
+          ease: "none",
+          scrollTrigger: { trigger: section, start: "top top", end: "bottom top", scrub: true },
+        })
+      })
+
+      // Giant wordmark: letters rise in turn as it comes up from the bottom of the page
+      document.fonts.ready.then(() => {
+        document.querySelectorAll<HTMLElement>("[data-mark]").forEach((el) => {
+          const split = SplitText.create(el, { type: "chars", charsClass: "mark-char" })
+          splits.push(split)
+          gsap.fromTo(
+            split.chars,
+            { yPercent: 105 },
+            {
+              yPercent: 0,
+              ease: "none",
+              stagger: 0.06,
+              scrollTrigger: { trigger: el, start: "top bottom", end: "max", scrub: 0.5 },
+            },
+          )
+        })
+        ScrollTrigger.refresh()
       })
 
       // SVG line drawing

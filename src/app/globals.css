@@ -652,6 +652,560 @@ html.lenis body {
   animation-play-state: paused !important;
 }
 
+/* ───────────────────────────── Nightshift (the game) ───────────────────────────── */
+/* The game's own light: hot magenta from its intro, used only in its sections. */
+.nightshift {
+  --night: 255 46 126;
+  --night-soft: 255 92 152;
+}
+.ns-glow {
+  background: radial-gradient(closest-side, rgb(var(--night) / 0.38), rgb(139 108 255 / 0.14) 55%, transparent);
+  will-change: transform, opacity;
+}
+.ns-frame {
+  will-change: clip-path;
+  box-shadow: 0 40px 120px -40px rgb(var(--night) / 0.55);
+}
+.ns-scrim {
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgb(3 5 12 / 0.92) 0%, rgb(3 5 12 / 0.55) 30%, transparent 62%),
+    linear-gradient(to right, rgb(3 5 12 / 0.55), transparent 55%);
+}
+@media (max-width: 1023px) {
+  .ns-scrim {
+    background: linear-gradient(to top, rgb(3 5 12 / 0.35), transparent 50%);
+  }
+}
+.ns-scrim-strong {
+  background:
+    linear-gradient(to top, rgb(3 5 12 / 0.95) 0%, rgb(3 5 12 / 0.6) 38%, rgb(3 5 12 / 0.15) 70%),
+    linear-gradient(to right, rgb(3 5 12 / 0.6), transparent 60%);
+}
+/* "Night" and "shift": the two halves of the word part around the window as you scroll. */
+.ns-word {
+  font-size: clamp(6rem, 15.5vw, 17rem);
+  font-weight: 820;
+  font-stretch: 125%;
+  line-height: 0.8;
+  letter-spacing: -0.055em;
+  color: #fff;
+  mix-blend-mode: difference;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.ns-title {
+  text-shadow: 0 0 60px rgb(var(--night) / 0.55);
+}
+.btn-night {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.95rem 1.6rem;
+  border-radius: 999px;
+  font-weight: 660;
+  font-stretch: 108%;
+  color: #fff;
+  background: linear-gradient(105deg, #ff2e7e, #ff5c98 55%, #b05cff);
+  box-shadow:
+    0 0 0 1px rgb(255 92 152 / 0.5),
+    0 12px 44px -8px rgb(255 46 126 / 0.75);
+  transition:
+    box-shadow 400ms var(--ease-out-expo),
+    transform 400ms var(--ease-out-expo);
+}
+.btn-night:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 0 1px rgb(255 160 196 / 0.8),
+    0 16px 60px -6px rgb(255 46 126 / 0.9),
+    0 0 120px -10px rgb(176 92 255 / 0.7);
+}
+
+/* Full-screen video player. */
+.intro-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100svh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #000;
+  color: #fff;
+}
+.intro-dialog::backdrop {
+  background: rgb(0 0 0 / 0.9);
+}
+.intro-dialog[open] {
+  animation: intro-in 520ms var(--ease-out-expo);
+}
+@keyframes intro-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+/* Label that follows the pointer over click targets (data-cursor). */
+.cursor-label {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 70;
+  display: flex;
+  height: 5.75rem;
+  width: 5.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-void);
+  font-size: 0.86rem;
+  font-weight: 680;
+  font-stretch: 110%;
+  line-height: 1.1;
+  text-align: center;
+  pointer-events: none;
+  box-shadow: 0 10px 40px -10px rgb(0 0 0 / 0.6);
+  opacity: 0;
+}
+@media (hover: none) {
+  .cursor-label {
+    display: none;
+  }
+}
+
+/* ───────────────────────────── Live site index ───────────────────────────── */
+.site-row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.35rem;
+  padding: 1.6rem 0.25rem;
+  overflow: hidden;
+}
+@media (min-width: 48rem) {
+  .site-row {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 0.8fr);
+    align-items: center;
+    gap: 2rem;
+    padding: 1.9rem 1.25rem;
+  }
+}
+.site-row-fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgb(var(--accent) / 0.2), rgb(var(--accent) / 0.04) 70%);
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  transition: transform 650ms var(--ease-out-expo);
+}
+.site-row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 1px;
+  width: 100%;
+  background: rgb(var(--accent));
+  box-shadow: 0 0 16px rgb(var(--accent) / 0.8);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 800ms var(--ease-out-expo);
+}
+.site-row-name {
+  font-size: clamp(1.9rem, 4.2vw, 3.4rem);
+  color: rgb(238 241 251 / 0.78);
+  transition:
+    transform 650ms var(--ease-out-expo),
+    color 400ms;
+}
+.site-row-note {
+  color: var(--color-mist);
+  font-size: 0.98rem;
+}
+.site-row-domain {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--color-dim);
+  transition: color 400ms;
+}
+@media (min-width: 48rem) {
+  .site-row-domain {
+    justify-self: end;
+  }
+}
+@media (hover: hover) {
+  .site-row:hover .site-row-fill {
+    transform: scaleY(1);
+  }
+  .site-row:hover::after {
+    transform: scaleX(1);
+  }
+  .site-row:hover .site-row-name {
+    color: #fff;
+    transform: translateX(0.6rem);
+  }
+  .site-row:hover .site-row-domain {
+    color: rgb(var(--accent));
+  }
+}
+.site-row:focus-visible .site-row-fill {
+  transform: scaleY(1);
+}
+
+/* ───────────────────────────── About ───────────────────────────── */
+/* The middle hero line is drawn, not filled, so the three lines read as a set. */
+.about-line-alt,
+.about-line-alt .split-line {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(178 196 255 / 0.75);
+}
+.lit-word {
+  will-change: opacity;
+}
+
+/* Specialization cards that stack as you scroll. */
+.spec-card {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgb(var(--tint) / 0.32), transparent 60%),
+    linear-gradient(160deg, #111a3d, #070b1b 70%);
+  border: 1px solid rgb(var(--tint) / 0.32);
+  box-shadow:
+    0 -20px 60px -30px rgb(0 0 0 / 0.9),
+    0 40px 90px -50px rgb(var(--tint) / 0.6);
+  min-height: clamp(19rem, 42svh, 26rem);
+  will-change: transform, filter;
+}
+.spec-card-glow {
+  position: absolute;
+  right: -8rem;
+  bottom: -10rem;
+  width: 22rem;
+  height: 22rem;
+  border-radius: 999px;
+  background: radial-gradient(closest-side, rgb(var(--tint) / 0.35), transparent);
+  pointer-events: none;
+}
+
+/* Timeline rail that fills with the scroll. */
+.timeline-rail,
+.timeline-fill {
+  position: absolute;
+  left: 5px;
+  top: 0.55rem;
+  bottom: 0;
+  width: 1px;
+}
+.timeline-rail {
+  background: rgb(140 165 255 / 0.18);
+}
+.timeline-fill {
+  background: linear-gradient(to bottom, #58e6ff, #8b6cff 70%, #3ce38a);
+  box-shadow: 0 0 14px rgb(88 230 255 / 0.8);
+  transform-origin: 50% 0;
+}
+.timeline-dot {
+  position: absolute;
+  left: 0;
+  top: 0.45rem;
+  height: 11px;
+  width: 11px;
+  border-radius: 999px;
+  border: 1px solid #58e6ff;
+  background: #58e6ff;
+  box-shadow: 0 0 16px rgb(88 230 255);
+  transition:
+    background-color 500ms var(--ease-out-expo),
+    box-shadow 500ms var(--ease-out-expo),
+    transform 500ms var(--ease-out-expo);
+}
+.timeline-dot.is-now {
+  border-color: #3ce38a;
+  background: #3ce38a;
+  box-shadow: 0 0 16px rgb(60 227 138);
+}
+.timeline-date {
+  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  font-weight: 650;
+  font-stretch: 112%;
+  color: var(--color-cyan);
+  transition: color 500ms;
+}
+.timeline-title,
+.timeline-item p,
+.timeline-item a {
+  transition:
+    color 500ms,
+    opacity 500ms;
+}
+/* While the motion runs, steps wait dim until the fill reaches them. */
+.track-live .timeline-item:not(.is-lit) .timeline-dot {
+  background: var(--color-void);
+  box-shadow: none;
+  border-color: rgb(140 165 255 / 0.35);
+  transform: scale(0.8);
+}
+.track-live .timeline-item:not(.is-lit) .timeline-date {
+  color: var(--color-dim);
+}
+.track-live .timeline-item:not(.is-lit) .timeline-title {
+  color: rgb(238 241 251 / 0.4);
+}
+.track-live .timeline-item:not(.is-lit) :is(p:not(.timeline-date), a) {
+  opacity: 0.45;
+}
+
+/* Tool rows. */
+.tool-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  gap: 0 0.55em;
+  white-space: nowrap;
+  font-size: clamp(2.2rem, 6vw, 5.4rem);
+}
+.tool-item {
+  color: rgb(238 241 251 / 0.88);
+  font-size: 1em;
+}
+.tool-item:nth-child(even) {
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgb(178 196 255 / 0.6);
+}
+.tool-item + .tool-item::before {
+  content: "";
+  display: inline-block;
+  width: 0.16em;
+  height: 0.16em;
+  margin-right: 0.55em;
+  border-radius: 999px;
+  vertical-align: 0.3em;
+  background: #58e6ff;
+  box-shadow: 0 0 12px rgb(88 230 255);
+}
+
+/* ───────────────────────────── Credentials ───────────────────────────── */
+/* The fanned deck of certificates in the hero. */
+.deck-card {
+  bottom: 1.5rem;
+  width: 7.4rem;
+  height: 10.4rem;
+  margin-left: -3.7rem;
+  transform-origin: 50% 260%;
+  will-change: transform;
+}
+@media (min-width: 48rem) {
+  .deck-card {
+    width: 10.6rem;
+    height: 15rem;
+    margin-left: -5.3rem;
+  }
+}
+.deck-face {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  border-radius: 1.05rem;
+  padding: 0.85rem;
+  background:
+    radial-gradient(120% 70% at 0% 0%, rgb(var(--tint) / 0.42), transparent 60%),
+    linear-gradient(165deg, #121c42, #070b1b 75%);
+  border: 1px solid rgb(var(--tint) / 0.45);
+  box-shadow:
+    -10px 0 30px -12px rgb(0 0 0 / 0.85),
+    0 20px 50px -24px rgb(var(--tint) / 0.7);
+  transition: transform 500ms var(--ease-out-expo);
+}
+@media (min-width: 48rem) {
+  .deck-face {
+    padding: 1.1rem;
+  }
+}
+.deck-mark {
+  margin-top: 0.8rem;
+  height: 2px;
+  width: 2.2rem;
+  border-radius: 2px;
+  background: rgb(var(--tint));
+  box-shadow: 0 0 12px rgb(var(--tint));
+}
+@media (hover: hover) {
+  .deck-card:hover .deck-face {
+    transform: translateY(-1.6rem);
+  }
+}
+
+/* The giant word behind the Microsoft cards. */
+.ms-word {
+  font-size: clamp(8rem, 21vw, 22rem);
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(88 230 255 / 0.28);
+}
+
+/* ───────────────────────────── First-visit intro ───────────────────────────── */
+@property --intro-n {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+.intro {
+  display: none;
+}
+html.intro-play .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding-inline: clamp(1.25rem, 6vw, 6rem);
+  background:
+    radial-gradient(900px 600px at 80% 10%, rgb(76 141 255 / 0.22), transparent 60%),
+    radial-gradient(700px 500px at 10% 90%, rgb(255 46 126 / 0.14), transparent 60%),
+    var(--color-void);
+  pointer-events: none;
+  clip-path: inset(0 0 0 0);
+  animation: intro-lift 0.8s var(--ease-in-out-quart) 0.95s forwards;
+}
+.intro-name {
+  display: flex;
+  overflow: hidden;
+  font-size: clamp(3.2rem, 13vw, 12rem);
+  padding-bottom: 0.06em;
+}
+.intro-name span {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: intro-char 0.9s var(--ease-out-expo) forwards;
+}
+.intro-role {
+  margin-top: 1rem;
+  color: var(--color-mist);
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  opacity: 0;
+  animation: intro-fade 0.6s ease 0.35s forwards;
+}
+.intro-count {
+  position: absolute;
+  right: clamp(1.25rem, 6vw, 6rem);
+  bottom: clamp(1.5rem, 6vh, 4rem);
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  color: var(--color-cyan);
+  counter-reset: intro var(--intro-n);
+  animation: intro-count 0.9s cubic-bezier(0.6, 0, 0.3, 1) forwards;
+}
+.intro-count::after {
+  content: counter(intro) "%";
+}
+.intro-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #58e6ff, #8b6cff, #ff2e7e);
+  box-shadow: 0 0 18px rgb(88 230 255 / 0.9);
+  animation: intro-bar 0.9s cubic-bezier(0.6, 0, 0.3, 1) forwards;
+}
+@keyframes intro-char {
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes intro-fade {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes intro-count {
+  to {
+    --intro-n: 100;
+  }
+}
+@keyframes intro-bar {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes intro-lift {
+  to {
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+  }
+}
+
+/* ───────────────────────────── Footer wordmark ───────────────────────────── */
+.footer-mark {
+  --mark-fill: linear-gradient(to bottom, rgb(238 241 251 / 0.95), rgb(140 165 255 / 0.4) 70%, rgb(140 165 255 / 0.06));
+  display: block;
+  overflow: hidden;
+  margin: 2.5rem 0 -0.16em;
+  padding-inline: clamp(0.5rem, 1.5vw, 1.5rem);
+  font-size: clamp(3.4rem, 19.2vw, 26rem);
+  line-height: 0.86;
+  white-space: nowrap;
+  text-align: center;
+  background: var(--mark-fill);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  user-select: none;
+}
+/* Split into moving letters, each one carries the fill itself. */
+.footer-mark:has(.mark-char) {
+  background: none;
+}
+.mark-char {
+  background: var(--mark-fill);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  will-change: transform;
+}
+
+/* Giant outlined word behind inner-page heroes. */
+.page-word {
+  font-size: clamp(6rem, 22vw, 22rem);
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(140 165 255 / 0.16);
+}
+
+/* Studio steps waiting for the line to reach them. */
+.step,
+.step h3,
+.step p,
+.step-num {
+  transition:
+    color 500ms,
+    opacity 500ms,
+    border-color 500ms,
+    box-shadow 500ms;
+}
+.track-live .step:not(.is-lit) .step-num {
+  color: var(--color-dim);
+  border-color: rgb(140 165 255 / 0.2);
+  box-shadow: none;
+}
+.track-live .step:not(.is-lit) :is(h3, p) {
+  opacity: 0.35;
+}
+
 /* ───────────────────────────── Reveal states ───────────────────────────── */
 /* Hidden only when JavaScript is running; shown anyway if scripts fail. */
 .js [data-reveal]:not(.is-in),

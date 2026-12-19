@@ -3,6 +3,8 @@ import { glowBox } from "@/lib/glow"
 
 type Props = {
   kicker: string
+  // A giant outlined word behind the hero that drifts as you scroll; defaults to the kicker.
+  word?: string
   title: ReactNode
   lead?: ReactNode
   children?: ReactNode
@@ -17,17 +19,20 @@ const tones: Record<string, [[string, number], [string, number]]> = {
 }
 
 // Inner-page header: drifting light, a fine grid revealed under the glow, a split-reveal title.
-export function PageHero({ kicker, title, lead, children, tone = "azure" }: Props) {
+export function PageHero({ kicker, word, title, lead, children, tone = "azure" }: Props) {
   const [a, b] = tones[tone]
   return (
-    <section className="relative isolate overflow-hidden" data-play>
+    <section className="relative isolate overflow-clip" data-play>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="animate-drift" style={glowBox(a[0], a[1], "76rem", { right: "calc(-10% - 15rem)", top: "calc(-30% - 15rem)" })} />
         <div className="animate-drift [animation-delay:-8s]" style={glowBox(b[0], b[1] * 0.6, "64rem", { left: "calc(-15% - 15rem)", top: "calc(10% - 15rem)" })} />
         <div className="absolute inset-0 bg-[linear-gradient(rgb(140_165_255/0.07)_1px,transparent_1px),linear-gradient(90deg,rgb(140_165_255/0.07)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_70%_60%_at_70%_20%,#000_20%,transparent_75%)]" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-void" />
       </div>
-      <div className="shell pb-16 pt-40 md:pb-24 md:pt-52">
+      <p aria-hidden="true" data-x-scrub="-22" className="page-word display pointer-events-none absolute -bottom-[0.12em] left-0 -z-10 whitespace-nowrap">
+        {word ?? kicker}
+      </p>
+      <div data-hero-out="-14" className="shell pb-16 pt-40 md:pb-24 md:pt-52">
         <p data-reveal className="kicker">
           {kicker}
         </p>

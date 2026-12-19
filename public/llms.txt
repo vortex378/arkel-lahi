@@ -1,0 +1,26 @@
+# Arkel Lahi
+
+> Arkel Lahi is an Albanian software engineer and game developer based in Tirana, Albania. He builds fast, secure web apps and AI features (Next.js, TypeScript, .NET, PostgreSQL, Microsoft Azure) and is developing Nightshift Legends, a mobile racing game made in Unity, which he designs, codes and playtests himself.
+
+- Roles: full-stack software engineer, game developer, game tester
+- Location: Tirana, Albania
+- Credentials: Microsoft Certified: Azure AI Cloud Developer Associate (AI-200) and Azure AI Apps and Agents Developer Associate (AI-103), seven HackerRank certificates, courses from Tirana Center of Technology and Udemy
+- Award: 3rd place, National Cybersecurity Marathon 2025 (AKSK, student category)
+- Also: officer cadet at Albania's Armed Forces Academy (graduating 2027); runs BlueGrid, a web studio for businesses in Albania
+- Open to full-time engineering roles, remote or in Tirana
+
+## Pages
+
+- [Home](https://www.arkellahi.com/): overview, projects, live client sites
+- [Nightshift Legends](https://www.arkellahi.com/nightshift-legends): his mobile racing game, with its intro and trailer
+- [Work](https://www.arkellahi.com/work): software projects with live demos and source code
+- [Credentials](https://www.arkellahi.com/credentials): every certificate, with verification links
+- [About](https://www.arkellahi.com/about): background and timeline
+- [Studio](https://www.arkellahi.com/studio): BlueGrid websites for businesses
+- [Contact](https://www.arkellahi.com/contact)
+
+## Profiles
+
+- [LinkedIn](https://www.linkedin.com/in/arkel-lahi)
+- [GitHub](https://github.com/vortex378)
+- [Microsoft Learn](https://learn.microsoft.com/en-us/users/arkellahi-2802/)

@@ -6,7 +6,7 @@ export const person = {
   name: "Arkel Lahi",
   rank: "Officer Cadet",
   specialization: "Cyber, Networks and AI Intelligence",
-  role: "Full-stack developer",
+  role: "Software engineer and game developer",
   location: "Tirana, Albania",
   coordinates: "41.3275° N, 19.8187° E",
   email: "arkellahi82@gmail.com",
@@ -29,12 +29,13 @@ export const transcriptUrl = "https://learn.microsoft.com/en-us/users/arkellahi-
 
 export type Certification = {
   name: string
-  issuer: "Microsoft" | "HackerRank" | "Udemy"
+  issuer: "Microsoft" | "HackerRank" | "Udemy" | "Tirana Center of Technology"
   exam?: string
-  issued: string
+  issued?: string
   expires?: string
   credentialId?: string
-  verifyUrl: string
+  // Left out where the issuer has no public verification page.
+  verifyUrl?: string
   skills: string[]
 }
 
@@ -130,13 +131,57 @@ export const otherCerts: Certification[] = [
     verifyUrl: "https://www.hackerrank.com/certificates/99e6f691d5dd",
     skills: ["Skill certificate"],
   },
+]
+
+// Courses and training, newest first. Same list as LinkedIn.
+export const courseCerts: Certification[] = [
+  {
+    name: "HTML, CSS and JavaScript",
+    issuer: "Udemy",
+    issued: "October 2025",
+    credentialId: "UC-6e2bd783-1475-40fc-96e3-5741c16e6369",
+    verifyUrl: "https://www.udemy.com/certificate/UC-6e2bd783-1475-40fc-96e3-5741c16e6369/",
+    skills: ["HTML", "CSS", "JavaScript"],
+  },
+  {
+    name: "JavaScript and PHP Programming Complete Course",
+    issuer: "Udemy",
+    issued: "August 2025",
+    skills: ["JavaScript", "PHP"],
+  },
+  {
+    name: "Database Developer",
+    issuer: "Tirana Center of Technology",
+    issued: "June 2025",
+    credentialId: "TCT25003DBA",
+    skills: ["SQL", "Databases"],
+  },
   {
     name: "C#",
     issuer: "Udemy",
     issued: "April 2025",
     credentialId: "UC-8f6ffa05-daff-4536-bb07-dda522257225",
     verifyUrl: "https://www.udemy.com/certificate/UC-8f6ffa05-daff-4536-bb07-dda522257225/",
-    skills: ["Course certificate"],
+    skills: ["C#"],
+  },
+  {
+    name: "Python Developer",
+    issuer: "Tirana Center of Technology",
+    issued: "March 2025",
+    credentialId: "TCT25002037YT",
+    skills: ["Python"],
+  },
+  {
+    name: "React.js",
+    issuer: "Tirana Center of Technology",
+    credentialId: "TCT25086FED",
+    skills: ["React"],
+  },
+  {
+    name: "Certified PHP Engineer",
+    issuer: "Udemy",
+    issued: "January 2024",
+    skills: ["PHP", "MySQL"],
   },
 ]
 
@@ -291,6 +336,107 @@ export const projects: Project[] = [
   },
 ]
 
+export type LiveSite = {
+  name: string
+  note: string
+  href: string
+  domain: string
+  group: "business" | "gaming"
+  accent: string
+}
+
+// Sites I built or rebuilt that are live today. Each one opens.
+export const liveSites: LiveSite[] = [
+  {
+    name: "Pizza Selvia",
+    note: "Pizzeria in Tirana: full menu with search, in Albanian and English",
+    href: "https://pizzaselvia.com",
+    domain: "pizzaselvia.com",
+    group: "business",
+    accent: "#FF7A45",
+  },
+  {
+    name: "Selvia Management",
+    note: "The pizzeria's staff app, behind a login",
+    href: "https://llogaria.pizzaselvia.com",
+    domain: "llogaria.pizzaselvia.com",
+    group: "business",
+    accent: "#4C8DFF",
+  },
+  {
+    name: "Bujtina Portokallja",
+    note: "Guesthouse and restaurant in Levan, Fier",
+    href: "https://bujtinaportokallja.al",
+    domain: "bujtinaportokallja.al",
+    group: "business",
+    accent: "#FFA53D",
+  },
+  {
+    name: "Albanian Tours Hub",
+    note: "Multilingual tour booking",
+    href: "https://albaniatours-hub.com/en",
+    domain: "albaniatours-hub.com",
+    group: "business",
+    accent: "#FFC24B",
+  },
+  {
+    name: "Lujon Flowers",
+    note: "Bilingual florist website",
+    href: "https://joniz.vercel.app",
+    domain: "joniz.vercel.app",
+    group: "business",
+    accent: "#FF6FA8",
+  },
+  {
+    name: "Geni Manuka",
+    note: "Online honey store",
+    href: "https://manuka-albania-xi.vercel.app",
+    domain: "manuka-albania-xi.vercel.app",
+    group: "business",
+    accent: "#F5B83D",
+  },
+  {
+    name: "Cobra Community",
+    note: "Forum and live server stats for a Counter-Strike 1.6 community",
+    href: "https://cobracommunity.com",
+    domain: "cobracommunity.com",
+    group: "gaming",
+    accent: "#3CE38A",
+  },
+  {
+    name: "Zombyy.NET",
+    note: "Home of a Counter-Strike 1.6 zombie server",
+    href: "https://www.zombyy.net",
+    domain: "zombyy.net",
+    group: "gaming",
+    accent: "#58E6FF",
+  },
+]
+
+export function liveSitesFor(group: LiveSite["group"]) {
+  return liveSites.filter((s) => s.group === group)
+}
+
+// My own game. Kept short on purpose: the intro does the talking.
+export const game = {
+  name: "Nightshift Legends",
+  slug: "nightshift-legends",
+  kind: "Mobile racing game",
+  summary:
+    "A street racer for phones with neon city nights, supercars and short, fast races, made to take on Asphalt Legends and Need for Speed.",
+  role: "Design, code and playtesting",
+  facts: [
+    { label: "Genre", value: "Street racing" },
+    { label: "Platforms", value: "iPhone and Android" },
+    { label: "Engine", value: "Unity" },
+    { label: "Status", value: "In development" },
+    { label: "Made by", value: "Arkel Lahi, Tirana" },
+  ],
+  intro: { src: "/media/nightshift-intro.mp4", poster: "/media/nightshift-intro.jpg", seconds: 12 },
+  trailer: { src: "/media/nightshift-trailer.mp4", poster: "/media/nightshift-trailer.jpg", seconds: 30 },
+  loop: { src: "/media/nightshift-loop.mp4", poster: "/media/nightshift-loop.jpg" },
+}
+
 export const studio = {
   name: "BlueGrid",
   instagramHandle: "@bluegrid_al",
@@ -318,11 +464,8 @@ export const studio = {
     { title: "Build", body: "You see progress on a private preview link and give feedback as it takes shape." },
     { title: "Launch", body: "Your domain, analytics and search setup, plus a handover so you can update the basics yourself." },
   ],
-  clients: [
-    { name: "Albanian Tours Hub", note: "Multilingual tour booking", href: "https://albaniatours-hub.com/en" },
-    { name: "Lujon Flowers", note: "Bilingual florist website", href: "https://joniz.vercel.app" },
-    { name: "Geni Manuka", note: "Online honey store", href: "https://manuka-albania-xi.vercel.app" },
-  ],
+  // Business sites live on the studio page; all of them show on the home page.
+  clients: liveSitesFor("business"),
 }
 
 export const skills = [
@@ -337,6 +480,7 @@ export const nav = [
   { href: "/work", label: "Work" },
   { href: "/about", label: "About" },
   { href: "/credentials", label: "Credentials" },
+  { href: "/nightshift-legends", label: "Game" },
   { href: "/studio", label: "Studio" },
   { href: "/contact", label: "Contact" },
 ] as const
@@ -383,11 +527,11 @@ export const capabilities = [
 
 export const about = {
   intro:
-    "I'm a full-stack software engineer from Tirana. I build fast, secure web apps and AI features with Next.js, TypeScript, .NET and PostgreSQL, and I'm Microsoft Certified in Azure AI.",
+    "I'm an Albanian full-stack software engineer and game developer from Tirana. I build fast, secure web apps and AI features with Next.js, TypeScript, .NET and PostgreSQL, and I'm Microsoft Certified in Azure AI.",
   paragraphs: [
     "I care about the parts users never see as much as the parts they do: business rules that can't be bypassed, data that stays consistent when two people click at once, and interfaces that feel quick on a cheap phone.",
     "I'm also an officer cadet at Albania's Armed Forces Academy, studying Information Technology and Cyber Security and graduating in 2027. That training shapes how I build: assume something will go wrong, and design so it fails safely.",
-    "Outside of service I run BlueGrid, a small studio building websites for local businesses, and I'm open to full-time engineering roles, remote or in Tirana.",
+    "Outside of service I run BlueGrid, a small studio building websites for local businesses, and after hours I build and playtest Nightshift Legends, my mobile racing game in Unity. I'm open to full-time engineering roles, remote or in Tirana.",
   ],
 }
 
@@ -438,8 +582,14 @@ export const timeline = [
     href: "https://learn.microsoft.com/en-us/users/arkellahi-2802/transcript/vn99ki9ryn38xye",
   },
   {
+    date: "November 2026",
+    title: "Started Nightshift Legends",
+    body: "A mobile racing game I design, build and playtest myself, in Unity.",
+    href: "https://www.arkellahi.com/nightshift-legends",
+  },
+  {
     date: "Now",
     title: "Open to full-time roles",
-    body: "Building products, running BlueGrid and looking for an engineering team to join.",
+    body: "Building products, running BlueGrid, racing through Nightshift Legends builds and looking for an engineering team to join.",
   },
 ]

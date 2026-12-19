@@ -39,7 +39,7 @@ export function Footer() {
               <span className="text-lg font-[700] [font-stretch:110%]">{person.name}</span>
             </Link>
             <p className="mt-4 max-w-sm text-mist">
-              Full-stack software engineer in {person.location}. Microsoft Certified in Azure AI. Open to remote roles.
+              Albanian software engineer and game developer in {person.location}. Microsoft Certified in Azure AI. Open to remote roles.
             </p>
             <p className="mt-6 inline-flex items-center gap-2.5 text-sm text-mist">
               <span className="live-dot h-2 w-2" />
@@ -90,6 +90,11 @@ export function Footer() {
           <p>{person.location}</p>
         </div>
       </div>
+
+      {/* The name, signed across the whole width at the very bottom */}
+      <p aria-hidden="true" data-mark className="footer-mark display">
+        Arkel Lahi
+      </p>
     </footer>
   )
 }

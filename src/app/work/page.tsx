@@ -16,6 +16,7 @@ export default function WorkPage() {
     <Page>
       <PageHero
         kicker="Work"
+        word="Shipped"
         title="Things I've built and shipped."
         lead="Every project has a live demo or preview and its full source on GitHub. Where a demo simplifies the backend, the case study says so."
       />
