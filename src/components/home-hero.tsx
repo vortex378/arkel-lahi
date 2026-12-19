@@ -13,7 +13,7 @@ export function HomeHero() {
       </div>
 
       <div className="shell grid items-center gap-y-6 pb-14 pt-32 min-[32.5rem]:grid-cols-[minmax(0,1.4fr)_minmax(0,0.6fr)] min-[32.5rem]:gap-x-4 min-[32.5rem]:pb-16 min-[32.5rem]:pt-28 min-[43.75rem]:min-h-[100svh] min-[43.75rem]:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] min-[43.75rem]:gap-x-8 min-[43.75rem]:pb-20">
-        <div className="relative z-10 min-w-0">
+        <div data-hero-out="-22" className="relative z-10 min-w-0">
           <Link
             href="/contact#hire"
             data-reveal
@@ -66,7 +66,7 @@ export function HomeHero() {
           </Link>
         </div>
 
-        <div className="relative mx-auto aspect-square w-full max-w-[34rem] min-[32.5rem]:max-w-none">
+        <div data-hero-out="12" className="relative mx-auto aspect-square w-full max-w-[34rem] min-[32.5rem]:max-w-none">
           <Globe className="absolute left-1/2 top-1/2 aspect-square w-[122%] -translate-x-1/2 -translate-y-1/2 min-[32.5rem]:w-[215%] min-[43.75rem]:w-[min(132%,88svh)]" />
         </div>
       </div>

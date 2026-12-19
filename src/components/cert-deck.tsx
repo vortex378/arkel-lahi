@@ -4,6 +4,7 @@ import { useEffect, useRef, type CSSProperties } from "react"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import type { Certification } from "@/content/site"
+import { introDelay } from "@/lib/intro"
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -39,7 +40,7 @@ export function CertDeck({ certs }: { certs: Certification[] }) {
         const deal = gsap.fromTo(
           cards,
           { rotate: 0, y: 60, opacity: 0 },
-          { rotate: (i) => angle(i), y: 0, opacity: 1, duration: 1.4, ease: "expo.out", stagger: 0.035, delay: 0.25 },
+          { rotate: (i) => angle(i), y: 0, opacity: 1, duration: 1.4, ease: "expo.out", stagger: 0.035, delay: 0.25 + introDelay() },
         )
         const open = gsap.to(cards, {
           rotate: (i) => angle(i, 1.3),

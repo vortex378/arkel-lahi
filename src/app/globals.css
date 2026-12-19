@@ -1053,6 +1053,159 @@ html.lenis body {
   -webkit-text-stroke: 1.5px rgb(88 230 255 / 0.28);
 }
 
+/* ───────────────────────────── First-visit intro ───────────────────────────── */
+@property --intro-n {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+.intro {
+  display: none;
+}
+html.intro-play .intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding-inline: clamp(1.25rem, 6vw, 6rem);
+  background:
+    radial-gradient(900px 600px at 80% 10%, rgb(76 141 255 / 0.22), transparent 60%),
+    radial-gradient(700px 500px at 10% 90%, rgb(255 46 126 / 0.14), transparent 60%),
+    var(--color-void);
+  pointer-events: none;
+  clip-path: inset(0 0 0 0);
+  animation: intro-lift 0.8s var(--ease-in-out-quart) 0.95s forwards;
+}
+.intro-name {
+  display: flex;
+  overflow: hidden;
+  font-size: clamp(3.2rem, 13vw, 12rem);
+  padding-bottom: 0.06em;
+}
+.intro-name span {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: intro-char 0.9s var(--ease-out-expo) forwards;
+}
+.intro-role {
+  margin-top: 1rem;
+  color: var(--color-mist);
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  opacity: 0;
+  animation: intro-fade 0.6s ease 0.35s forwards;
+}
+.intro-count {
+  position: absolute;
+  right: clamp(1.25rem, 6vw, 6rem);
+  bottom: clamp(1.5rem, 6vh, 4rem);
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  color: var(--color-cyan);
+  counter-reset: intro var(--intro-n);
+  animation: intro-count 0.9s cubic-bezier(0.6, 0, 0.3, 1) forwards;
+}
+.intro-count::after {
+  content: counter(intro) "%";
+}
+.intro-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #58e6ff, #8b6cff, #ff2e7e);
+  box-shadow: 0 0 18px rgb(88 230 255 / 0.9);
+  animation: intro-bar 0.9s cubic-bezier(0.6, 0, 0.3, 1) forwards;
+}
+@keyframes intro-char {
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes intro-fade {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes intro-count {
+  to {
+    --intro-n: 100;
+  }
+}
+@keyframes intro-bar {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes intro-lift {
+  to {
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+  }
+}
+
+/* ───────────────────────────── Footer wordmark ───────────────────────────── */
+.footer-mark {
+  --mark-fill: linear-gradient(to bottom, rgb(238 241 251 / 0.95), rgb(140 165 255 / 0.4) 70%, rgb(140 165 255 / 0.06));
+  display: block;
+  overflow: hidden;
+  margin: 2.5rem 0 -0.16em;
+  padding-inline: clamp(0.5rem, 1.5vw, 1.5rem);
+  font-size: clamp(3.4rem, 19.2vw, 26rem);
+  line-height: 0.86;
+  white-space: nowrap;
+  text-align: center;
+  background: var(--mark-fill);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  user-select: none;
+}
+/* Split into moving letters, each one carries the fill itself. */
+.footer-mark:has(.mark-char) {
+  background: none;
+}
+.mark-char {
+  background: var(--mark-fill);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  will-change: transform;
+}
+
+/* Giant outlined word behind inner-page heroes. */
+.page-word {
+  font-size: clamp(6rem, 22vw, 22rem);
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(140 165 255 / 0.16);
+}
+
+/* Studio steps waiting for the line to reach them. */
+.step,
+.step h3,
+.step p,
+.step-num {
+  transition:
+    color 500ms,
+    opacity 500ms,
+    border-color 500ms,
+    box-shadow 500ms;
+}
+.track-live .step:not(.is-lit) .step-num {
+  color: var(--color-dim);
+  border-color: rgb(140 165 255 / 0.2);
+  box-shadow: none;
+}
+.track-live .step:not(.is-lit) :is(h3, p) {
+  opacity: 0.35;
+}
+
 /* ───────────────────────────── Reveal states ───────────────────────────── */
 /* Hidden only when JavaScript is running; shown anyway if scripts fail. */
 .js [data-reveal]:not(.is-in),

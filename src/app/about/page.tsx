@@ -79,7 +79,7 @@ export default function AboutPage() {
             </span>
           ))}
         </h1>
-        <div className="shell mt-12 grid gap-8 md:mt-16 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div data-hero-out="-20" className="shell mt-12 grid gap-8 md:mt-16 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <p data-reveal className="text-[clamp(1.1rem,1.6vw,1.35rem)] leading-relaxed text-mist md:col-start-2">
             {about.intro}
           </p>

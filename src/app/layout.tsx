@@ -9,6 +9,7 @@ import { MotionManager } from "@/components/motion-manager"
 import { Interactions } from "@/components/interactions"
 import { ScrollProgress } from "@/components/scroll-progress"
 import { CursorLabel } from "@/components/cursor-label"
+import { Intro } from "@/components/intro"
 import { game, microsoftCerts, person } from "@/content/site"
 
 const description =
@@ -105,6 +106,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="flex min-h-svh flex-col">
         {/* Marks that JavaScript runs, so reveal animations can start hidden. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <Intro />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }} />
         <SmoothScroll />
         <MotionManager />

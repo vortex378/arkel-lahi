@@ -23,6 +23,7 @@ export default function ContactPage() {
       <PageHero
         kicker="Contact"
         title="Let's talk."
+        word="Say hello"
         lead="Hiring for an engineering role, or need a website for your business? Tell me a little about it and I'll reply within a day."
         tone="cyan"
       />
@@ -47,7 +48,7 @@ export default function ContactPage() {
             </div>
           </div>
           {links.map((l) => (
-            <a key={l.label} data-reveal href={l.href} target="_blank" rel="noopener noreferrer" className="spot group flex items-center justify-between p-7">
+            <a key={l.label} data-rise href={l.href} target="_blank" rel="noopener noreferrer" className="spot group flex items-center justify-between p-7">
               <span>
                 <span className="block text-[0.9rem] text-dim">{l.label}</span>
                 <span className="mt-1 block text-[1.15rem] font-[600]">{l.value}</span>

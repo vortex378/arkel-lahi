@@ -90,6 +90,11 @@ export function Footer() {
           <p>{person.location}</p>
         </div>
       </div>
+
+      {/* The name, signed across the whole width at the very bottom */}
+      <p aria-hidden="true" data-mark className="footer-mark display">
+        Arkel Lahi
+      </p>
     </footer>
   )
 }

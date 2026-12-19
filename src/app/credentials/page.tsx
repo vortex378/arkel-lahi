@@ -26,7 +26,7 @@ export default function CredentialsPage() {
           <div className="absolute inset-0 bg-[linear-gradient(rgb(140_165_255/0.07)_1px,transparent_1px),linear-gradient(90deg,rgb(140_165_255/0.07)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_70%_60%_at_70%_30%,#000_20%,transparent_75%)]" />
         </div>
         <div className="shell grid items-end gap-10 pb-16 pt-36 md:pb-24 md:pt-44 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-          <div>
+          <div data-hero-out="-16">
             <p data-reveal className="kicker">
               {all.length} credentials
             </p>
