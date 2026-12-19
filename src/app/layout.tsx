@@ -10,6 +10,8 @@ import { Interactions } from "@/components/interactions"
 import { ScrollProgress } from "@/components/scroll-progress"
 import { CursorLabel } from "@/components/cursor-label"
 import { Intro } from "@/components/intro"
+import { SitePreview } from "@/components/site-preview"
+import { ScrollHud } from "@/components/scroll-hud"
 import { game, microsoftCerts, person } from "@/content/site"
 
 const description =
@@ -114,6 +116,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Interactions />
         <ScrollProgress />
         <CursorLabel />
+        <SitePreview />
+        <ScrollHud />
         <Header />
         <main id="main" className="flex-1">
           {children}

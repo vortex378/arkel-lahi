@@ -343,6 +343,8 @@ export type LiveSite = {
   domain: string
   group: "business" | "gaming"
   accent: string
+  // Screenshot of the live site's first screen, in public/sites.
+  shot: string
 }
 
 // Sites I built or rebuilt that are live today. Each one opens.
@@ -354,6 +356,7 @@ export const liveSites: LiveSite[] = [
     domain: "pizzaselvia.com",
     group: "business",
     accent: "#FF7A45",
+    shot: "/sites/pizza-selvia.webp",
   },
   {
     name: "Selvia Management",
@@ -362,6 +365,7 @@ export const liveSites: LiveSite[] = [
     domain: "llogaria.pizzaselvia.com",
     group: "business",
     accent: "#4C8DFF",
+    shot: "/sites/selvia-management.webp",
   },
   {
     name: "Bujtina Portokallja",
@@ -370,6 +374,7 @@ export const liveSites: LiveSite[] = [
     domain: "bujtinaportokallja.al",
     group: "business",
     accent: "#FFA53D",
+    shot: "/sites/bujtina.webp",
   },
   {
     name: "Albanian Tours Hub",
@@ -378,6 +383,7 @@ export const liveSites: LiveSite[] = [
     domain: "albaniatours-hub.com",
     group: "business",
     accent: "#FFC24B",
+    shot: "/sites/albanian-tours-hub.webp",
   },
   {
     name: "Lujon Flowers",
@@ -386,6 +392,7 @@ export const liveSites: LiveSite[] = [
     domain: "joniz.vercel.app",
     group: "business",
     accent: "#FF6FA8",
+    shot: "/sites/lujon-flowers.webp",
   },
   {
     name: "Geni Manuka",
@@ -394,6 +401,7 @@ export const liveSites: LiveSite[] = [
     domain: "manuka-albania-xi.vercel.app",
     group: "business",
     accent: "#F5B83D",
+    shot: "/sites/geni-manuka.webp",
   },
   {
     name: "Cobra Community",
@@ -402,6 +410,7 @@ export const liveSites: LiveSite[] = [
     domain: "cobracommunity.com",
     group: "gaming",
     accent: "#3CE38A",
+    shot: "/sites/cobra-community.webp",
   },
   {
     name: "Zombyy.NET",
@@ -410,6 +419,7 @@ export const liveSites: LiveSite[] = [
     domain: "zombyy.net",
     group: "gaming",
     accent: "#58E6FF",
+    shot: "/sites/zombyy.webp",
   },
 ]
 
