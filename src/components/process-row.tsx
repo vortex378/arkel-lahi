@@ -18,6 +18,7 @@ export function ProcessRow({ steps }: { steps: Step[] }) {
   const section = useRef<HTMLElement>(null)
   const track = useRef<HTMLOListElement>(null)
   const fill = useRef<HTMLSpanElement>(null)
+  const rail = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
     const list = track.current!
@@ -31,10 +32,11 @@ export function ProcessRow({ steps }: { steps: Step[] }) {
         list.classList.add("track-live")
         const { desktop } = ctx.conditions as { desktop: boolean }
         const tween = gsap.fromTo(
-          fill.current,
-          { scaleX: 0 },
+          [fill.current, rail.current],
+          { scaleX: 0, scaleY: 0 },
           {
             scaleX: 1,
+            scaleY: 1,
             ease: "none",
             scrollTrigger: desktop
               ? { trigger: section.current, start: "center center", end: "+=90%", pin: true, scrub: 0.4, anticipatePin: 1, onUpdate: (st) => light(st.progress) }
@@ -59,17 +61,24 @@ export function ProcessRow({ steps }: { steps: Step[] }) {
         </h2>
         <ol ref={track} className="relative mt-14 grid gap-10 md:grid-cols-4 md:gap-6">
           <span aria-hidden="true" className="absolute left-0 right-0 top-7 hidden h-px bg-[rgb(140_165_255/0.2)] md:block" />
+          {/* Phones: the same line, running down the left */}
+          <span aria-hidden="true" className="absolute bottom-7 left-7 top-7 w-px bg-[rgb(140_165_255/0.2)] md:hidden" />
+          <span
+            ref={rail}
+            aria-hidden="true"
+            className="absolute bottom-7 left-7 top-7 w-px origin-top bg-[linear-gradient(180deg,#58e6ff,#8b6cff)] shadow-[0_0_14px_rgb(88_230_255/0.8)] md:hidden"
+          />
           <span
             ref={fill}
             aria-hidden="true"
             className="absolute left-0 right-0 top-7 hidden h-px origin-left bg-[linear-gradient(90deg,#58e6ff,#8b6cff)] shadow-[0_0_14px_rgb(88_230_255/0.8)] md:block"
           />
           {steps.map((step, i) => (
-            <li key={step.title} data-step className="step relative">
-              <span className="step-num relative flex h-14 w-14 items-center justify-center rounded-full border border-[rgb(88_230_255/0.45)] bg-void text-xl font-[800] text-cyan shadow-[0_0_30px_-6px_rgb(88_230_255/0.8)] [font-stretch:115%]">
+            <li key={step.title} data-step className="step relative pl-20 md:pl-0">
+              <span className="step-num absolute left-0 top-0 flex h-14 w-14 md:relative items-center justify-center rounded-full border border-[rgb(88_230_255/0.45)] bg-void text-xl font-[800] text-cyan shadow-[0_0_30px_-6px_rgb(88_230_255/0.8)] [font-stretch:115%]">
                 {i + 1}
               </span>
-              <h3 className="heading mt-6 text-[1.6rem]">{step.title}</h3>
+              <h3 className="heading pt-3 text-[1.6rem] md:mt-6 md:pt-0">{step.title}</h3>
               <p className="mt-3 text-mist">{step.body}</p>
             </li>
           ))}

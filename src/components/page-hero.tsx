@@ -29,7 +29,7 @@ export function PageHero({ kicker, word, title, lead, children, tone = "azure" }
         <div className="absolute inset-0 bg-[linear-gradient(rgb(140_165_255/0.07)_1px,transparent_1px),linear-gradient(90deg,rgb(140_165_255/0.07)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_70%_60%_at_70%_20%,#000_20%,transparent_75%)]" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-void" />
       </div>
-      <p aria-hidden="true" data-x-scrub="-22" className="page-word display pointer-events-none absolute -bottom-[0.12em] left-0 -z-10 whitespace-nowrap">
+      <p aria-hidden="true" data-x-scrub="-22" className="page-word display pointer-events-none absolute -bottom-[0.12em] left-0 -z-10 hidden whitespace-nowrap md:block">
         {word ?? kicker}
       </p>
       <div data-hero-out="-14" className="shell pb-16 pt-40 md:pb-24 md:pt-52">

@@ -45,6 +45,26 @@ export function MicrosoftMoment({ certs }: { certs: Certification[] }) {
       tl.to({}, { duration: 0.15 })
       return () => tl.kill()
     })
+    // Phones: the cards are taller than the screen together, so each swings in on its own.
+    mm.add("(max-width: 1023px) and (prefers-reduced-motion: no-preference)", () => {
+      const cards = gsap.utils.toArray<HTMLElement>("[data-ms-card]", section.current)
+      const tweens = cards.map((card, i) => {
+        const side = i % 2 ? 1 : -1
+        return gsap.fromTo(
+          card,
+          { xPercent: side * 70, rotateY: side * -50, rotateZ: side * 6, opacity: 0 },
+          {
+            xPercent: 0,
+            rotateY: 0,
+            rotateZ: 0,
+            opacity: 1,
+            ease: "power2.out",
+            scrollTrigger: { trigger: card, start: "top 96%", end: "top 50%", scrub: 0.6 },
+          },
+        )
+      })
+      return () => tweens.forEach((t) => t.kill())
+    })
     return () => mm.revert()
   }, [])
 

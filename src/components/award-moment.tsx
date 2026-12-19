@@ -10,9 +10,9 @@ gsap.registerPlugin(ScrollTrigger)
 
 /**
  * The award as a scroll moment.
- * Desktop: the section pins, "3rd" starts huge in the middle of the screen and settles
- * into place as you scroll, then the story arrives beside it.
- * Phones and reduced motion: the finished layout.
+ * The section pins, "3rd" starts huge in the middle of the screen and settles
+ * into place as you scroll, then the story arrives beside it (below it on phones).
+ * Reduced motion: the finished layout.
  */
 export function AwardMoment({ headingId = "award" }: { headingId?: string }) {
   const section = useRef<HTMLElement>(null)
@@ -22,7 +22,8 @@ export function AwardMoment({ headingId = "award" }: { headingId?: string }) {
 
   useEffect(() => {
     const mm = gsap.matchMedia()
-    mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+    mm.add({ wide: "(min-width: 1024px) and (prefers-reduced-motion: no-preference)", narrow: "(max-width: 1023px) and (prefers-reduced-motion: no-preference)" }, (ctx) => {
+      const { wide } = ctx.conditions as { wide: boolean }
       const el = num.current!
       // Offset that puts the number in the centre of the section, from its final place.
       // Layout offsets ignore transforms, so this stays right after any refresh.
@@ -38,7 +39,7 @@ export function AwardMoment({ headingId = "award" }: { headingId?: string }) {
         scrollTrigger: {
           trigger: section.current,
           start: "top top",
-          end: "+=130%",
+          end: wide ? "+=130%" : "+=110%",
           pin: true,
           scrub: 0.7,
           anticipatePin: 1,
@@ -47,12 +48,12 @@ export function AwardMoment({ headingId = "award" }: { headingId?: string }) {
       })
       tl.fromTo(
         el,
-        { x: () => toCentre().x, y: () => toCentre().y, scale: 2.4 },
+        { x: () => toCentre().x, y: () => toCentre().y, scale: wide ? 2.4 : 1.7 },
         { x: 0, y: 0, scale: 1, duration: 1, ease: "power2.inOut" },
         0,
       )
         .fromTo(halo.current, { scale: 1.8, opacity: 1 }, { scale: 0.9, opacity: 0.55, duration: 1 }, 0)
-        .fromTo(copy.current, { x: 80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 0.7)
+        .fromTo(copy.current, wide ? { x: 80, opacity: 0 } : { y: 60, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 0.7)
         .to({}, { duration: 0.2 })
       return () => tl.kill()
     })
@@ -60,13 +61,13 @@ export function AwardMoment({ headingId = "award" }: { headingId?: string }) {
   }, [])
 
   return (
-    <section ref={section} className="relative isolate overflow-hidden lg:flex lg:h-svh lg:items-center" aria-labelledby={headingId}>
+    <section ref={section} className="relative isolate flex min-h-svh items-center overflow-hidden lg:h-svh" aria-labelledby={headingId}>
       <div
         ref={halo}
         aria-hidden="true"
         className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[60rem] w-[60rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(255_122_69/0.2),rgb(139_108_255/0.1)_55%,transparent)]"
       />
-      <div className="shell grid items-center gap-10 py-24 lg:grid-cols-[auto_1fr] lg:gap-20 lg:py-0">
+      <div className="shell grid items-center gap-8 py-16 lg:grid-cols-[auto_1fr] lg:gap-20 lg:py-0">
         <p
           ref={num}
           aria-hidden="true"
