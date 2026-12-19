@@ -1,0 +1,155 @@
+import type { Metadata } from "next"
+import Link from "next/link"
+import { Page } from "@/components/page"
+import { IntroPlayer, PlayGlyph } from "@/components/intro-player"
+import { LoopVideo } from "@/components/loop-video"
+import { Arrow } from "@/components/project-card"
+import { game, person } from "@/content/site"
+
+const description = `${game.name} is a mobile racing game by Arkel Lahi, an Albanian game developer and software engineer in Tirana. ${game.summary}`
+
+export const metadata: Metadata = {
+  title: { absolute: `${game.name}, a racing game by Albanian game developer Arkel Lahi` },
+  description,
+  keywords: [game.name, "Albanian game developer", "game developer Albania", "Arkel Lahi", "mobile racing game", "Unity", "game development Tirana"],
+  alternates: { canonical: `/${game.slug}` },
+  openGraph: {
+    type: "website",
+    url: `${person.site}/${game.slug}`,
+    title: `${game.name}, by Arkel Lahi`,
+    description,
+    videos: [{ url: `${person.site}${game.intro.src}`, type: "video/mp4", width: 1920, height: 1080 }],
+  },
+  twitter: { card: "summary_large_image", title: `${game.name}, by Arkel Lahi`, description },
+}
+
+const gameJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  name: game.name,
+  url: `${person.site}/${game.slug}`,
+  description: game.summary,
+  genre: ["Racing", "Street racing"],
+  gamePlatform: ["iOS", "Android"],
+  applicationCategory: "Game",
+  operatingSystem: "iOS, Android",
+  inLanguage: "en",
+  countryOfOrigin: { "@type": "Country", name: "Albania" },
+  author: { "@type": "Person", name: person.name, url: person.site, jobTitle: "Game Developer", nationality: { "@type": "Country", name: "Albania" } },
+  trailer: {
+    "@type": "VideoObject",
+    name: `${game.name} intro`,
+    description: `The opening intro of ${game.name}, a mobile racing game by Arkel Lahi.`,
+    thumbnailUrl: `${person.site}${game.intro.poster}`,
+    contentUrl: `${person.site}${game.intro.src}`,
+    uploadDate: "2026-12-19",
+    duration: `PT${game.intro.seconds}S`,
+  },
+}
+
+export default function NightshiftLegendsPage() {
+  return (
+    <Page>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(gameJsonLd).replace(/</g, "\\u003c") }} />
+
+      <section className="nightshift relative isolate flex min-h-[100svh] items-end overflow-hidden" aria-labelledby="game-title">
+        <LoopVideo src={game.loop.src} poster={game.loop.poster} className="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <div aria-hidden="true" className="ns-scrim ns-scrim-strong absolute inset-0 -z-10" />
+        <div className="shell pb-[clamp(3.5rem,10svh,7rem)] pt-40">
+          <p data-reveal className="text-[0.98rem] font-[600] text-[#ff7fb0]">
+            {game.kind} by {person.name}
+          </p>
+          <h1 id="game-title" data-split="now" className="display ns-title mt-4 max-w-[10ch] text-[clamp(3.6rem,13vw,11rem)] text-white">
+            {game.name}
+          </h1>
+          <p data-reveal className="mt-7 max-w-[38rem] text-[clamp(1.08rem,1.5vw,1.3rem)] leading-relaxed text-[rgb(238_241_251/0.85)]">
+            {game.summary}
+          </p>
+          <div data-reveal className="mt-9 flex flex-wrap items-center gap-4">
+            <IntroPlayer id="nightshift-intro" src={game.intro.src} poster={game.intro.poster} title={`${game.name} intro`} className="btn-night text-lg">
+              <PlayGlyph />
+              Watch the intro
+            </IntroPlayer>
+            <IntroPlayer
+              id="nightshift-trailer"
+              src={game.trailer.src}
+              poster={game.trailer.poster}
+              title={`${game.name} trailer`}
+              className="btn-ghost text-lg"
+            >
+              <PlayGlyph />
+              Watch the trailer
+            </IntroPlayer>
+          </div>
+        </div>
+      </section>
+
+      <section className="shell grid gap-14 py-24 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-20 md:py-36" aria-labelledby="maker">
+        <div>
+          <h2 id="maker" data-split className="heading max-w-[16ch] text-[clamp(2.3rem,4.6vw,4rem)]">
+            Made in Tirana by an Albanian game developer.
+          </h2>
+          <p data-reveal className="mt-7 max-w-[36rem] text-[1.12rem] leading-relaxed text-mist">
+            I&apos;m {person.name}, a software engineer and game developer. On {game.name} I do the design, the code and the
+            playtesting, lap after lap. Its first chapter is a rain-soaked neon city inspired by Tirana&apos;s Blloku.
+          </p>
+          <div data-reveal className="mt-9 flex flex-wrap gap-4">
+            <Link href="/contact" data-magnetic="0.2" className="btn-primary">
+              Talk to me
+            </Link>
+            <Link href="/work" className="btn-ghost">
+              See my software work
+            </Link>
+          </div>
+        </div>
+        <dl data-reveal className="self-end border-t border-[rgb(255_92_152/0.28)]">
+          {game.facts.map((f) => (
+            <div key={f.label} className="flex items-baseline justify-between gap-6 border-b border-[rgb(140_165_255/0.14)] py-4">
+              <dt className="text-dim">{f.label}</dt>
+              <dd className="text-right font-[600] text-ink">{f.value}</dd>
+            </div>
+          ))}
+          <div className="flex items-baseline justify-between gap-6 border-b border-[rgb(140_165_255/0.14)] py-4">
+            <dt className="text-dim">My role</dt>
+            <dd className="text-right font-[600] text-ink">{game.role}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section className="shell pb-24 md:pb-32" aria-label="Watch">
+        <IntroPlayer
+          id="nightshift-intro-card"
+          src={game.intro.src}
+          poster={game.intro.poster}
+          title={`${game.name} intro`}
+          cursor="Play intro"
+          className="group relative block w-full overflow-hidden rounded-[1.6rem] text-left"
+        >
+          <span className="relative block aspect-video">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={game.intro.poster}
+              alt={`${game.name} title card`}
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
+            />
+            <span className="absolute inset-0 bg-[linear-gradient(to_top,rgb(3_5_12/0.85),transparent_55%)]" />
+            <span className="absolute bottom-0 left-0 flex items-center gap-4 p-6 md:p-10">
+              <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-void shadow-[0_0_50px_rgb(255_92_152/0.6)] transition-transform duration-500 group-hover:scale-110">
+                <PlayGlyph className="h-5 w-5 translate-x-px" />
+              </span>
+              <span>
+                <span className="block text-[1.35rem] font-[700] text-white">The intro</span>
+                <span className="block text-mist">{game.intro.seconds} seconds, sound on</span>
+              </span>
+            </span>
+          </span>
+        </IntroPlayer>
+        <Link href="/" className="mt-10 inline-flex items-center gap-2 text-mist transition-colors hover:text-white">
+          <Arrow className="-rotate-[135deg]" />
+          Back to home
+        </Link>
+      </section>
+    </Page>
+  )
+}

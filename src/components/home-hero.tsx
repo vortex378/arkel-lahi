@@ -32,14 +32,14 @@ export function HomeHero() {
             id="hero-title"
             data-split="now"
             data-delay="0.15"
-            className="display lit mt-8 max-w-[11ch] text-[clamp(2.9rem,11.5vw,5.6rem)] min-[32.5rem]:text-[clamp(2.6rem,10.2vw,4.4rem)] min-[43.75rem]:text-[clamp(2.9rem,8.2vw,4.6rem)] lg:text-[clamp(3.4rem,5.7vw,6.1rem)]"
+            className="display lit mt-8 max-w-[15ch] text-[clamp(2.5rem,10vw,4.6rem)] min-[32.5rem]:text-[clamp(2.3rem,8.4vw,3.6rem)] min-[43.75rem]:text-[clamp(2.5rem,6.6vw,3.9rem)] lg:text-[clamp(3rem,4.6vw,5rem)]"
           >
-            Full-stack software engineer.
+            Software engineer by day, game developer by night.
           </h1>
 
           <p data-reveal className="mt-7 max-w-[34rem] text-[clamp(1.1rem,1.55vw,1.32rem)] leading-relaxed text-mist min-[32.5rem]:max-w-[88%] min-[43.75rem]:max-w-[34rem]">
-            I&apos;m Arkel Lahi. I build fast, secure web apps and AI features with Next.js, TypeScript, .NET and Azure, from
-            the database to the last pixel.
+            I&apos;m Arkel Lahi, a full-stack engineer in Tirana. I ship fast, secure web apps and AI features with Next.js,
+            TypeScript, .NET and Azure. After hours I build and playtest Nightshift Legends, my racing game.
           </p>
 
           <div data-reveal className="mt-9 flex flex-wrap items-center gap-4">

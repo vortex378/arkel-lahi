@@ -7,8 +7,10 @@ import { HorizontalGallery } from "@/components/horizontal-gallery"
 import { ProjectCard, Arrow } from "@/components/project-card"
 import { HoloCard } from "@/components/holo-card"
 import { CodeVisual, ChatVisual, ShieldVisual, PipelineVisual } from "@/components/capability-visuals"
-import { capabilities, microsoftCerts, projects, stackMarquee, studio } from "@/content/site"
+import { capabilities, courseCerts, liveSitesFor, microsoftCerts, otherCerts, projects, stackMarquee, studio } from "@/content/site"
 import { glowBox } from "@/lib/glow"
+import { NightshiftChapter } from "@/components/nightshift-chapter"
+import { LiveSiteList } from "@/components/live-sites"
 
 const spot = (rgb: string) => ({ "--spot-color": rgb }) as CSSProperties
 
@@ -18,6 +20,8 @@ export default function Home() {
       <HomeHero />
 
       <Marquee items={stackMarquee} />
+
+      <NightshiftChapter />
 
       {/* Work */}
       <HorizontalGallery
@@ -38,6 +42,27 @@ export default function Home() {
           </div>
         ))}
       </HorizontalGallery>
+
+      {/* Live sites */}
+      <section className="shell py-24 md:py-36" aria-labelledby="live">
+        <div className="grid gap-x-10 gap-y-6 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:items-end">
+          <h2 id="live" data-split className="heading max-w-[16ch] text-[clamp(2.4rem,5vw,4.4rem)]">
+            Live on the web right now.
+          </h2>
+          <p data-reveal className="max-w-[30rem] text-mist md:justify-self-end">
+            Sites I built or rebuilt for businesses in Albania and for game communities, plus many more I&apos;ve fixed, sped
+            up and brought back online.
+          </p>
+        </div>
+        <h3 data-reveal className="mt-16 text-[0.95rem] font-[600] text-mist">Businesses</h3>
+        <div className="mt-4">
+          <LiveSiteList sites={liveSitesFor("business")} />
+        </div>
+        <h3 data-reveal className="mt-14 text-[0.95rem] font-[600] text-mist">Game communities</h3>
+        <div className="mt-4">
+          <LiveSiteList sites={liveSitesFor("gaming")} />
+        </div>
+      </section>
 
       {/* What I build */}
       <section className="shell py-24 md:py-36" aria-labelledby="build" data-play>
@@ -91,11 +116,12 @@ export default function Home() {
                 Microsoft Certified in Azure AI.
               </h2>
               <p data-reveal className="mt-5 max-w-xl text-mist">
-                Two associate certifications earned in September 2026. Click a card to verify it on Microsoft Learn.
+                Two associate certifications earned in September 2026, plus {otherCerts.length + courseCerts.length} more from
+                HackerRank, Tirana Center of Technology and Udemy. Click a card to verify it on Microsoft Learn.
               </p>
             </div>
             <Link data-reveal href="/credentials" className="btn-ghost">
-              All credentials
+              All {microsoftCerts.length + otherCerts.length + courseCerts.length} credentials
             </Link>
           </div>
           <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">

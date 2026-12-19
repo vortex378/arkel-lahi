@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next"
 import { person, projects } from "@/content/site"
 
 // Updated on each deploy of the site.
-const lastModified = new Date("2026-11-28")
+const lastModified = new Date("2026-12-19")
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["", "/work", "/about", "/credentials", "/studio", "/contact"]
+  const pages = ["", "/work", "/nightshift-legends", "/about", "/credentials", "/studio", "/contact"]
   return [
     ...pages.map((path) => ({
       url: `${person.site}${path}`,

@@ -95,7 +95,7 @@ export function Header() {
             <Monogram />
             <span className="hidden flex-col leading-tight sm:flex">
               <span className="text-[0.98rem] font-[700] [font-stretch:110%]">{person.name}</span>
-              <span className="text-[0.78rem] text-mist">Software engineer</span>
+              <span className="text-[0.78rem] text-mist">Software engineer, game developer</span>
             </span>
           </Link>
 

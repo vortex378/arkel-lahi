@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og"
 import { readFile } from "node:fs/promises"
 import { join } from "node:path"
 
-export const alt = "Arkel Lahi — Full-stack software engineer, Microsoft Certified in Azure AI"
+export const alt = "Arkel Lahi — Software engineer and game developer, Microsoft Certified in Azure AI"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
@@ -47,7 +47,7 @@ export default async function Image() {
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontFamily: "Mona", fontWeight: 900, fontSize: 104, color: "#eef1fb", letterSpacing: -4, lineHeight: 0.95 }}>Arkel Lahi</div>
             <div style={{ fontFamily: "Mona", fontWeight: 500, fontSize: 38, color: "#eef1fb", marginTop: 22 }}>
-              Full-stack software engineer
+              Software engineer and game developer
             </div>
             <div style={{ fontFamily: "Mona", fontWeight: 500, fontSize: 28, color: "#58e6ff", marginTop: 12 }}>
               Microsoft Certified in Azure AI (AI-200, AI-103)

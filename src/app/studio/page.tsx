@@ -2,8 +2,8 @@ import type { Metadata } from "next"
 import type { CSSProperties } from "react"
 import { Page } from "@/components/page"
 import { PageHero } from "@/components/page-hero"
-import { Arrow } from "@/components/project-card"
 import { studio, whatsappLink, person } from "@/content/site"
+import { LiveSiteList } from "@/components/live-sites"
 import { glow, glowBox } from "@/lib/glow"
 
 export const metadata: Metadata = {
@@ -74,24 +74,12 @@ export default function StudioPage() {
         <h2 id="clients" data-split className="heading text-[clamp(2.4rem,5vw,4.2rem)]">
           Live client sites
         </h2>
-        <ul className="mt-10">
-          {studio.clients.map((c) => (
-            <li key={c.name} data-reveal className="border-b border-[rgb(140_165_255/0.12)]">
-              <a href={c.href} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between gap-6 py-8">
-                <span>
-                  <span className="display block text-[clamp(2rem,5vw,4rem)] text-[rgb(238_241_251/0.75)] transition-colors duration-500 group-hover:text-white">
-                    {c.name}
-                  </span>
-                  <span className="mt-1 block text-mist">{c.note}</span>
-                </span>
-                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[rgb(140_165_255/0.25)] transition-all duration-500 ease-[var(--ease-out-expo)] group-hover:rotate-45 group-hover:border-transparent group-hover:bg-white group-hover:text-void group-hover:shadow-[0_0_40px_rgb(255_255_255/0.5)]">
-                  <Arrow className="h-5 w-5" />
-                </span>
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <p data-reveal className="mt-5 max-w-xl text-mist">
+          Built or rebuilt by me and live today, plus many more sites I&apos;ve fixed, sped up and brought back online.
+        </p>
+        <div className="mt-10">
+          <LiveSiteList sites={studio.clients} />
+        </div>
       </section>
     </Page>
   )

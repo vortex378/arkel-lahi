@@ -652,6 +652,217 @@ html.lenis body {
   animation-play-state: paused !important;
 }
 
+/* ───────────────────────────── Nightshift (the game) ───────────────────────────── */
+/* The game's own light: hot magenta from its intro, used only in its sections. */
+.nightshift {
+  --night: 255 46 126;
+  --night-soft: 255 92 152;
+}
+.ns-glow {
+  background: radial-gradient(closest-side, rgb(var(--night) / 0.38), rgb(139 108 255 / 0.14) 55%, transparent);
+  will-change: transform, opacity;
+}
+.ns-frame {
+  will-change: clip-path;
+  box-shadow: 0 40px 120px -40px rgb(var(--night) / 0.55);
+}
+.ns-scrim {
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgb(3 5 12 / 0.92) 0%, rgb(3 5 12 / 0.55) 30%, transparent 62%),
+    linear-gradient(to right, rgb(3 5 12 / 0.55), transparent 55%);
+}
+@media (max-width: 1023px) {
+  .ns-scrim {
+    background: linear-gradient(to top, rgb(3 5 12 / 0.35), transparent 50%);
+  }
+}
+.ns-scrim-strong {
+  background:
+    linear-gradient(to top, rgb(3 5 12 / 0.95) 0%, rgb(3 5 12 / 0.6) 38%, rgb(3 5 12 / 0.15) 70%),
+    linear-gradient(to right, rgb(3 5 12 / 0.6), transparent 60%);
+}
+/* "Night" and "shift": the two halves of the word part around the window as you scroll. */
+.ns-word {
+  font-size: clamp(6rem, 15.5vw, 17rem);
+  font-weight: 820;
+  font-stretch: 125%;
+  line-height: 0.8;
+  letter-spacing: -0.055em;
+  color: #fff;
+  mix-blend-mode: difference;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.ns-title {
+  text-shadow: 0 0 60px rgb(var(--night) / 0.55);
+}
+.btn-night {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.95rem 1.6rem;
+  border-radius: 999px;
+  font-weight: 660;
+  font-stretch: 108%;
+  color: #fff;
+  background: linear-gradient(105deg, #ff2e7e, #ff5c98 55%, #b05cff);
+  box-shadow:
+    0 0 0 1px rgb(255 92 152 / 0.5),
+    0 12px 44px -8px rgb(255 46 126 / 0.75);
+  transition:
+    box-shadow 400ms var(--ease-out-expo),
+    transform 400ms var(--ease-out-expo);
+}
+.btn-night:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 0 1px rgb(255 160 196 / 0.8),
+    0 16px 60px -6px rgb(255 46 126 / 0.9),
+    0 0 120px -10px rgb(176 92 255 / 0.7);
+}
+
+/* Full-screen video player. */
+.intro-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100svh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #000;
+  color: #fff;
+}
+.intro-dialog::backdrop {
+  background: rgb(0 0 0 / 0.9);
+}
+.intro-dialog[open] {
+  animation: intro-in 520ms var(--ease-out-expo);
+}
+@keyframes intro-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+/* Label that follows the pointer over click targets (data-cursor). */
+.cursor-label {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 70;
+  display: flex;
+  height: 5.75rem;
+  width: 5.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--color-void);
+  font-size: 0.86rem;
+  font-weight: 680;
+  font-stretch: 110%;
+  line-height: 1.1;
+  text-align: center;
+  pointer-events: none;
+  box-shadow: 0 10px 40px -10px rgb(0 0 0 / 0.6);
+  opacity: 0;
+}
+@media (hover: none) {
+  .cursor-label {
+    display: none;
+  }
+}
+
+/* ───────────────────────────── Live site index ───────────────────────────── */
+.site-row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.35rem;
+  padding: 1.6rem 0.25rem;
+  overflow: hidden;
+}
+@media (min-width: 48rem) {
+  .site-row {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 0.8fr);
+    align-items: center;
+    gap: 2rem;
+    padding: 1.9rem 1.25rem;
+  }
+}
+.site-row-fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgb(var(--accent) / 0.2), rgb(var(--accent) / 0.04) 70%);
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  transition: transform 650ms var(--ease-out-expo);
+}
+.site-row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 1px;
+  width: 100%;
+  background: rgb(var(--accent));
+  box-shadow: 0 0 16px rgb(var(--accent) / 0.8);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 800ms var(--ease-out-expo);
+}
+.site-row-name {
+  font-size: clamp(1.9rem, 4.2vw, 3.4rem);
+  color: rgb(238 241 251 / 0.78);
+  transition:
+    transform 650ms var(--ease-out-expo),
+    color 400ms;
+}
+.site-row-note {
+  color: var(--color-mist);
+  font-size: 0.98rem;
+}
+.site-row-domain {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--color-dim);
+  transition: color 400ms;
+}
+@media (min-width: 48rem) {
+  .site-row-domain {
+    justify-self: end;
+  }
+}
+@media (hover: hover) {
+  .site-row:hover .site-row-fill {
+    transform: scaleY(1);
+  }
+  .site-row:hover::after {
+    transform: scaleX(1);
+  }
+  .site-row:hover .site-row-name {
+    color: #fff;
+    transform: translateX(0.6rem);
+  }
+  .site-row:hover .site-row-domain {
+    color: rgb(var(--accent));
+  }
+}
+.site-row:focus-visible .site-row-fill {
+  transform: scaleY(1);
+}
+
 /* ───────────────────────────── Reveal states ───────────────────────────── */
 /* Hidden only when JavaScript is running; shown anyway if scripts fail. */
 .js [data-reveal]:not(.is-in),
