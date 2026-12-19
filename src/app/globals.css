@@ -1368,6 +1368,15 @@ html.intro-play .intro {
   background: var(--color-dim);
 }
 
+/* "How it's built" cards on the game page, lit in the game's colours. */
+.build-card {
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgb(255 46 126 / 0.16), transparent 60%),
+    linear-gradient(165deg, #12183a, #070b1b 75%);
+  border: 1px solid rgb(255 92 152 / 0.22);
+  box-shadow: 0 30px 70px -40px rgb(255 46 126 / 0.5);
+}
+
 /* ───────────────────────────── Reveal states ───────────────────────────── */
 /* Hidden only when JavaScript is running; shown anyway if scripts fail. */
 .js [data-reveal]:not(.is-in),

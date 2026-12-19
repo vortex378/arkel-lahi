@@ -30,6 +30,8 @@ const gameJsonLd = {
   url: `${person.site}/${game.slug}`,
   description: game.summary,
   genre: ["Racing", "Street racing"],
+  gameLocation: { "@type": "Place", name: "A neon city inspired by Blloku, Tirana, Albania" },
+  keywords: "racing game, Unity, C#, mobile game, Albanian game developer, 3D",
   gamePlatform: ["iOS", "Android"],
   applicationCategory: "Game",
   operatingSystem: "iOS, Android",
@@ -114,6 +116,20 @@ export default function NightshiftLegendsPage() {
             <dd className="text-right font-[600] text-ink">{game.role}</dd>
           </div>
         </dl>
+      </section>
+
+      <section className="shell pb-24 md:pb-32" aria-labelledby="built">
+        <h2 id="built" data-split className="heading text-[clamp(2.3rem,4.6vw,4rem)]">
+          How it&apos;s built
+        </h2>
+        <ol className="mt-12 grid gap-5 [perspective:1200px] sm:grid-cols-2 lg:grid-cols-4">
+          {game.build.map((b) => (
+            <li key={b.title} data-rise className="build-card relative overflow-hidden rounded-[1.4rem] p-7">
+              <h3 className="heading text-[1.5rem] text-white">{b.title}</h3>
+              <p className="mt-3 text-[0.98rem] leading-relaxed text-mist">{b.body}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="shell pb-24 md:pb-32" aria-label="Watch">

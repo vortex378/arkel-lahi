@@ -439,8 +439,28 @@ export const game = {
     { label: "Genre", value: "Street racing" },
     { label: "Platforms", value: "iPhone and Android" },
     { label: "Engine", value: "Unity" },
+    { label: "Language", value: "C#" },
     { label: "Status", value: "In development" },
     { label: "Made by", value: "Arkel Lahi, Tirana" },
+  ],
+  // How it's built: concept, code, 3D and maps, testing.
+  build: [
+    {
+      title: "Concept",
+      body: "Short, cinematic street races at night: three laps, supercars that climb from entry level to the top, and a reward when your nitro fills up.",
+    },
+    {
+      title: "Code",
+      body: "Written in C# in Unity: car handling, race logic, the HUD, the garage and a graphics menu with quality levels, 60 or 120 fps and resolution scaling.",
+    },
+    {
+      title: "3D and maps",
+      body: "Modeled and lit in 3D. Chapter one is an original neon city inspired by Tirana's Blloku, rain-soaked with Albanian street signs, and Riviera Nightrun is a free chapter.",
+    },
+    {
+      title: "Testing",
+      body: "Played and tuned on a 120 Hz Samsung Android phone and in the Unity editor on PC, aimed at iPhone 14 and newer and 120 Hz Android phones.",
+    },
   ],
   intro: { src: "/media/nightshift-intro.mp4", poster: "/media/nightshift-intro.jpg", seconds: 12 },
   trailer: { src: "/media/nightshift-trailer.mp4", poster: "/media/nightshift-trailer.jpg", seconds: 30 },
