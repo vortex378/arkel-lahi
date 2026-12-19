@@ -863,6 +863,196 @@ html.lenis body {
   transform: scaleY(1);
 }
 
+/* ───────────────────────────── About ───────────────────────────── */
+/* The middle hero line is drawn, not filled, so the three lines read as a set. */
+.about-line-alt,
+.about-line-alt .split-line {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(178 196 255 / 0.75);
+}
+.lit-word {
+  will-change: opacity;
+}
+
+/* Specialization cards that stack as you scroll. */
+.spec-card {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgb(var(--tint) / 0.32), transparent 60%),
+    linear-gradient(160deg, #111a3d, #070b1b 70%);
+  border: 1px solid rgb(var(--tint) / 0.32);
+  box-shadow:
+    0 -20px 60px -30px rgb(0 0 0 / 0.9),
+    0 40px 90px -50px rgb(var(--tint) / 0.6);
+  min-height: clamp(19rem, 42svh, 26rem);
+  will-change: transform, filter;
+}
+.spec-card-glow {
+  position: absolute;
+  right: -8rem;
+  bottom: -10rem;
+  width: 22rem;
+  height: 22rem;
+  border-radius: 999px;
+  background: radial-gradient(closest-side, rgb(var(--tint) / 0.35), transparent);
+  pointer-events: none;
+}
+
+/* Timeline rail that fills with the scroll. */
+.timeline-rail,
+.timeline-fill {
+  position: absolute;
+  left: 5px;
+  top: 0.55rem;
+  bottom: 0;
+  width: 1px;
+}
+.timeline-rail {
+  background: rgb(140 165 255 / 0.18);
+}
+.timeline-fill {
+  background: linear-gradient(to bottom, #58e6ff, #8b6cff 70%, #3ce38a);
+  box-shadow: 0 0 14px rgb(88 230 255 / 0.8);
+  transform-origin: 50% 0;
+}
+.timeline-dot {
+  position: absolute;
+  left: 0;
+  top: 0.45rem;
+  height: 11px;
+  width: 11px;
+  border-radius: 999px;
+  border: 1px solid #58e6ff;
+  background: #58e6ff;
+  box-shadow: 0 0 16px rgb(88 230 255);
+  transition:
+    background-color 500ms var(--ease-out-expo),
+    box-shadow 500ms var(--ease-out-expo),
+    transform 500ms var(--ease-out-expo);
+}
+.timeline-dot.is-now {
+  border-color: #3ce38a;
+  background: #3ce38a;
+  box-shadow: 0 0 16px rgb(60 227 138);
+}
+.timeline-date {
+  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  font-weight: 650;
+  font-stretch: 112%;
+  color: var(--color-cyan);
+  transition: color 500ms;
+}
+.timeline-title,
+.timeline-item p,
+.timeline-item a {
+  transition:
+    color 500ms,
+    opacity 500ms;
+}
+/* While the motion runs, steps wait dim until the fill reaches them. */
+.track-live .timeline-item:not(.is-lit) .timeline-dot {
+  background: var(--color-void);
+  box-shadow: none;
+  border-color: rgb(140 165 255 / 0.35);
+  transform: scale(0.8);
+}
+.track-live .timeline-item:not(.is-lit) .timeline-date {
+  color: var(--color-dim);
+}
+.track-live .timeline-item:not(.is-lit) .timeline-title {
+  color: rgb(238 241 251 / 0.4);
+}
+.track-live .timeline-item:not(.is-lit) :is(p:not(.timeline-date), a) {
+  opacity: 0.45;
+}
+
+/* Tool rows. */
+.tool-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  gap: 0 0.55em;
+  white-space: nowrap;
+  font-size: clamp(2.2rem, 6vw, 5.4rem);
+}
+.tool-item {
+  color: rgb(238 241 251 / 0.88);
+  font-size: 1em;
+}
+.tool-item:nth-child(even) {
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgb(178 196 255 / 0.6);
+}
+.tool-item + .tool-item::before {
+  content: "";
+  display: inline-block;
+  width: 0.16em;
+  height: 0.16em;
+  margin-right: 0.55em;
+  border-radius: 999px;
+  vertical-align: 0.3em;
+  background: #58e6ff;
+  box-shadow: 0 0 12px rgb(88 230 255);
+}
+
+/* ───────────────────────────── Credentials ───────────────────────────── */
+/* The fanned deck of certificates in the hero. */
+.deck-card {
+  bottom: 1.5rem;
+  width: 7.4rem;
+  height: 10.4rem;
+  margin-left: -3.7rem;
+  transform-origin: 50% 260%;
+  will-change: transform;
+}
+@media (min-width: 48rem) {
+  .deck-card {
+    width: 10.6rem;
+    height: 15rem;
+    margin-left: -5.3rem;
+  }
+}
+.deck-face {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  border-radius: 1.05rem;
+  padding: 0.85rem;
+  background:
+    radial-gradient(120% 70% at 0% 0%, rgb(var(--tint) / 0.42), transparent 60%),
+    linear-gradient(165deg, #121c42, #070b1b 75%);
+  border: 1px solid rgb(var(--tint) / 0.45);
+  box-shadow:
+    -10px 0 30px -12px rgb(0 0 0 / 0.85),
+    0 20px 50px -24px rgb(var(--tint) / 0.7);
+  transition: transform 500ms var(--ease-out-expo);
+}
+@media (min-width: 48rem) {
+  .deck-face {
+    padding: 1.1rem;
+  }
+}
+.deck-mark {
+  margin-top: 0.8rem;
+  height: 2px;
+  width: 2.2rem;
+  border-radius: 2px;
+  background: rgb(var(--tint));
+  box-shadow: 0 0 12px rgb(var(--tint));
+}
+@media (hover: hover) {
+  .deck-card:hover .deck-face {
+    transform: translateY(-1.6rem);
+  }
+}
+
+/* The giant word behind the Microsoft cards. */
+.ms-word {
+  font-size: clamp(8rem, 21vw, 22rem);
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(88 230 255 / 0.28);
+}
+
 /* ───────────────────────────── Reveal states ───────────────────────────── */
 /* Hidden only when JavaScript is running; shown anyway if scripts fail. */
 .js [data-reveal]:not(.is-in),
