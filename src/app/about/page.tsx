@@ -12,7 +12,7 @@ import { glowBox } from "@/lib/glow"
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Arkel Lahi: full-stack software engineer and game developer from Tirana, officer cadet at Albania's Armed Forces Academy, and 3rd place in AKSK's National Cybersecurity Marathon 2025.",
+    "Arkel Lahi: Albanian full-stack software engineer and game developer from Tirana, officer cadet at Albania's Armed Forces Academy, and 3rd place in AKSK's National Cybersecurity Marathon 2025.",
   alternates: { canonical: "/about" },
 }
 

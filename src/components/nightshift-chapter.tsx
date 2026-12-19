@@ -100,8 +100,8 @@ export function NightshiftChapter() {
             After dark, I build a racing game.
           </h2>
           <p className="mt-5 max-w-[36rem] text-[clamp(1.05rem,1.4vw,1.22rem)] leading-relaxed text-[rgb(238_241_251/0.82)]">
-            {game.name} is a street racer for phones that I design, code and playtest myself, made to take on Asphalt
-            Legends and Need for Speed.
+            {game.name} is a street racer for phones, made in Albania to take on Asphalt Legends and Need for Speed. As its
+            game developer, I design, code and playtest it myself.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <IntroPlayer

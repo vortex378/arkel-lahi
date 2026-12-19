@@ -38,8 +38,9 @@ export function HomeHero() {
           </h1>
 
           <p data-reveal className="mt-7 max-w-[34rem] text-[clamp(1.1rem,1.55vw,1.32rem)] leading-relaxed text-mist min-[32.5rem]:max-w-[88%] min-[43.75rem]:max-w-[34rem]">
-            I&apos;m Arkel Lahi, a full-stack engineer in Tirana. I ship fast, secure web apps and AI features with Next.js,
-            TypeScript, .NET and Azure. After hours I build and playtest Nightshift Legends, my racing game.
+            I&apos;m Arkel Lahi, an Albanian software engineer and game developer in Tirana. I ship fast, secure web apps and
+            AI features with Next.js, TypeScript, .NET and Azure. After hours I build and playtest Nightshift Legends, my
+            racing game.
           </p>
 
           <div data-reveal className="mt-9 flex flex-wrap items-center gap-4">

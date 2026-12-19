@@ -18,7 +18,7 @@ const description =
 export const metadata: Metadata = {
   metadataBase: new URL(person.site),
   title: {
-    default: "Arkel Lahi — Software engineer and game developer, Microsoft Certified, 3rd place AKSK Cybersecurity Marathon",
+    default: "Arkel Lahi — Albanian software engineer and game developer, Microsoft Certified, 3rd place AKSK Cybersecurity Marathon",
     template: "%s — Arkel Lahi",
   },
   description,
@@ -55,11 +55,11 @@ export const metadata: Metadata = {
     type: "profile",
     url: person.site,
     siteName: "Arkel Lahi",
-    title: "Arkel Lahi — Software engineer and game developer",
+    title: "Arkel Lahi — Albanian software engineer and game developer",
     description,
     locale: "en_US",
   },
-  twitter: { card: "summary_large_image", title: "Arkel Lahi — Software engineer and game developer", description },
+  twitter: { card: "summary_large_image", title: "Arkel Lahi — Albanian software engineer and game developer", description },
   robots: { index: true, follow: true },
 }
 
@@ -73,6 +73,7 @@ const personJsonLd = {
   "@type": "Person",
   name: person.name,
   url: person.site,
+  description: "Albanian software engineer and game developer in Tirana, building the mobile racing game Nightshift Legends.",
   jobTitle: ["Full-Stack Software Engineer", "Game Developer"],
   nationality: { "@type": "Country", name: "Albania" },
   award: "3rd place, National Cybersecurity Marathon 2025 (AKSK, student category)",
