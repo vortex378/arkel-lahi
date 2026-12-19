@@ -1,6 +1,6 @@
 # Arkel Lahi
 
-> Arkel Lahi is an Albanian software engineer and game developer based in Tirana, Albania. He builds fast, secure web apps and AI features (Next.js, TypeScript, .NET, PostgreSQL, Microsoft Azure) and is developing Nightshift Legends, a mobile racing game made in Unity, which he designs, codes and playtests himself.
+> Arkel Lahi is an Albanian software engineer and game developer based in Tirana, Albania. He builds fast, secure web apps and AI features (Next.js, TypeScript, .NET, PostgreSQL, Microsoft Azure) and is developing Nightshift Legends, a mobile racing game written in C# in Unity, with 3D maps such as an original neon city inspired by Tirana's Blloku, which he designs, codes and playtests himself on Android phones.
 
 - Roles: full-stack software engineer, game developer, game tester
 - Location: Tirana, Albania

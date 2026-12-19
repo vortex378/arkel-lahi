@@ -6,7 +6,7 @@ import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { game } from "@/content/site"
 import { IntroPlayer, PlayGlyph, openIntro } from "@/components/intro-player"
-import { LoopVideo } from "@/components/loop-video"
+import { SpeedVideo } from "@/components/speed-video"
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -71,7 +71,7 @@ export function NightshiftChapter() {
       />
 
       <div ref={frame} className="ns-frame absolute inset-0 overflow-hidden bg-black">
-        <LoopVideo src={game.loop.src} poster={game.loop.poster} className="absolute inset-0 h-full w-full object-cover" />
+        <SpeedVideo src={game.loop.src} poster={game.loop.poster} className="absolute inset-0" />
         <div aria-hidden="true" className="ns-scrim absolute inset-0" />
         {/* The whole window opens the intro for pointer users; keyboard users get the labelled button below. */}
         <button

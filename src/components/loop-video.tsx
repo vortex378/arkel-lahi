@@ -1,11 +1,22 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, type RefObject } from "react"
 
 // A silent background loop that plays only while on screen.
 // Reduced motion and Save-Data get the poster instead.
-export function LoopVideo({ src, poster, className = "" }: { src: string; poster: string; className?: string }) {
-  const ref = useRef<HTMLVideoElement>(null)
+export function LoopVideo({
+  src,
+  poster,
+  className = "",
+  videoRef,
+}: {
+  src: string
+  poster: string
+  className?: string
+  videoRef?: RefObject<HTMLVideoElement | null>
+}) {
+  const own = useRef<HTMLVideoElement>(null)
+  const ref = videoRef ?? own
 
   useEffect(() => {
     const v = ref.current
@@ -21,7 +32,7 @@ export function LoopVideo({ src, poster, className = "" }: { src: string; poster
     })
     io.observe(v)
     return () => io.disconnect()
-  }, [])
+  }, [ref])
 
   return (
     <video
