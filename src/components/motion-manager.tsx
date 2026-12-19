@@ -180,6 +180,8 @@ export function MotionManager() {
 
       // Hero content that drifts and fades as the hero leaves the screen
       document.querySelectorAll<HTMLElement>("[data-hero-out]").forEach((el) => {
+        // On phones the hero is one tall column, so fading it reads as washed out.
+        if (window.innerWidth < 768) return
         const section = el.closest("section") ?? el
         gsap.to(el, {
           yPercent: Number(el.dataset.heroOut || -18),
