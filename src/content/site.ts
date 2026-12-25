@@ -350,6 +350,15 @@ export type LiveSite = {
 // Sites I built or rebuilt that are live today. Each one opens.
 export const liveSites: LiveSite[] = [
   {
+    name: "Jeclaire",
+    note: "Premium skincare store in Albania, with a routine finder and gift cards",
+    href: "https://jeclaire.com",
+    domain: "jeclaire.com",
+    group: "business",
+    accent: "#A08BFF",
+    shot: "/sites/jeclaire.webp",
+  },
+  {
     name: "Pizza Selvia",
     note: "Pizzeria in Tirana: full menu with search, in Albanian and English",
     href: "https://pizzaselvia.com",
