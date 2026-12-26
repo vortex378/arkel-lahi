@@ -404,15 +404,6 @@ export const liveSites: LiveSite[] = [
     shot: "/sites/lujon-flowers.webp",
   },
   {
-    name: "Geni Manuka",
-    note: "Online honey store",
-    href: "https://manuka-albania-xi.vercel.app",
-    domain: "manuka-albania-xi.vercel.app",
-    group: "business",
-    accent: "#F5B83D",
-    shot: "/sites/geni-manuka.webp",
-  },
-  {
     name: "Cobra Community",
     note: "Forum and live server stats for a Counter-Strike 1.6 community",
     href: "https://cobracommunity.com",
