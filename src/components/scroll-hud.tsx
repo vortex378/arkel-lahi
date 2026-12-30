@@ -29,13 +29,15 @@ export function ScrollHud() {
     let idleSince = 0
     let lastKmh = -1
     let lastLit = -1
+    let lastDist = ""
     const frame = () => {
       const v = Math.abs(scrollSpeed())
       const speed = reduce ? 0 : Math.min(340, Math.round(v / 18))
       // Only on screen while you drive, and a moment after you stop.
       const now = performance.now()
       if (speed > 0) idleSince = now
-      el.classList.toggle("is-on", window.scrollY > 40 && now - idleSince < 1400)
+      const on = window.scrollY > 40 && now - idleSince < 1400
+      el.classList.toggle("is-on", on)
       if (speed !== lastKmh) {
         lastKmh = speed
         kmh.current!.textContent = String(speed).padStart(3, "0")
@@ -48,12 +50,21 @@ export function ScrollHud() {
         }
         el.classList.toggle("is-fast", speed > 200)
       }
-      // 1 px of page is 1 dm of road.
-      dist.current!.textContent = (window.scrollY / 10000).toFixed(2)
-      raf = requestAnimationFrame(frame)
+      // 1 px of page is 1 dm of road. Only touch the DOM when the number changes.
+      const d = (window.scrollY / 10000).toFixed(2)
+      if (d !== lastDist) {
+        lastDist = d
+        dist.current!.textContent = d
+      }
+      // Sleep once hidden; the next scroll wakes the loop again.
+      raf = on || speed > 0 ? requestAnimationFrame(frame) : 0
     }
-    raf = requestAnimationFrame(frame)
+    const wake = () => {
+      if (!raf) raf = requestAnimationFrame(frame)
+    }
+    window.addEventListener("scroll", wake, { passive: true })
     return () => {
+      window.removeEventListener("scroll", wake)
       cancelAnimationFrame(raf)
       stop()
     }

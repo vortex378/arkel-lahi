@@ -2,6 +2,7 @@ import Link from "next/link"
 import { ViewTransition, type CSSProperties } from "react"
 import type { Project } from "@/content/site"
 import { ProjectVisual } from "@/components/project-visuals"
+import { LazyProjectVisual } from "@/components/lazy-visual"
 
 export const rgbOf = (hex: string) => {
   const n = parseInt(hex.slice(1), 16)
@@ -17,7 +18,8 @@ export function Arrow({ className = "" }: { className?: string }) {
 }
 
 // A project tile. Its preview morphs into the case-study hero on click.
-export function ProjectCard({ project, className = "" }: { project: Project; className?: string }) {
+// `lazyVisual` draws the illustration only when the card's section comes near (used on the home page).
+export function ProjectCard({ project, className = "", lazyVisual = false }: { project: Project; className?: string; lazyVisual?: boolean }) {
   return (
     <Link
       href={`/work/${project.slug}`}
@@ -28,7 +30,7 @@ export function ProjectCard({ project, className = "" }: { project: Project; cla
       <ViewTransition name={`project-${project.slug}`} share="morph" default="none">
         <div className="relative aspect-[640/420] overflow-hidden rounded-[1.15rem]">
           <div className="h-full w-full transition-transform duration-[1400ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.04]">
-            <ProjectVisual slug={project.slug} />
+            {lazyVisual ? <LazyProjectVisual slug={project.slug} /> : <ProjectVisual slug={project.slug} />}
           </div>
         </div>
       </ViewTransition>

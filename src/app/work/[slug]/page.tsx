@@ -39,24 +39,24 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
           <div className="animate-drift [animation-delay:-9s]" style={glowBox("139 108 255", 0.2, "62rem", { left: "calc(-20% - 16rem)", top: "calc(30% - 16rem)" })} />
         </div>
         <div className="shell pt-36 md:pt-44">
-          <Link data-reveal href="/work" className="inline-flex items-center gap-2 text-[0.95rem] text-mist transition-colors hover:text-white">
+          <Link href="/work" className="hero-rise inline-flex items-center gap-2 text-[0.95rem] text-mist transition-colors hover:text-white">
             <Arrow className="-rotate-[135deg]" />
             All work
           </Link>
           <div className="mt-8 grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-end">
             <div>
-              <p data-reveal className="kicker">
+              <p className="kicker hero-rise [--d:0.04s]">
                 {project.kind}
               </p>
-              <h1 data-split="now" className="display mt-5 text-[clamp(3.2rem,8vw,7.5rem)]">
+              <h1 className="display hero-rise mt-5 [--d:0.08s] text-[clamp(3.2rem,8vw,7.5rem)]">
                 {project.name}
               </h1>
             </div>
             <div>
-              <p data-reveal className="text-[clamp(1.1rem,1.5vw,1.3rem)] leading-relaxed text-mist">
+              <p className="hero-rise text-[clamp(1.1rem,1.5vw,1.3rem)] leading-relaxed text-mist [--d:0.14s]">
                 {project.summary}
               </p>
-              <div data-reveal className="mt-8 flex flex-wrap gap-3">
+              <div className="hero-rise mt-8 flex flex-wrap gap-3 [--d:0.2s]">
                 {project.live && (
                   <a href={project.live.href} target="_blank" rel="noopener noreferrer" data-magnetic="0.25" className="btn-primary">
                     {project.live.label}

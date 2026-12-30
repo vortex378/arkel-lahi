@@ -46,7 +46,9 @@ export function Header() {
   }, [])
 
   useEffect(() => {
-    document.documentElement.style.overflow = open ? "hidden" : ""
+    // Only touch the root style when the menu state actually changes it: a write restyles the whole page.
+    const want = open ? "hidden" : ""
+    if (document.documentElement.style.overflow !== want) document.documentElement.style.overflow = want
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false)
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)

@@ -55,19 +55,19 @@ export default function NightshiftLegendsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(gameJsonLd).replace(/</g, "\\u003c") }} />
 
       <section className="nightshift relative isolate flex min-h-[100svh] items-end overflow-hidden" aria-labelledby="game-title">
-        <LoopVideo src={game.loop.src} poster={game.loop.poster} className="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <LoopVideo eager src={game.loop.src} poster={game.loop.poster} className="absolute inset-0 -z-20 h-full w-full object-cover" />
         <div aria-hidden="true" className="ns-scrim ns-scrim-strong absolute inset-0 -z-10" />
         <div className="shell pb-[clamp(3.5rem,10svh,7rem)] pt-40">
-          <p data-reveal className="text-[0.98rem] font-[600] text-[#ff7fb0]">
+          <p className="hero-rise text-[0.98rem] font-[600] text-[#ff7fb0]">
             {game.kind} by {person.name}
           </p>
-          <h1 id="game-title" data-split="now" className="display ns-title mt-4 max-w-[10ch] text-[clamp(3.6rem,13vw,11rem)] text-white">
+          <h1 id="game-title" className="display ns-title hero-rise mt-4 [--d:0.07s] max-w-[10ch] text-[clamp(3.6rem,13vw,11rem)] text-white">
             {game.name}
           </h1>
-          <p data-reveal className="mt-7 max-w-[38rem] text-[clamp(1.08rem,1.5vw,1.3rem)] leading-relaxed text-[rgb(238_241_251/0.85)]">
+          <p className="hero-rise mt-7 max-w-[38rem] [--d:0.14s] text-[clamp(1.08rem,1.5vw,1.3rem)] leading-relaxed text-[rgb(238_241_251/0.85)]">
             {game.summary}
           </p>
-          <div data-reveal className="mt-9 flex flex-wrap items-center gap-4">
+          <div className="hero-rise mt-9 flex flex-wrap items-center gap-4 [--d:0.2s]">
             <IntroPlayer id="nightshift-intro" src={game.intro.src} poster={game.intro.poster} title={`${game.name} intro`} className="btn-night text-lg">
               <PlayGlyph />
               Watch the intro

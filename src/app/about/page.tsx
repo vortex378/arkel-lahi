@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import type { ReactNode } from "react"
+import type { CSSProperties, ReactNode } from "react"
 import { Page } from "@/components/page"
 import { SpecStack } from "@/components/spec-stack"
 import { AwardMoment } from "@/components/award-moment"
@@ -60,7 +60,7 @@ export default function AboutPage() {
           <div className="animate-drift [animation-delay:-8s]" style={glowBox("88 230 255", 0.16, "56rem", { left: "calc(-18% - 15rem)", top: "calc(25% - 15rem)" })} />
         </div>
         <div className="shell">
-          <p data-reveal className="kicker">
+          <p className="kicker hero-rise">
             About me
           </p>
         </div>
@@ -69,9 +69,8 @@ export default function AboutPage() {
             <span key={l.text} className={`block px-[clamp(1.25rem,4vw,3rem)] ${l.align}`}>
               <span data-x-scrub={l.drift} data-x-scrub-md className="block will-change-transform">
                 <span
-                  data-split="now"
-                  data-delay={String(0.1 + i * 0.12)}
-                  className={`display block text-[clamp(2.7rem,12vw,4rem)] md:whitespace-nowrap md:text-[clamp(4rem,9.2vw,9.5rem)] ${i === 1 ? "about-line-alt" : "lit"}`}
+                  style={{ "--d": `${0.06 + i * 0.09}s` } as CSSProperties}
+                  className={`display hero-rise block text-[clamp(2.7rem,12vw,4rem)] md:whitespace-nowrap md:text-[clamp(4rem,9.2vw,9.5rem)] ${i === 1 ? "about-line-alt" : "lit"}`}
                 >
                   {l.text}
                 </span>
@@ -80,7 +79,7 @@ export default function AboutPage() {
           ))}
         </h1>
         <div data-hero-out="-20" className="shell mt-12 grid gap-8 md:mt-16 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-          <p data-reveal className="text-[clamp(1.1rem,1.6vw,1.35rem)] leading-relaxed text-mist md:col-start-2">
+          <p className="hero-rise text-[clamp(1.1rem,1.6vw,1.35rem)] leading-relaxed text-mist [--d:0.3s] md:col-start-2">
             {about.intro}
           </p>
         </div>

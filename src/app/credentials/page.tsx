@@ -27,17 +27,17 @@ export default function CredentialsPage() {
         </div>
         <div className="shell grid items-end gap-10 pb-16 pt-36 md:pb-24 md:pt-44 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div data-hero-out="-16">
-            <p data-reveal className="kicker">
+            <p className="kicker hero-rise">
               {all.length} credentials
             </p>
-            <h1 id="creds-title" data-split="now" className="display mt-6 max-w-[13ch] text-[clamp(3rem,7vw,6.2rem)]">
+            <h1 id="creds-title" className="display hero-rise mt-6 [--d:0.07s] max-w-[13ch] text-[clamp(3rem,7vw,6.2rem)]">
               Every claim, one click from proof.
             </h1>
-            <p data-reveal className="mt-8 max-w-xl text-[clamp(1.1rem,1.6vw,1.3rem)] leading-relaxed text-mist">
+            <p className="hero-rise mt-8 max-w-xl text-[clamp(1.1rem,1.6vw,1.3rem)] [--d:0.14s] leading-relaxed text-mist">
               Two Microsoft associate certifications in Azure AI, seven HackerRank certificates, {courseCerts.length} courses and a
               national cybersecurity award. Where the issuer has a public verification page, the card links to it.
             </p>
-            <div data-reveal className="mt-10">
+            <div className="hero-rise mt-10 [--d:0.2s]">
               <a href={transcriptUrl} target="_blank" rel="noopener noreferrer" data-magnetic="0.25" className="btn-primary text-lg">
                 Open my Microsoft transcript
                 <Arrow />

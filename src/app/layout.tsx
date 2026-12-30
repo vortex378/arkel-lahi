@@ -1,17 +1,10 @@
 import type { Metadata, Viewport } from "next"
-import "@fontsource-variable/mona-sans/wdth.css"
 import "@fontsource-variable/geist-mono"
 import "./globals.css"
+import { mona } from "@/lib/fonts"
 import { Header } from "@/components/header"
+import { DeferredMotion } from "@/components/deferred-motion"
 import { Footer } from "@/components/footer"
-import { SmoothScroll } from "@/components/smooth-scroll"
-import { MotionManager } from "@/components/motion-manager"
-import { Interactions } from "@/components/interactions"
-import { ScrollProgress } from "@/components/scroll-progress"
-import { CursorLabel } from "@/components/cursor-label"
-import { Intro } from "@/components/intro"
-import { SitePreview } from "@/components/site-preview"
-import { ScrollHud } from "@/components/scroll-hud"
 import { game, microsoftCerts, person } from "@/content/site"
 
 const description =
@@ -105,19 +98,12 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={mona.variable} suppressHydrationWarning>
       <body className="flex min-h-svh flex-col">
         {/* Marks that JavaScript runs, so reveal animations can start hidden. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-        <Intro />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }} />
-        <SmoothScroll />
-        <MotionManager />
-        <Interactions />
-        <ScrollProgress />
-        <CursorLabel />
-        <SitePreview />
-        <ScrollHud />
+        <DeferredMotion />
         <Header />
         <main id="main" className="flex-1">
           {children}

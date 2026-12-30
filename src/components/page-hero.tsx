@@ -18,7 +18,7 @@ const tones: Record<string, [[string, number], [string, number]]> = {
   cyan: [["88 230 255", 0.38], ["76 141 255", 0.3]],
 }
 
-// Inner-page header: drifting light, a fine grid revealed under the glow, a split-reveal title.
+// Inner-page header: drifting light, a fine grid revealed under the glow, a title that rises in on the first frame.
 export function PageHero({ kicker, word, title, lead, children, tone = "azure" }: Props) {
   const [a, b] = tones[tone]
   return (
@@ -33,14 +33,14 @@ export function PageHero({ kicker, word, title, lead, children, tone = "azure" }
         {word ?? kicker}
       </p>
       <div data-hero-out="-14" className="shell pb-16 pt-40 md:pb-24 md:pt-52">
-        <p data-reveal className="kicker">
+        <p className="kicker hero-rise">
           {kicker}
         </p>
-        <h1 data-split="now" className="display mt-6 max-w-[16ch] text-[clamp(3rem,8vw,7rem)]">
+        <h1 className="display hero-rise mt-6 [--d:0.07s] max-w-[16ch] text-[clamp(3rem,8vw,7rem)]">
           {title}
         </h1>
         {lead && (
-          <div data-reveal className="mt-8 max-w-2xl text-[clamp(1.1rem,1.6vw,1.35rem)] leading-relaxed text-mist">
+          <div className="hero-rise mt-8 max-w-2xl [--d:0.14s] text-[clamp(1.1rem,1.6vw,1.35rem)] leading-relaxed text-mist">
             {lead}
           </div>
         )}

@@ -6,7 +6,6 @@ import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { SplitText } from "gsap/SplitText"
 import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin"
-import { introDelay } from "@/lib/intro"
 
 gsap.registerPlugin(ScrollTrigger, SplitText, ScrambleTextPlugin)
 
@@ -47,7 +46,7 @@ export function MotionManager() {
       document.fonts.ready.then(() => {
         document.querySelectorAll<HTMLElement>("[data-split]").forEach((el) => {
           const now = el.dataset.split === "now"
-          const delay = Number(el.dataset.delay ?? 0) + (now ? introDelay() : 0)
+          const delay = Number(el.dataset.delay ?? 0)
           const split = SplitText.create(el, {
             type: "lines",
             mask: "lines",
@@ -81,7 +80,7 @@ export function MotionManager() {
           gsap.fromTo(
             els,
             { opacity: 0, y: 42 },
-            { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: 0.09, delay: introDelay(), force3D: true, clearProps: "transform" },
+            { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: 0.09, force3D: true, clearProps: "transform" },
           )
         },
       })
