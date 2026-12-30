@@ -2,7 +2,39 @@ import Link from "next/link"
 import { Globe } from "@/components/globe"
 import { Seal } from "@/components/holo-card"
 
-export function HomeHero() {
+const copy = {
+  en: {
+    hireHref: "/hire",
+    available: "Available for full-time roles",
+    availableMore: ", remote or in Tirana",
+    role: "Software engineer in Tirana, Albania",
+    tagline: "Software engineer by day, game developer by night.",
+    intro:
+      "I'm Arkel Lahi, an Albanian software engineer based in Tirana. I build web applications, cloud integrations and AI-powered solutions using .NET, Azure, React, Next.js and TypeScript. I'm available for full-time opportunities and remote collaboration.",
+    work: { href: "/work", label: "View my work" },
+    hire: "Hire me",
+    credsHref: "/credentials",
+    creds: "View credentials: Microsoft Certified in Azure AI",
+    credsNote: "AI-200 and AI-103, verified on Microsoft Learn",
+  },
+  sq: {
+    hireHref: "/sq/punesim",
+    available: "I lirë për punë me kohë të plotë",
+    availableMore: ", në distancë ose në Tiranë",
+    role: "Inxhinier softueri në Tiranë",
+    tagline: "Inxhinier softueri ditën, zhvillues lojërash natën.",
+    intro:
+      "Jam Arkel Lahi, inxhinier softueri shqiptar me bazë në Tiranë. Ndërtoj aplikacione web, integrime cloud dhe zgjidhje me inteligjencë artificiale me .NET, Azure, React, Next.js dhe TypeScript. Jam i hapur për punë me kohë të plotë dhe për bashkëpunim në distancë.",
+    work: { href: "/sq/projektet", label: "Shihni punën time" },
+    hire: "Më punëso",
+    credsHref: "/sq/certifikimet",
+    creds: "Certifikimet: Microsoft Certified në Azure AI",
+    credsNote: "AI-200 dhe AI-103, të verifikuara në Microsoft Learn",
+  },
+}
+
+export function HomeHero({ locale = "en" }: { locale?: "en" | "sq" }) {
+  const t = copy[locale]
   return (
     <section className="relative isolate overflow-hidden" aria-labelledby="hero-title" data-play>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
@@ -16,12 +48,13 @@ export function HomeHero() {
         {/* Everything in this column is in the server HTML and visible from the first paint: no fade-ins. */}
         <div data-hero-out="-22" className="relative z-10 min-w-0">
           <Link
-            href="/hire"
+            href={t.hireHref}
             className="glass hero-rise group inline-flex w-fit items-center gap-3 rounded-full py-2 pl-3 pr-4 text-[0.9rem] text-mist transition-colors hover:text-white"
           >
             <span className="live-dot h-2.5 w-2.5" />
             <span>
-              Available for full-time roles<span className="hidden lg:inline">, remote or in Tirana</span>
+              {t.available}
+              <span className="hidden lg:inline">{t.availableMore}</span>
             </span>
             <span className="text-cyan transition-transform duration-500 group-hover:translate-x-1" aria-hidden="true">
               ›
@@ -34,33 +67,31 @@ export function HomeHero() {
             </span>
             <span className="sr-only">, </span>
             <span className="heading hero-rise mt-4 block [--d:0.1s] max-w-[18ch] text-[clamp(1.55rem,5.6vw,2.2rem)] text-ink min-[43.75rem]:text-[clamp(1.6rem,3vw,2.5rem)]">
-              Software engineer in Tirana, Albania
+              {t.role}
             </span>
           </h1>
 
-          <p className="hero-rise mt-4 text-[1.02rem] font-[600] text-cyan [--d:0.14s] [font-stretch:108%]">Software engineer by day, game developer by night.</p>
+          <p className="hero-rise mt-4 text-[1.02rem] font-[600] text-cyan [--d:0.14s] [font-stretch:108%]">{t.tagline}</p>
 
           <p className="hero-rise mt-5 max-w-[36rem] [--d:0.18s] text-[clamp(1.05rem,1.45vw,1.25rem)] leading-relaxed text-mist min-[32.5rem]:max-w-[90%] min-[43.75rem]:max-w-[36rem]">
-            I&apos;m Arkel Lahi, an Albanian software engineer based in Tirana. I build web applications, cloud integrations
-            and AI-powered solutions using .NET, Azure, React, Next.js and TypeScript. I&apos;m available for full-time
-            opportunities and remote collaboration.
+            {t.intro}
           </p>
 
           <div className="hero-rise mt-8 flex flex-wrap items-center gap-4 [--d:0.24s]">
-            <Link href="/work" data-magnetic="0.3" className="btn-primary text-lg">
-              View my work
+            <Link href={t.work.href} data-magnetic="0.3" className="btn-primary text-lg">
+              {t.work.label}
             </Link>
-            <Link href="/hire" data-magnetic="0.2" className="btn-ghost text-lg">
-              Hire me
+            <Link href={t.hireHref} data-magnetic="0.2" className="btn-ghost text-lg">
+              {t.hire}
             </Link>
           </div>
 
-          <Link href="/credentials" className="hero-rise group mt-10 flex w-fit items-center [--d:0.3s] gap-3.5 rounded-2xl py-1 pr-2 text-left">
+          <Link href={t.credsHref} className="hero-rise group mt-10 flex w-fit items-center [--d:0.3s] gap-3.5 rounded-2xl py-1 pr-2 text-left">
             <Seal className="h-11 w-11 shrink-0 transition-transform duration-700 group-hover:rotate-[20deg]" />
             <span className="leading-snug">
-              <span className="block text-[0.98rem] font-[650] text-ink">View credentials: Microsoft Certified in Azure AI</span>
+              <span className="block text-[0.98rem] font-[650] text-ink">{t.creds}</span>
               <span className="block text-balance text-[0.86rem] text-dim transition-colors group-hover:text-mist">
-                AI-200 and AI-103, verified on Microsoft Learn
+                {t.credsNote}
               </span>
             </span>
           </Link>

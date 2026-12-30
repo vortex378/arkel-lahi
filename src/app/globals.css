@@ -1390,3 +1390,98 @@ html.js:not(.motion-ready) [data-split] {
     animation: none !important;
   }
 }
+
+/* ───────────────────────────── Engineering journal ───────────────────────────── */
+.article {
+  max-width: 44rem;
+  font-size: 1.08rem;
+  line-height: 1.75;
+  color: var(--color-mist);
+}
+.article > * + * {
+  margin-top: 1.4rem;
+}
+.article h2 {
+  margin-top: 3.2rem;
+  font-size: clamp(1.55rem, 2.6vw, 2rem);
+  line-height: 1.15;
+  font-weight: 720;
+  font-stretch: 112%;
+  color: var(--color-ink);
+}
+.article ul {
+  list-style: disc;
+  padding-left: 1.3rem;
+}
+.article ul li + li {
+  margin-top: 0.6rem;
+}
+.article-note {
+  border-left: 2px solid var(--color-cyan);
+  padding: 0.2rem 0 0.2rem 1.1rem;
+  font-size: 0.98rem;
+}
+.inline-code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 0.1em 0.38em;
+  border-radius: 0.35rem;
+  background: rgb(140 165 255 / 0.1);
+  color: var(--color-ink);
+}
+.article pre {
+  overflow-x: auto;
+  padding: 1.2rem 1.3rem;
+  border-radius: 1rem;
+  border: 1px solid rgb(140 165 255 / 0.16);
+  background: #060a18;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: #dfe5f7;
+}
+.article figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.88rem;
+  color: var(--color-dim);
+}
+.article table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.96rem;
+}
+.article th,
+.article td {
+  padding: 0.65rem 0.9rem 0.65rem 0;
+  border-bottom: 1px solid rgb(140 165 255 / 0.14);
+  text-align: left;
+  vertical-align: top;
+}
+.article thead th {
+  color: var(--color-ink);
+  font-weight: 650;
+}
+.article tbody th {
+  font-weight: 500;
+  color: var(--color-mist);
+}
+.article td {
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+.tok-c {
+  color: #7f8bb0;
+  font-style: italic;
+}
+.tok-s {
+  color: #8ee6a8;
+}
+.tok-n {
+  color: #ffc24b;
+}
+.tok-k {
+  color: #b9a3ff;
+}
+.tok-f {
+  color: #58e6ff;
+}

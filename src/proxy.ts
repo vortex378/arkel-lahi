@@ -1,17 +1,21 @@
 import { NextResponse, type NextRequest } from "next/server"
 import { projects } from "@/content/site"
+import { articles } from "@/content/articles"
 
-const slugs = new Set(projects.map((p) => p.slug))
+const known: Record<string, Set<string>> = {
+  work: new Set(projects.map((p) => p.slug)),
+  engineering: new Set(articles.map((a) => a.slug)),
+}
 
-// Answer unknown project URLs with a real 404 before the page starts streaming.
+// Answer unknown project and article URLs with a real 404 before the page starts streaming.
 // (Once streaming starts, the status code can no longer change.)
 export function proxy(request: NextRequest) {
-  const slug = request.nextUrl.pathname.split("/")[2]
-  if (slug && !slugs.has(slug)) {
-    return NextResponse.rewrite(new URL("/_project-not-found", request.url), { status: 404 })
+  const [, section, slug] = request.nextUrl.pathname.split("/")
+  if (slug && known[section] && !known[section].has(slug)) {
+    return NextResponse.rewrite(new URL("/_not-found-page", request.url), { status: 404 })
   }
 }
 
 export const config = {
-  matcher: "/work/:slug",
+  matcher: ["/work/:slug", "/engineering/:slug"],
 }

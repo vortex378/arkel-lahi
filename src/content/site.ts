@@ -635,6 +635,42 @@ export const education = [
   },
 ] as const
 
+// The same history in Albanian, for the /sq pages.
+export const experienceSq: Role[] = [
+  {
+    role: "Themelues dhe zhvillues web",
+    org: "BlueGrid",
+    orgUrl: "https://www.instagram.com/bluegrid_al",
+    terms: "Studioja ime, Tiranë",
+    dates: "Tani",
+    body: "Faqe interneti, rezervime dhe dyqane online për biznese në Shqipëri, nga dizajni deri te publikimi. Faqet aktive më lart janë prova.",
+  },
+  {
+    role: "Software Engineer",
+    org: "Filtonhayes Digital",
+    terms: "Me kohë të pjesshme, në distancë",
+    dates: "Jan – Mar 2026",
+    start: "2026-01",
+    end: "2026-03",
+    body: "Backend për një produkt fintech me Node.js dhe NestJS, dhe një produkt AI SaaS i dorëzuar për një klient.",
+  },
+]
+
+export const educationSq = [
+  {
+    title: "Kadet oficer, Teknologji Informacioni dhe Siguri Kibernetike",
+    org: "Akademia e Forcave të Armatosura (AFA), Tiranë",
+    dates: "Diplomohem në 2027",
+    body: "Specializim në kibernetikë, rrjete dhe inteligjencë artificiale. Përfaqësova akademinë në Maratonën Kombëtare të Sigurisë Kibernetike 2025 dhe zura vendin e 3-të.",
+  },
+  {
+    title: "Microsoft Certified: Azure AI Cloud Developer dhe Azure AI Apps and Agents Developer",
+    org: "Microsoft (provimet AI-200 dhe AI-103)",
+    dates: "Shtator 2026",
+    body: "Të dyja certifikimet associate verifikohen në Microsoft Learn.",
+  },
+] as const
+
 // Milestones with dates that can be checked.
 export const timeline = [
   {

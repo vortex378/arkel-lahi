@@ -1,5 +1,8 @@
 import type { ReactNode } from "react"
 import { glowBox } from "@/lib/glow"
+import { Breadcrumbs } from "@/components/breadcrumbs"
+import type { Crumb } from "@/lib/seo"
+import type { Locale } from "@/lib/i18n"
 
 type Props = {
   kicker: string
@@ -9,6 +12,8 @@ type Props = {
   lead?: ReactNode
   children?: ReactNode
   tone?: "azure" | "violet" | "ember" | "cyan"
+  crumbs?: Crumb[]
+  locale?: Locale
 }
 
 const tones: Record<string, [[string, number], [string, number]]> = {
@@ -19,7 +24,7 @@ const tones: Record<string, [[string, number], [string, number]]> = {
 }
 
 // Inner-page header: drifting light, a fine grid revealed under the glow, a title that rises in on the first frame.
-export function PageHero({ kicker, word, title, lead, children, tone = "azure" }: Props) {
+export function PageHero({ kicker, word, title, lead, children, tone = "azure", crumbs, locale = "en" }: Props) {
   const [a, b] = tones[tone]
   return (
     <section className="relative isolate overflow-clip" data-play>
@@ -32,7 +37,8 @@ export function PageHero({ kicker, word, title, lead, children, tone = "azure" }
       <p aria-hidden="true" data-x-scrub="-22" className="page-word display pointer-events-none absolute -bottom-[0.12em] left-0 -z-10 hidden whitespace-nowrap md:block">
         {word ?? kicker}
       </p>
-      <div data-hero-out="-14" className="shell pb-16 pt-40 md:pb-24 md:pt-52">
+      <div data-hero-out="-14" className="shell pb-16 pt-32 md:pb-24 md:pt-40">
+        {crumbs && <Breadcrumbs crumbs={crumbs} locale={locale} className="hero-rise mb-8 md:mb-12" />}
         <p className="kicker hero-rise">
           {kicker}
         </p>

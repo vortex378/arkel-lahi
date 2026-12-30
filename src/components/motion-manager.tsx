@@ -35,6 +35,18 @@ export function MotionManager() {
     const root = document.documentElement
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     const splits: SplitText[] = []
+    let disposed = false
+    const near = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue
+          near.unobserve(e.target)
+          ctx.add(() => splitHeading(e.target as HTMLElement))
+        }
+      },
+      { rootMargin: "60% 0px" },
+    )
+    let splitHeading: (el: HTMLElement) => void = () => {}
 
     const ctx = gsap.context(() => {
       if (reduce) {
@@ -42,9 +54,9 @@ export function MotionManager() {
         return
       }
 
-      // Headlines
-      document.fonts.ready.then(() => {
-        document.querySelectorAll<HTMLElement>("[data-split]").forEach((el) => {
+      // Headlines. Splitting into lines measures layout, so each heading is split only when it comes
+      // within a screen of view rather than all at once when this script loads.
+      splitHeading = (el: HTMLElement) => {
           const now = el.dataset.split === "now"
           const delay = Number(el.dataset.delay ?? 0)
           const split = SplitText.create(el, {
@@ -67,8 +79,13 @@ export function MotionManager() {
             },
           })
           splits.push(split)
+      }
+      document.fonts.ready.then(() => {
+        if (disposed) return
+        document.querySelectorAll<HTMLElement>("[data-split]").forEach((el) => {
+          if (el.dataset.split === "now") ctx.add(() => splitHeading(el))
+          else near.observe(el)
         })
-        ScrollTrigger.refresh()
       })
 
       // Blocks
@@ -242,6 +259,8 @@ export function MotionManager() {
 
     root.classList.add("motion-ready")
     return () => {
+      disposed = true
+      near.disconnect()
       play.disconnect()
       splits.forEach((s) => s.revert())
       ctx.revert()
