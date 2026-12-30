@@ -2,13 +2,11 @@
 
 import Link from "next/link"
 import { useEffect, useRef } from "react"
-import { gsap } from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { afterIdleMotion } from "@/lib/motion"
 import { game } from "@/content/site"
 import { IntroPlayer, PlayGlyph, openIntro } from "@/components/intro-player"
 import { SpeedVideo } from "@/components/speed-video"
 
-gsap.registerPlugin(ScrollTrigger)
 
 /**
  * The night half of the page, on every screen size.
@@ -24,43 +22,48 @@ export function NightshiftChapter() {
   const right = useRef<HTMLSpanElement>(null)
   const copy = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
-    const mm = gsap.matchMedia()
-    mm.add(
-      {
-        wide: "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
-        narrow: "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
-      },
-      (ctx) => {
-        const { wide } = ctx.conditions as { wide: boolean }
-        const tl = gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: {
-            trigger: section.current,
-            start: "top top",
-            end: wide ? "+=170%" : "+=140%",
-            pin: true,
-            scrub: 0.7,
-            anticipatePin: 1,
+  // Scroll setup waits for an idle moment after load; the section reads fine without it.
+  useEffect(
+    () =>
+      afterIdleMotion(({ gsap }) => {
+        const mm = gsap.matchMedia()
+        mm.add(
+          {
+            wide: "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
+            narrow: "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
           },
-        })
-        const away = wide ? { a: { xPercent: -70 }, b: { xPercent: 70 } } : { a: { yPercent: -140 }, b: { yPercent: 140 } }
-        tl.fromTo(
-          frame.current,
-          { clipPath: wide ? "inset(23% 32% 23% 32% round 28px)" : "inset(31% 7% 31% 7% round 22px)" },
-          { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1, ease: "power2.inOut" },
-          0,
+          (ctx) => {
+            const { wide } = ctx.conditions as { wide: boolean }
+            const tl = gsap.timeline({
+              defaults: { ease: "none" },
+              scrollTrigger: {
+                trigger: section.current,
+                start: "top top",
+                end: wide ? "+=170%" : "+=140%",
+                pin: true,
+                scrub: 0.7,
+                anticipatePin: 1,
+              },
+            })
+            const away = wide ? { a: { xPercent: -70 }, b: { xPercent: 70 } } : { a: { yPercent: -140 }, b: { yPercent: 140 } }
+            tl.fromTo(
+              frame.current,
+              { clipPath: wide ? "inset(23% 32% 23% 32% round 28px)" : "inset(31% 7% 31% 7% round 22px)" },
+              { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1, ease: "power2.inOut" },
+              0,
+            )
+              .fromTo(left.current, { xPercent: 0, yPercent: 0, opacity: 1 }, { ...away.a, opacity: 0, duration: 0.75, ease: "power1.in" }, 0)
+              .fromTo(right.current, { xPercent: 0, yPercent: 0, opacity: 1 }, { ...away.b, opacity: 0, duration: 0.75, ease: "power1.in" }, 0)
+              .fromTo(glowRef.current, { scale: 0.55, opacity: 0.9 }, { scale: 1.6, opacity: 0, duration: 1 }, 0)
+              .fromTo(copy.current, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power2.out" }, 0.78)
+              .to({}, { duration: 0.25 })
+            return () => tl.kill()
+          },
         )
-          .fromTo(left.current, { xPercent: 0, yPercent: 0, opacity: 1 }, { ...away.a, opacity: 0, duration: 0.75, ease: "power1.in" }, 0)
-          .fromTo(right.current, { xPercent: 0, yPercent: 0, opacity: 1 }, { ...away.b, opacity: 0, duration: 0.75, ease: "power1.in" }, 0)
-          .fromTo(glowRef.current, { scale: 0.55, opacity: 0.9 }, { scale: 1.6, opacity: 0, duration: 1 }, 0)
-          .fromTo(copy.current, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power2.out" }, 0.78)
-          .to({}, { duration: 0.25 })
-        return () => tl.kill()
-      },
-    )
-    return () => mm.revert()
-  }, [])
+        return () => mm.revert()
+      }),
+    [],
+  )
 
   return (
     <section ref={section} className="nightshift relative isolate h-svh overflow-hidden" aria-labelledby="nightshift-title">

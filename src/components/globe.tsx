@@ -1,12 +1,14 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { hasFastGPU, whenIdle } from "@/lib/gpu"
 
-type State = "loading" | "ready" | "fallback"
+type State = "loading" | "ready" | "still"
 
 /**
- * Interactive dotted globe with live arcs from Tirana. three.js loads only
- * after hydration, so it never competes with the headline for first paint.
+ * Dotted globe with live arcs from Tirana. A still frame of the real globe shows straight away;
+ * the interactive three.js version loads only after the page has loaded and gone quiet, and only
+ * on devices with a real graphics chip. Everywhere else the still frame stays.
  */
 export function Globe({ className = "" }: { className?: string }) {
   const wrap = useRef<HTMLDivElement>(null)
@@ -22,24 +24,27 @@ export function Globe({ className = "" }: { className?: string }) {
     let disposed = false
     let handle: { dispose(): void } | null = null
 
-    import("./globe-scene")
-      .then(({ mountGlobe }) => {
-        if (disposed) return
-        handle = mountGlobe({
-          el,
-          canvas,
-          label: labelRef.current,
-          onReady: () => setState("ready"),
-          onInteract: () => setTouched(true),
+    const cancel = whenIdle(() => {
+      if (disposed) return
+      setState("still")
+      if (!hasFastGPU()) return
+      import("./globe-scene")
+        .then(({ mountGlobe }) => {
+          if (disposed) return
+          handle = mountGlobe({
+            el,
+            canvas,
+            label: labelRef.current,
+            onReady: () => setState("ready"),
+            onInteract: () => setTouched(true),
+          })
         })
-        if (!handle) setState("fallback")
-      })
-      .catch(() => {
-        if (!disposed) setState("fallback")
-      })
+        .catch(() => {})
+    })
 
     return () => {
       disposed = true
+      cancel()
       handle?.dispose()
     }
   }, [])
@@ -47,9 +52,12 @@ export function Globe({ className = "" }: { className?: string }) {
   return (
     <div ref={wrap} data-globe={state} aria-hidden="true" className={`touch-pan-y select-none ${className}`}>
       <div className="pointer-events-none absolute inset-[11%] rounded-full bg-[radial-gradient(closest-side,rgb(76_141_255/0.34),rgb(76_141_255/0.16)_45%,rgb(139_108_255/0.07)_72%,transparent)]" />
-      {state === "fallback" && (
-        <div className="pointer-events-none absolute inset-[14%] rounded-full bg-[radial-gradient(circle_at_36%_30%,#16307a,#060c1f_62%)] shadow-[0_0_90px_-10px_rgb(76_141_255/0.6),inset_0_0_40px_rgb(88_230_255/0.25)]" />
-      )}
+      {/* Still frame of the real globe. It is fetched once the page has painted (so it never competes with the
+          headline), fades in over the glow, and gives way to the live globe where that loads. */}
+      {state !== "loading" && <GlobeStill hidden={state === "ready"} />}
+      <noscript>
+        <GlobeStill hidden={false} />
+      </noscript>
       <canvas
         ref={canvasRef}
         className={`relative block h-full w-full transition-opacity duration-[1800ms] ease-out ${state === "ready" ? "opacity-100" : "opacity-0"}`}
@@ -71,5 +79,21 @@ export function Globe({ className = "" }: { className?: string }) {
         Drag to spin
       </p>
     </div>
+  )
+}
+
+function GlobeStill({ hidden }: { hidden: boolean }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="/media/globe-738.webp"
+      srcSet="/media/globe-360.webp 360w, /media/globe-480.webp 480w, /media/globe-738.webp 738w"
+      sizes="(max-width: 519px) 120vw, (max-width: 1023px) 90vw, 45vw"
+      alt=""
+      width={738}
+      height={738}
+      decoding="async"
+      className={`globe-still pointer-events-none absolute inset-0 h-full w-full object-contain transition-opacity duration-[1800ms] ease-out ${hidden ? "opacity-0" : ""}`}
+    />
   )
 }

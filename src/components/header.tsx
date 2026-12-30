@@ -3,7 +3,9 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useCallback, useEffect, useRef, useState } from "react"
-import { nav, person } from "@/content/site"
+import { person } from "@/content/site"
+import { ui } from "@/i18n/ui"
+import { switchTarget, type Locale } from "@/lib/i18n"
 import { glowBox } from "@/lib/glow"
 
 function isActive(pathname: string, href: string) {
@@ -22,8 +24,10 @@ export function Monogram({ size = 36 }: { size?: number }) {
   )
 }
 
-export function Header() {
+export function Header({ locale = "en" }: { locale?: Locale }) {
   const pathname = usePathname()
+  const t = ui[locale]
+  const homeHref = locale === "sq" ? "/sq" : "/"
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
@@ -46,7 +50,9 @@ export function Header() {
   }, [])
 
   useEffect(() => {
-    document.documentElement.style.overflow = open ? "hidden" : ""
+    // Only touch the root style when the menu state actually changes it: a write restyles the whole page.
+    const want = open ? "hidden" : ""
+    if (document.documentElement.style.overflow !== want) document.documentElement.style.overflow = want
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false)
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
@@ -81,7 +87,7 @@ export function Header() {
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[90] focus:rounded-full focus:bg-cyan focus:px-4 focus:py-2 focus:text-void"
       >
-        Skip to content
+        {t.skip}
       </a>
       <div className="shell pt-4">
         <div
@@ -91,11 +97,11 @@ export function Header() {
               : "border border-transparent"
           }`}
         >
-          <Link href="/" onClick={() => setOpen(false)} className="group flex items-center gap-3" aria-label={`${person.name}, home`}>
+          <Link href={homeHref} onClick={() => setOpen(false)} className="group flex items-center gap-3" aria-label={`${person.name}, ${t.home}`}>
             <Monogram />
             <span className="hidden flex-col leading-tight sm:flex">
               <span className="text-[0.98rem] font-[700] [font-stretch:110%]">{person.name}</span>
-              <span className="text-[0.78rem] text-mist">Software engineer, game developer</span>
+              <span className="text-[0.78rem] text-mist">{t.tagline}</span>
             </span>
           </Link>
 
@@ -106,7 +112,7 @@ export function Header() {
                 className="absolute inset-y-0 rounded-full border border-[rgb(140_165_255/0.18)] bg-[rgb(76_141_255/0.12)] shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_0_30px_-8px_rgb(88_230_255/0.6)] transition-all duration-500 ease-[var(--ease-out-expo)]"
                 style={{ left: pill.left, width: pill.width, opacity: pill.opacity }}
               />
-              {nav.map((item) => {
+              {t.nav.map((item) => {
                 const active = isActive(pathname, item.href)
                 return (
                   <li key={item.href} className="relative">
@@ -126,15 +132,25 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <Link href="/contact#hire" data-magnetic="0.25" className="btn-primary hidden !px-5 !py-2.5 text-[0.95rem] sm:inline-flex">
-              Hire me
+            {/* Language switch: a full page load into the other language's layout */}
+            <a
+              href={switchTarget(pathname)}
+              hrefLang={t.switchTo.lang}
+              lang={t.switchTo.lang}
+              aria-label={t.switchTo.name}
+              className="flex h-12 min-w-12 items-center justify-center rounded-full border border-[rgb(140_165_255/0.22)] bg-[rgb(255_255_255/0.04)] px-3 text-[0.88rem] font-[650] text-mist transition-colors hover:text-white"
+            >
+              {t.switchTo.label}
+            </a>
+            <Link href={t.hire.href} data-magnetic="0.25" className="btn-primary hidden !px-5 !py-2.5 text-[0.95rem] sm:inline-flex">
+              {t.hire.label}
             </Link>
             <button
               type="button"
               className="relative flex h-12 w-12 items-center justify-center rounded-full border border-[rgb(140_165_255/0.22)] bg-[rgb(255_255_255/0.04)] lg:hidden"
               aria-expanded={open}
               aria-controls="mobile-menu"
-              aria-label={open ? "Close menu" : "Open menu"}
+              aria-label={open ? t.menuClose : t.menuOpen}
               onClick={() => setOpen((v) => !v)}
             >
               <span className={`absolute h-[1.5px] w-5 bg-ink transition-transform duration-500 ease-[var(--ease-out-expo)] ${open ? "rotate-45" : "-translate-y-[4px]"}`} />
@@ -154,8 +170,8 @@ export function Header() {
         <div aria-hidden="true" className="pointer-events-none" style={glowBox("76 141 255", 0.25, "36rem", { right: "-14rem", top: "-2rem" })} />
         <nav aria-label="Mobile" className="shell relative pb-12 pt-32">
           <ul>
-            {[{ href: "/", label: "Home" }, ...nav].map((item, i) => {
-              const active = item.href === "/" ? pathname === "/" : isActive(pathname, item.href)
+            {[{ href: homeHref, label: t.home }, ...t.nav].map((item, i) => {
+              const active = item.href === homeHref ? pathname === homeHref : isActive(pathname, item.href)
               return (
                 <li
                   key={item.href}
@@ -164,6 +180,8 @@ export function Header() {
                 >
                   <Link
                     href={item.href}
+                    // The closed menu is invisible but still "in view", so only prefetch once it opens.
+                    prefetch={open ? undefined : false}
                     onClick={() => setOpen(false)}
                     aria-current={active ? "page" : undefined}
                     className={`flex items-center justify-between py-5 text-[2.1rem] font-[760] [font-stretch:115%] ${active ? "text-brand" : "text-ink"}`}
@@ -175,8 +193,8 @@ export function Header() {
               )
             })}
           </ul>
-          <Link href="/contact#hire" onClick={() => setOpen(false)} className="btn-primary mt-10">
-            Hire me
+          <Link href={t.hire.href} prefetch={open ? undefined : false} onClick={() => setOpen(false)} className="btn-primary mt-10">
+            {t.hire.label}
           </Link>
         </nav>
       </div>

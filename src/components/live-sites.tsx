@@ -21,7 +21,7 @@ export function LiveSiteList({ sites }: { sites: LiveSite[] }) {
           >
             <span aria-hidden="true" className="site-row-fill" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={s.shot} alt="" loading="lazy" decoding="async" className="site-row-thumb" />
+            <img src={s.shot.replace("/sites/", "/sites/thumb/")} alt="" width={240} height={152} loading="lazy" decoding="async" className="site-row-thumb" />
             <span className="site-row-name display">{s.name}</span>
             <span className="site-row-note">{s.note}</span>
             <span className="site-row-domain">

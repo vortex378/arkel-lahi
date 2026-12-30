@@ -2,7 +2,17 @@
 
 import { useState } from "react"
 
-export function CopyEmail({ email, className = "" }: { email: string; className?: string }) {
+export function CopyEmail({
+  email,
+  className = "",
+  label = "Copy email",
+  copiedLabel = "Email copied",
+}: {
+  email: string
+  className?: string
+  label?: string
+  copiedLabel?: string
+}) {
   const [copied, setCopied] = useState(false)
   return (
     <button
@@ -33,7 +43,7 @@ export function CopyEmail({ email, className = "" }: { email: string; className?
           </svg>
         )}
       </span>
-      <span aria-live="polite">{copied ? "Email copied" : "Copy email"}</span>
+      <span aria-live="polite">{copied ? copiedLabel : label}</span>
     </button>
   )
 }

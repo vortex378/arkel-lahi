@@ -1,10 +1,15 @@
 import Link from "next/link"
-import { nav, person, whatsappLink } from "@/content/site"
+import { person, whatsappLink } from "@/content/site"
+import { ui } from "@/i18n/ui"
+import type { Locale } from "@/lib/i18n"
 import { Monogram } from "@/components/header"
 import { CopyEmail } from "@/components/copy-email"
 import { FooterCta } from "@/components/footer-cta"
 
-export function Footer() {
+export function Footer({ locale = "en" }: { locale?: Locale }) {
+  const t = ui[locale]
+  const f = t.footer
+  const homeHref = locale === "sq" ? "/sq" : "/"
   return (
     <footer className="relative isolate mt-auto overflow-hidden border-t border-[rgb(140_165_255/0.12)]">
       {/* Light rising from the floor */}
@@ -13,43 +18,55 @@ export function Footer() {
       </div>
 
       <div className="shell pb-10">
-        <FooterCta>
+        <FooterCta contactHref={t.contactHref}>
           <div className="pb-24 pt-24 md:pt-32" data-play>
-            <p className="kicker">Have a role or a project in mind?</p>
+            <p className="kicker">{f.kicker}</p>
             <h2 data-split className="display lit mt-6 max-w-[14ch] text-[clamp(3rem,8.5vw,7.5rem)]">
-              Let&apos;s build something great.
+              {f.title}
             </h2>
             <div data-reveal className="mt-10 flex flex-wrap items-center gap-4">
-              <Link href="/contact" data-magnetic="0.3" className="btn-primary text-lg">
-                Start a conversation
+              <Link href={t.contactHref} data-magnetic="0.3" className="btn-primary text-lg">
+                {f.cta}
               </Link>
-              <a href={whatsappLink("Hi Arkel, I found your website.")} target="_blank" rel="noopener noreferrer" data-magnetic="0.2" className="btn-ghost text-lg">
-                WhatsApp
+              <a href={whatsappLink(f.whatsappText)} target="_blank" rel="noopener noreferrer" data-magnetic="0.2" className="btn-ghost text-lg">
+                {f.whatsapp}
               </a>
-              <CopyEmail email={person.email} />
+              <CopyEmail email={person.email} label={f.copyEmail} copiedLabel={f.copiedEmail} />
             </div>
           </div>
           <div aria-hidden="true" className="border-t border-[rgb(140_165_255/0.12)]" />
         </FooterCta>
 
-        <div className="grid gap-12 pt-12 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="grid gap-12 pt-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <Link href="/" className="inline-flex items-center gap-3" aria-label={`${person.name}, home`}>
+            <Link href={homeHref} className="inline-flex items-center gap-3" aria-label={`${person.name}, ${t.home}`}>
               <Monogram size={44} />
               <span className="text-lg font-[700] [font-stretch:110%]">{person.name}</span>
             </Link>
             <p className="mt-4 max-w-sm text-mist">
-              Albanian software engineer and game developer in {person.location}. Microsoft Certified in Azure AI. Open to remote roles.
+              {f.blurb}
             </p>
             <p className="mt-6 inline-flex items-center gap-2.5 text-sm text-mist">
               <span className="live-dot h-2 w-2" />
-              Available for new work
+              {f.available}
             </p>
           </div>
           <nav aria-label="Footer">
-            <p className="text-sm font-[600] text-dim">Pages</p>
+            <p className="text-sm font-[600] text-dim">{f.pages}</p>
             <ul className="mt-4 space-y-2.5">
-              {[{ href: "/", label: "Home" }, ...nav].map((item) => (
+              {[{ href: homeHref, label: t.home }, ...t.nav].map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="link-glow text-mist">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <nav aria-label={f.specializations}>
+            <p className="text-sm font-[600] text-dim">{f.specializations}</p>
+            <ul className="mt-4 space-y-2.5">
+              {f.specializationLinks.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="link-glow text-mist">
                     {item.label}
@@ -59,7 +76,7 @@ export function Footer() {
             </ul>
           </nav>
           <div>
-            <p className="text-sm font-[600] text-dim">Elsewhere</p>
+            <p className="text-sm font-[600] text-dim">{f.elsewhere}</p>
             <ul className="mt-4 space-y-2.5">
               <li>
                 <a className="link-glow text-mist" href={person.linkedin} target="_blank" rel="noopener noreferrer">
@@ -73,7 +90,7 @@ export function Footer() {
               </li>
               <li>
                 <a className="link-glow text-mist" href={person.instagramStudio} target="_blank" rel="noopener noreferrer">
-                  BlueGrid on Instagram
+                  {f.studioInstagram}
                 </a>
               </li>
               <li>

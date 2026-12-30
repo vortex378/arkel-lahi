@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react"
 import { LoopVideo } from "@/components/loop-video"
 import { listenScrollSpeed, scrollSpeed } from "@/lib/scroll-speed"
+import { hasFastGPU } from "@/lib/gpu"
 
 const vertex = /* glsl */ `
 varying vec2 vUv;
@@ -64,7 +65,7 @@ export function SpeedVideo({ src, poster, className = "" }: { src: string; poste
     const v = video.current
     const c = canvas.current
     if (!v || !c) return
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !hasFastGPU()) return
     let disposed = false
     let cleanup = () => {}
 

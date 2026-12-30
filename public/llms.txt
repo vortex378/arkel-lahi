@@ -1,23 +1,33 @@
 # Arkel Lahi
 
-> Arkel Lahi is an Albanian software engineer and game developer based in Tirana, Albania. He builds fast, secure web apps and AI features (Next.js, TypeScript, .NET, PostgreSQL, Microsoft Azure) and is developing Nightshift Legends, a mobile racing game written in C# in Unity, with 3D maps such as an original neon city inspired by Tirana's Blloku, which he designs, codes and playtests himself on Android phones.
+> Arkel Lahi is an Albanian software engineer based in Tirana, Albania. He builds web applications, cloud integrations and AI-powered features with .NET, Azure, React, Next.js and TypeScript, and is Microsoft Certified in Azure AI (AI-200, AI-103). He is open to full-time roles, remote or in Tirana. After hours he builds Nightshift Legends, a mobile racing game in Unity.
 
-- Roles: full-stack software engineer, game developer, game tester
-- Location: Tirana, Albania
-- Credentials: Microsoft Certified: Azure AI Cloud Developer Associate (AI-200) and Azure AI Apps and Agents Developer Associate (AI-103), seven HackerRank certificates, courses from Tirana Center of Technology and Udemy
+This file is a plain summary of the site for language models and other tools. Every fact here is also on the pages linked below, with its source.
+
+- Role: software engineer (full-stack; .NET and Azure; AI features)
+- Location: Tirana, Albania (CET/CEST)
+- Languages: English, Albanian
+- Experience: Software Engineer at Filtonhayes Digital (Jan–Mar 2026, part-time, remote); founder of BlueGrid, a web studio for businesses in Albania
+- Education: officer cadet in Information Technology and Cyber Security, Armed Forces Academy, Tirana (graduating 2027)
+- Certifications: Microsoft Certified: Azure AI Cloud Developer Associate (AI-200) and Azure AI Apps and Agents Developer Associate (AI-103), September 2026; seven HackerRank certificates; courses from Tirana Center of Technology and Udemy
 - Award: 3rd place, National Cybersecurity Marathon 2025 (AKSK, student category)
-- Also: officer cadet at Albania's Armed Forces Academy (graduating 2027); runs BlueGrid, a web studio for businesses in Albania
-- Open to full-time engineering roles, remote or in Tirana
 
 ## Pages
 
-- [Home](https://www.arkellahi.com/): overview, projects, live client sites
-- [Nightshift Legends](https://www.arkellahi.com/nightshift-legends): his mobile racing game, with its intro and trailer
-- [Work](https://www.arkellahi.com/work): software projects with live demos and source code
+- [Home](https://www.arkellahi.com/): overview, credentials, projects, live client sites, experience
+- [Hire me](https://www.arkellahi.com/hire): availability, what he brings, proof
+- [Work](https://www.arkellahi.com/work): projects with live demos, source code and case studies (each labelled as product demo, training platform, engineering demo or client website)
+- [.NET and Azure](https://www.arkellahi.com/dotnet-azure-developer)
+- [Full-stack development](https://www.arkellahi.com/full-stack-developer)
+- [AI development](https://www.arkellahi.com/ai-development)
+- [Web development](https://www.arkellahi.com/web-development)
+- [Engineering journal](https://www.arkellahi.com/engineering): articles backed by code or measurements
 - [Credentials](https://www.arkellahi.com/credentials): every certificate, with verification links
 - [About](https://www.arkellahi.com/about): background and timeline
-- [Studio](https://www.arkellahi.com/studio): BlueGrid websites for businesses
+- [Nightshift Legends](https://www.arkellahi.com/nightshift-legends): his mobile racing game
+- [BlueGrid studio](https://www.arkellahi.com/studio): websites for businesses in Albania
 - [Contact](https://www.arkellahi.com/contact)
+- [Albanian version](https://www.arkellahi.com/sq)
 
 ## Profiles
 

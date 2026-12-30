@@ -462,9 +462,9 @@ export const game = {
       body: "Played and tuned on a 120 Hz Samsung Android phone and in the Unity editor on PC, aimed at iPhone 14 and newer and 120 Hz Android phones.",
     },
   ],
-  intro: { src: "/media/nightshift-intro.mp4", poster: "/media/nightshift-intro.jpg", seconds: 12 },
-  trailer: { src: "/media/nightshift-trailer.mp4", poster: "/media/nightshift-trailer.jpg", seconds: 30 },
-  loop: { src: "/media/nightshift-loop.mp4", poster: "/media/nightshift-loop.jpg" },
+  intro: { src: "/media/nightshift-intro.mp4", poster: "/media/nightshift-intro.webp", seconds: 12 },
+  trailer: { src: "/media/nightshift-trailer.mp4", poster: "/media/nightshift-trailer.webp", seconds: 30 },
+  loop: { src: "/media/nightshift-loop.mp4", poster: "/media/nightshift-loop.webp" },
 }
 
 export const studio = {
@@ -585,6 +585,91 @@ export const service = {
     },
   ],
 }
+
+// Work history shown on the site. Only roles that are on the public record (LinkedIn) and backed by
+// something a visitor can check; earlier contract roles stay off until they can be linked to evidence.
+export type Role = {
+  role: string
+  org: string
+  orgUrl?: string
+  terms: string
+  dates: string
+  // ISO dates for structured data; `end` is left out for current roles.
+  start?: string
+  end?: string
+  body: string
+}
+
+export const experience: Role[] = [
+  {
+    role: "Founder and web developer",
+    org: "BlueGrid",
+    orgUrl: "https://www.instagram.com/bluegrid_al",
+    terms: "Own studio, Tirana",
+    dates: "Now",
+    body: "Websites, booking and online stores for businesses in Albania, from design to deployment. The live sites listed above are the proof.",
+  },
+  {
+    role: "Software Engineer",
+    org: "Filtonhayes Digital",
+    terms: "Part-time, remote",
+    dates: "Jan – Mar 2026",
+    start: "2026-01",
+    end: "2026-03",
+    body: "Backend work on a fintech product with Node.js and NestJS, and an AI SaaS product shipped for a client.",
+  },
+]
+
+export const education = [
+  {
+    title: "Officer cadet, Information Technology and Cyber Security",
+    org: "Armed Forces Academy (AFA), Tirana",
+    dates: "Graduating 2027",
+    body: "Specialization in cyber, networks and AI intelligence. Represented the academy at the National Cybersecurity Marathon 2025 and placed 3rd.",
+  },
+  {
+    title: "Microsoft Certified: Azure AI Cloud Developer and Azure AI Apps and Agents Developer",
+    org: "Microsoft (exams AI-200 and AI-103)",
+    dates: "September 2026",
+    body: "Both associate certifications are verifiable on Microsoft Learn.",
+  },
+] as const
+
+// The same history in Albanian, for the /sq pages.
+export const experienceSq: Role[] = [
+  {
+    role: "Themelues dhe zhvillues web",
+    org: "BlueGrid",
+    orgUrl: "https://www.instagram.com/bluegrid_al",
+    terms: "Studioja ime, Tiranë",
+    dates: "Tani",
+    body: "Faqe interneti, rezervime dhe dyqane online për biznese në Shqipëri, nga dizajni deri te publikimi. Faqet aktive më lart janë prova.",
+  },
+  {
+    role: "Software Engineer",
+    org: "Filtonhayes Digital",
+    terms: "Me kohë të pjesshme, në distancë",
+    dates: "Jan – Mar 2026",
+    start: "2026-01",
+    end: "2026-03",
+    body: "Backend për një produkt fintech me Node.js dhe NestJS, dhe një produkt AI SaaS i dorëzuar për një klient.",
+  },
+]
+
+export const educationSq = [
+  {
+    title: "Kadet oficer, Teknologji Informacioni dhe Siguri Kibernetike",
+    org: "Akademia e Forcave të Armatosura (AFA), Tiranë",
+    dates: "Diplomohem në 2027",
+    body: "Specializim në kibernetikë, rrjete dhe inteligjencë artificiale. Përfaqësova akademinë në Maratonën Kombëtare të Sigurisë Kibernetike 2025 dhe zura vendin e 3-të.",
+  },
+  {
+    title: "Microsoft Certified: Azure AI Cloud Developer dhe Azure AI Apps and Agents Developer",
+    org: "Microsoft (provimet AI-200 dhe AI-103)",
+    dates: "Shtator 2026",
+    body: "Të dyja certifikimet associate verifikohen në Microsoft Learn.",
+  },
+] as const
 
 // Milestones with dates that can be checked.
 export const timeline = [

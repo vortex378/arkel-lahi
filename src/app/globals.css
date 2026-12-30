@@ -15,7 +15,7 @@
   --color-ember: #ff7a45;
   --color-live: #3ce38a;
 
-  --font-sans: "Mona Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -24,7 +24,7 @@
   --animate-marquee: marquee 38s linear infinite;
   --animate-drift: drift 22s ease-in-out infinite alternate;
   --animate-scan: scan 5.5s var(--ease-in-out-quart) infinite;
-  --animate-sheen: sheen 8s cubic-bezier(0.45, 0, 0.2, 1) 1.2s infinite;
+  --animate-sheen: sheen 3.2s cubic-bezier(0.45, 0, 0.2, 1) 1.4s 1;
 
 }
 
@@ -215,7 +215,8 @@ html.lenis body {
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
-    animation: sheen 8s cubic-bezier(0.45, 0, 0.2, 1) 1.2s infinite both;
+    /* One sweep after load: it repaints the text, so it must not loop forever. */
+    animation: sheen 3.2s cubic-bezier(0.45, 0, 0.2, 1) 1.4s 1 both;
   }
   .lit:has(.split-line) {
     background-image: none;
@@ -1053,102 +1054,6 @@ html.lenis body {
   -webkit-text-stroke: 1.5px rgb(88 230 255 / 0.28);
 }
 
-/* ───────────────────────────── First-visit intro ───────────────────────────── */
-@property --intro-n {
-  syntax: "<integer>";
-  inherits: false;
-  initial-value: 0;
-}
-.intro {
-  display: none;
-}
-html.intro-play .intro {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  padding-inline: clamp(1.25rem, 6vw, 6rem);
-  background:
-    radial-gradient(900px 600px at 80% 10%, rgb(76 141 255 / 0.22), transparent 60%),
-    radial-gradient(700px 500px at 10% 90%, rgb(255 46 126 / 0.14), transparent 60%),
-    var(--color-void);
-  pointer-events: none;
-  clip-path: inset(0 0 0 0);
-  animation: intro-lift 0.8s var(--ease-in-out-quart) 0.95s forwards;
-}
-.intro-name {
-  display: flex;
-  overflow: hidden;
-  font-size: clamp(3.2rem, 13vw, 12rem);
-  padding-bottom: 0.06em;
-}
-.intro-name span {
-  display: inline-block;
-  transform: translateY(110%);
-  animation: intro-char 0.9s var(--ease-out-expo) forwards;
-}
-.intro-role {
-  margin-top: 1rem;
-  color: var(--color-mist);
-  font-size: clamp(1rem, 1.6vw, 1.3rem);
-  opacity: 0;
-  animation: intro-fade 0.6s ease 0.35s forwards;
-}
-.intro-count {
-  position: absolute;
-  right: clamp(1.25rem, 6vw, 6rem);
-  bottom: clamp(1.5rem, 6vh, 4rem);
-  font-family: var(--font-mono);
-  font-size: clamp(1rem, 1.6vw, 1.3rem);
-  color: var(--color-cyan);
-  counter-reset: intro var(--intro-n);
-  animation: intro-count 0.9s cubic-bezier(0.6, 0, 0.3, 1) forwards;
-}
-.intro-count::after {
-  content: counter(intro) "%";
-}
-.intro-bar {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 2px;
-  width: 100%;
-  transform-origin: 0 50%;
-  transform: scaleX(0);
-  background: linear-gradient(90deg, #58e6ff, #8b6cff, #ff2e7e);
-  box-shadow: 0 0 18px rgb(88 230 255 / 0.9);
-  animation: intro-bar 0.9s cubic-bezier(0.6, 0, 0.3, 1) forwards;
-}
-@keyframes intro-char {
-  to {
-    transform: translateY(0);
-  }
-}
-@keyframes intro-fade {
-  to {
-    opacity: 1;
-  }
-}
-@keyframes intro-count {
-  to {
-    --intro-n: 100;
-  }
-}
-@keyframes intro-bar {
-  to {
-    transform: scaleX(1);
-  }
-}
-@keyframes intro-lift {
-  to {
-    clip-path: inset(0 0 100% 0);
-    visibility: hidden;
-  }
-}
-
 /* ───────────────────────────── Footer wordmark ───────────────────────────── */
 .footer-mark {
   --mark-fill: linear-gradient(to bottom, rgb(238 241 251 / 0.95), rgb(140 165 255 / 0.4) 70%, rgb(140 165 255 / 0.06));
@@ -1377,6 +1282,39 @@ html.intro-play .intro {
   box-shadow: 0 30px 70px -40px rgb(255 46 126 / 0.5);
 }
 
+/* The globe still fades in once loaded (no JavaScript needed for the fade). */
+@media (prefers-reduced-motion: no-preference) {
+  .globe-still {
+    animation: globe-in 1.6s ease-out both;
+  }
+}
+@keyframes globe-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ───────────────────────────── Hero entrance ───────────────────────────── */
+/* Hero text is painted on the very first frame; only its position eases in. It never holds back
+   the largest paint, needs no JavaScript, and runs on the compositor. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-rise {
+    animation: hero-rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) both;
+  }
+}
+@keyframes hero-rise {
+  from {
+    transform: translate3d(0, 26px, 0);
+  }
+}
+
+/* Sections well below the first screen skip layout and paint until they come near.
+   Not for pinned or scroll-scrubbed sections, which need their real size up front. */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
 /* ───────────────────────────── Reveal states ───────────────────────────── */
 /* Hidden only when JavaScript is running; shown anyway if scripts fail. */
 .js [data-reveal]:not(.is-in),
@@ -1451,4 +1389,99 @@ html.js:not(.motion-ready) [data-split] {
   ::view-transition-new(*) {
     animation: none !important;
   }
+}
+
+/* ───────────────────────────── Engineering journal ───────────────────────────── */
+.article {
+  max-width: 44rem;
+  font-size: 1.08rem;
+  line-height: 1.75;
+  color: var(--color-mist);
+}
+.article > * + * {
+  margin-top: 1.4rem;
+}
+.article h2 {
+  margin-top: 3.2rem;
+  font-size: clamp(1.55rem, 2.6vw, 2rem);
+  line-height: 1.15;
+  font-weight: 720;
+  font-stretch: 112%;
+  color: var(--color-ink);
+}
+.article ul {
+  list-style: disc;
+  padding-left: 1.3rem;
+}
+.article ul li + li {
+  margin-top: 0.6rem;
+}
+.article-note {
+  border-left: 2px solid var(--color-cyan);
+  padding: 0.2rem 0 0.2rem 1.1rem;
+  font-size: 0.98rem;
+}
+.inline-code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 0.1em 0.38em;
+  border-radius: 0.35rem;
+  background: rgb(140 165 255 / 0.1);
+  color: var(--color-ink);
+}
+.article pre {
+  overflow-x: auto;
+  padding: 1.2rem 1.3rem;
+  border-radius: 1rem;
+  border: 1px solid rgb(140 165 255 / 0.16);
+  background: #060a18;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: #dfe5f7;
+}
+.article figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.88rem;
+  color: var(--color-dim);
+}
+.article table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.96rem;
+}
+.article th,
+.article td {
+  padding: 0.65rem 0.9rem 0.65rem 0;
+  border-bottom: 1px solid rgb(140 165 255 / 0.14);
+  text-align: left;
+  vertical-align: top;
+}
+.article thead th {
+  color: var(--color-ink);
+  font-weight: 650;
+}
+.article tbody th {
+  font-weight: 500;
+  color: var(--color-mist);
+}
+.article td {
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+.tok-c {
+  color: #7f8bb0;
+  font-style: italic;
+}
+.tok-s {
+  color: #8ee6a8;
+}
+.tok-n {
+  color: #ffc24b;
+}
+.tok-k {
+  color: #b9a3ff;
+}
+.tok-f {
+  color: #58e6ff;
 }

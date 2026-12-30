@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useEffect, useRef, type ReactNode } from "react"
+import { useCallback, useEffect, useRef, type ReactNode, useState } from "react"
 
 const EVENT = "intro:open"
 
@@ -33,11 +33,14 @@ export function IntroPlayer({
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const video = useRef<HTMLVideoElement>(null)
+  // The poster is only needed once the player opens.
+  const [opened, setOpened] = useState(false)
 
   const open = useCallback(() => {
     const d = dialog.current
     const v = video.current
     if (!d || !v) return
+    setOpened(true)
     d.showModal()
     document.documentElement.style.overflow = "hidden"
     v.currentTime = 0
@@ -88,7 +91,7 @@ export function IntroPlayer({
           <video
             ref={video}
             src={src}
-            poster={poster}
+            poster={opened ? poster : undefined}
             controls
             playsInline
             preload="none"

@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
     ]
   },
   partialPrefetching: true,
+  // Two root layouts (English and Albanian), so unmatched URLs need one shared 404.
+  experimental: { globalNotFound: true },
   turbopack: {
     rules: {
       "*.css": {

@@ -22,14 +22,22 @@ export function Seal({ className = "" }: { className?: string }) {
 }
 
 // A certificate as a physical card: tilts under the pointer, with a holographic sheen.
-export function HoloCard({ cert, showSkills = false }: { cert: Certification; showSkills?: boolean }) {
+const labels = {
+  en: { verify: "Verify", earned: "Earned", until: "Valid until", id: "Credential ID", cta: "Verify on Microsoft Learn" },
+  sq: { verify: "Verifiko", earned: "Fituar", until: "E vlefshme deri", id: "ID e certifikatës", cta: "Verifikoje në Microsoft Learn" },
+}
+
+export function HoloCard({ cert, showSkills = false, locale = "en" }: { cert: Certification; showSkills?: boolean; locale?: "en" | "sq" }) {
+  const t = labels[locale]
+  const date = (s?: string) =>
+    s && locale === "sq" ? new Date(`${s} UTC`).toLocaleDateString("sq-AL", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : s
   return (
     <a
       href={cert.verifyUrl}
       target="_blank"
       rel="noopener noreferrer"
       data-tilt="7"
-      data-cursor="Verify"
+      data-cursor={t.verify}
       data-play
       className="holo group relative block rounded-[1.75rem] p-px [transform-style:preserve-3d]"
     >
@@ -45,15 +53,15 @@ export function HoloCard({ cert, showSkills = false }: { cert: Certification; sh
         <h3 className="heading relative mt-1 text-[clamp(1.6rem,2.6vw,2.3rem)]">{cert.name}</h3>
         <dl className="relative mt-8 grid grid-cols-2 gap-x-6 gap-y-4 text-[0.95rem]">
           <div>
-            <dt className="text-[0.8rem] text-dim">Earned</dt>
-            <dd className="mt-0.5">{cert.issued}</dd>
+            <dt className="text-[0.8rem] text-dim">{t.earned}</dt>
+            <dd className="mt-0.5">{date(cert.issued)}</dd>
           </div>
           <div>
-            <dt className="text-[0.8rem] text-dim">Valid until</dt>
-            <dd className="mt-0.5">{cert.expires}</dd>
+            <dt className="text-[0.8rem] text-dim">{t.until}</dt>
+            <dd className="mt-0.5">{date(cert.expires)}</dd>
           </div>
           <div className="col-span-2">
-            <dt className="text-[0.8rem] text-dim">Credential ID</dt>
+            <dt className="text-[0.8rem] text-dim">{t.id}</dt>
             <dd className="mt-0.5 font-mono text-[0.92rem] tracking-wider text-cyan">{cert.credentialId}</dd>
           </div>
         </dl>
@@ -67,7 +75,7 @@ export function HoloCard({ cert, showSkills = false }: { cert: Certification; sh
           </ul>
         )}
         <span className="relative mt-8 inline-flex items-center gap-2 font-[620] text-ink">
-          <span className="link-glow">Verify on Microsoft Learn</span>
+          <span className="link-glow">{t.cta}</span>
           <Arrow className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           <span className="sr-only">(opens in a new tab)</span>
         </span>
