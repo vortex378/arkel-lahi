@@ -77,7 +77,7 @@ export default function StudioPage() {
 
       <ProcessRow steps={studio.process} />
 
-      <section className="shell py-24 md:py-32" aria-labelledby="clients">
+      <section className="shell py-16 md:py-32" aria-labelledby="clients">
         <h2 id="clients" data-split className="heading text-[clamp(2.4rem,5vw,4.2rem)]">
           Live client sites
         </h2>

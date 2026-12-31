@@ -13,8 +13,13 @@ const description = `${game.name} is a mobile street-racing game made in Albania
 
 const title = `${game.name}, a racing game by Albanian game developer Arkel Lahi`
 
+// The game shares its own title art instead of the site-wide picture.
+const gameImage = { url: "/media/nightshift-intro.jpg", width: 1600, height: 900, type: "image/jpeg", alt: `${game.name} title` }
+const meta = pageMeta({ title, absoluteTitle: true, description, path: `/${game.slug}` })
+
 export const metadata: Metadata = {
-  ...pageMeta({ title, absoluteTitle: true, description, path: `/${game.slug}` }),
+  ...meta,
+  twitter: { ...meta.twitter, images: [gameImage] },
   openGraph: {
     type: "website",
     url: `/${game.slug}`,
@@ -22,6 +27,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     title: `${game.name}, by Arkel Lahi`,
     description,
+    images: [gameImage],
     videos: [{ url: `${person.site}${game.intro.src}`, type: "video/mp4", width: 1920, height: 1080 }],
   },
 }
@@ -76,7 +82,7 @@ export default function NightshiftLegendsPage() {
           <p className="hero-rise mt-7 max-w-[38rem] [--d:0.14s] text-[clamp(1.08rem,1.5vw,1.3rem)] leading-relaxed text-[rgb(238_241_251/0.85)]">
             {game.summary}
           </p>
-          <div className="hero-rise mt-9 flex flex-wrap items-center gap-4 [--d:0.2s]">
+          <div className="btn-pair hero-rise mt-9 flex flex-wrap items-center gap-4 [--d:0.2s]">
             <IntroPlayer id="nightshift-intro" src={game.intro.src} poster={game.intro.poster} title={`${game.name} intro`} className="btn-night text-lg">
               <PlayGlyph />
               Watch the intro
@@ -95,7 +101,7 @@ export default function NightshiftLegendsPage() {
         </div>
       </section>
 
-      <section className="shell grid gap-14 py-24 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-20 md:py-36" aria-labelledby="maker">
+      <section className="shell grid gap-12 py-16 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-20 md:py-36" aria-labelledby="maker">
         <div>
           <h2 id="maker" data-split className="heading max-w-[16ch] text-[clamp(2.3rem,4.6vw,4rem)]">
             Made in Tirana by an Albanian game developer.

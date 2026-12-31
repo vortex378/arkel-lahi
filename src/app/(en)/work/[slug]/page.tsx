@@ -83,7 +83,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
               <p className="hero-rise text-[clamp(1.1rem,1.5vw,1.3rem)] leading-relaxed text-mist [--d:0.14s]">
                 {project.summary}
               </p>
-              <div className="hero-rise mt-8 flex flex-wrap gap-3 [--d:0.2s]">
+              <div className="btn-pair hero-rise mt-8 flex flex-wrap gap-3 [--d:0.2s]">
                 {project.live && (
                   <a href={project.live.href} target="_blank" rel="noopener noreferrer" data-magnetic="0.25" className="btn-primary">
                     {project.live.label}
@@ -114,7 +114,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
         </div>
       </section>
 
-      <section className="shell grid grid-cols-1 gap-14 py-24 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-20 md:py-32">
+      <section className="shell grid grid-cols-1 gap-12 py-16 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-20 md:py-32">
         <aside className="space-y-10 md:sticky md:top-32 md:self-start">
           <div data-reveal>
             <h2 className="text-[0.95rem] font-[600] text-mist">Built with</h2>

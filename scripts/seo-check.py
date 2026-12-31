@@ -31,6 +31,7 @@ class Page(HTMLParser):
         if tag == "h1": self.h1 += 1
         if tag == "title": self._t = True
         if tag == "meta" and a.get("name"): self.meta[a["name"]] = a.get("content", "")
+        if tag == "meta" and a.get("property"): self.meta.setdefault(a["property"], a.get("content", ""))
         if tag == "link" and a.get("rel") == "canonical": self.canonical = a.get("href")
         if tag == "link" and a.get("rel") == "alternate" and a.get("hreflang"): self.alts[a["hreflang"]] = a.get("href")
         if tag == "script" and a.get("type") == "application/ld+json": self._j = True; self._buf = ""
@@ -65,6 +66,8 @@ for p in paths:
     if not (50 <= len(d) <= 200): problems.append(f"{p}: description length {len(d)}")
     descs.setdefault(d, []).append(p)
     if "noindex" in pg.meta.get("robots", ""): problems.append(f"{p}: noindex on a sitemap page")
+    for k in ("og:image", "twitter:image"):
+        if not pg.meta.get(k, "").startswith(SITE): problems.append(f"{p}: {k} missing or not absolute, shared links show no picture")
     expected = SITE + ("" if p == "/" else p)
     if pg.canonical != expected: problems.append(f"{p}: canonical {pg.canonical}, expected {expected}")
     for j in pg.jsonld:

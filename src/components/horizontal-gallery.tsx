@@ -43,7 +43,7 @@ export function HorizontalGallery({ header, children }: { header: ReactNode; chi
   )
 
   return (
-    <section ref={section} className="relative overflow-hidden py-24 lg:flex lg:h-svh lg:flex-col lg:justify-center lg:py-0">
+    <section ref={section} className="relative overflow-hidden py-16 md:py-24 lg:flex lg:h-svh lg:flex-col lg:justify-center lg:py-0">
       <div className="shell mb-10 flex flex-wrap items-end justify-between gap-6 lg:mb-12">{header}</div>
       <div
         ref={track}

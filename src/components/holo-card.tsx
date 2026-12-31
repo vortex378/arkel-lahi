@@ -42,16 +42,16 @@ export function HoloCard({ cert, showSkills = false, locale = "en" }: { cert: Ce
       className="holo group relative block rounded-[1.75rem] p-px [transform-style:preserve-3d]"
     >
       <span className="holo-border" aria-hidden="true" />
-      <div className="relative overflow-hidden rounded-[calc(1.75rem-1px)] bg-[linear-gradient(160deg,#0f1838,#070c1c_60%)] p-7 md:p-9">
+      <div className="relative overflow-hidden rounded-[calc(1.75rem-1px)] bg-[linear-gradient(160deg,#0f1838,#070c1c_60%)] p-6 md:p-9">
         <span className="holo-sheen" aria-hidden="true" />
         <span className="holo-glare" aria-hidden="true" />
         <div className="relative flex items-start justify-between gap-6">
-          <Seal className="h-14 w-14 drop-shadow-[0_0_18px_rgb(88_230_255/0.6)]" />
+          <Seal className="h-12 w-12 md:h-14 md:w-14 drop-shadow-[0_0_18px_rgb(88_230_255/0.6)]" />
           <span className="chip !border-[rgb(88_230_255/0.35)] !text-cyan">Exam {cert.exam}</span>
         </div>
-        <p className="relative mt-8 text-[0.95rem] text-mist">Microsoft Certified</p>
+        <p className="relative mt-5 text-[0.95rem] text-mist md:mt-8">Microsoft Certified</p>
         <h3 className="heading relative mt-1 text-[clamp(1.6rem,2.6vw,2.3rem)]">{cert.name}</h3>
-        <dl className="relative mt-8 grid grid-cols-2 gap-x-6 gap-y-4 text-[0.95rem]">
+        <dl className="relative mt-5 grid grid-cols-2 gap-x-4 gap-y-4 text-[0.88rem] max-md:[&_dd]:whitespace-nowrap md:mt-8 md:gap-x-6 md:text-[0.95rem]">
           <div>
             <dt className="text-[0.8rem] text-dim">{t.earned}</dt>
             <dd className="mt-0.5">{date(cert.issued)}</dd>
@@ -74,7 +74,7 @@ export function HoloCard({ cert, showSkills = false, locale = "en" }: { cert: Ce
             ))}
           </ul>
         )}
-        <span className="relative mt-8 inline-flex items-center gap-2 font-[620] text-ink">
+        <span className="relative mt-6 inline-flex md:mt-8 items-center gap-2 font-[620] text-ink">
           <span className="link-glow">{t.cta}</span>
           <Arrow className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           <span className="sr-only">(opens in a new tab)</span>

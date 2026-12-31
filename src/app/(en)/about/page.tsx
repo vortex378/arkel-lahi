@@ -96,7 +96,7 @@ export default function AboutPage() {
       </section>
 
       {/* Manifesto: read along as you scroll */}
-      <section className="shell py-24 md:py-40" aria-label="How I work">
+      <section className="shell py-16 md:py-40" aria-label="How I work">
         <p data-words className="heading max-w-[26ch] text-[clamp(1.9rem,4.3vw,3.9rem)] leading-[1.12]">
           {manifesto}
         </p>
@@ -142,7 +142,7 @@ export default function AboutPage() {
           <div className="absolute inset-0 bg-[linear-gradient(rgb(140_165_255/0.06)_1px,transparent_1px),linear-gradient(90deg,rgb(140_165_255/0.06)_1px,transparent_1px)] bg-[size:44px_44px] [mask-image:radial-gradient(ellipse_80%_70%_at_50%_40%,#000,transparent)]" />
           <div style={glowBox("255 122 69", 0.11, "60rem", { left: "-25rem", top: "calc(33% - 15rem)" })} />
         </div>
-        <div className="shell grid gap-12 py-24 md:py-32 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+        <div className="shell grid gap-12 py-16 md:py-32 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
           <div className="lg:sticky lg:top-[clamp(6rem,14svh,9rem)] lg:self-start">
             <p data-reveal className="kicker">
               {service.academy}, graduating {service.graduation}
