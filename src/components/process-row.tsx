@@ -55,7 +55,7 @@ export function ProcessRow({ steps }: { steps: Step[] }) {
   return (
     <section ref={section} className="relative isolate overflow-hidden border-y border-[rgb(140_165_255/0.12)] bg-[rgb(6_10_23/0.6)]" aria-labelledby="process">
       <div aria-hidden="true" className="pointer-events-none absolute left-1/2 -top-[7.5rem] -z-10 h-[35rem] w-[75rem] -translate-x-1/2" style={{ background: glow("76 141 255", 0.16) }} />
-      <div className="shell py-24 md:py-32">
+      <div className="shell py-16 md:py-32">
         <h2 id="process" data-split className="heading text-[clamp(2.4rem,5vw,4.2rem)]">
           How it works
         </h2>

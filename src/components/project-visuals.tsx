@@ -8,7 +8,7 @@ const H = 420
 
 function Frame({ accent, url, children }: { accent: string; url: string; children: ReactNode }) {
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="block h-full w-full" fontFamily="inherit" aria-hidden="true" style={{ "--accent": accent } as CSSProperties}>
+    <svg viewBox={`0 0 ${W} ${H}`} data-mock={url} className="mock block h-full w-full" fontFamily="inherit" aria-hidden="true" style={{ "--accent": accent } as CSSProperties}>
       <defs>
         <radialGradient id={`glow-${url}`} cx="80%" cy="0%" r="90%">
           <stop offset="0" stopColor={accent} stopOpacity="0.32" />
@@ -303,13 +303,14 @@ export function RoutePulseVisual() {
           style={{ offsetPath: `path('M${x + 34} ${y} L${xs[i + 1] - 34} ${y}')`, animationDelay: `${i * 0.45}s` } as CSSProperties}
         />
       ))}
+      {/* Behind the nodes, or the pulse covers the "Kafka" label. */}
+      <rect x={xs[2] - 40} y={y - 32} width="80" height="64" rx="18" fill={green} opacity="0.25" filter="url(#blur-routepulse.dev)" className="vis-pulse" />
       {nodes.map((n, i) => (
         <g key={n} transform={`translate(${xs[i] - 34} ${y - 26})`}>
           <rect width="68" height="52" rx="14" fill={green} fillOpacity={i === 2 ? 0.16 : 0.06} stroke={green} strokeOpacity={i === 2 ? 0.8 : 0.35} />
           <text x="34" y="31" textAnchor="middle" fontSize="11.5" fontWeight="640" fill="#eef1fb">{n}</text>
         </g>
       ))}
-      <rect x={xs[2] - 40} y={y - 32} width="80" height="64" rx="18" fill={green} opacity="0.25" filter="url(#blur-routepulse.dev)" className="vis-pulse" />
       <g transform="translate(32 220)">
         <rect width="576" height="168" rx="16" fill="#000000" fillOpacity="0.35" stroke="#8ca5ff" strokeOpacity="0.12" />
         {[

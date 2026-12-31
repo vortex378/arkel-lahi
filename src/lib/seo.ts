@@ -4,6 +4,18 @@ import { languageAlternates, localeOf } from "@/lib/i18n"
 
 export const site = person.site
 
+/**
+ * The link-preview picture. Next replaces a parent's openGraph object with the page's own, so the
+ * opengraph-image file is not inherited: every page has to name it, or shared links show no image.
+ */
+export const shareImage = {
+  url: "/opengraph-image",
+  width: 1200,
+  height: 630,
+  type: "image/png",
+  alt: "Arkel Lahi, software engineer in Tirana, Albania. Microsoft Certified in Azure AI",
+}
+
 // Stable identifiers so every page's JSON-LD refers to the same entities.
 export const ids = {
   person: `${site}/#person`,
@@ -38,10 +50,11 @@ export function pageMeta({ title, description, path, absoluteTitle, type = "webs
       title,
       description,
       locale: locale === "sq" ? "sq_AL" : "en_US",
+      images: [shareImage],
       alternateLocale: languages ? [locale === "sq" ? "en_US" : "sq_AL"] : undefined,
       ...(type === "article" ? { publishedTime, modifiedTime, authors: [site] } : {}),
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: { card: "summary_large_image", title, description, images: [shareImage] },
     ...(noindex ? { robots: { index: false, follow: true } } : {}),
   }
 }

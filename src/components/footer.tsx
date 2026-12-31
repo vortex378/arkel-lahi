@@ -19,7 +19,7 @@ export function Footer({ locale = "en" }: { locale?: Locale }) {
 
       <div className="shell pb-10">
         <FooterCta contactHref={t.contactHref}>
-          <div className="pb-24 pt-24 md:pt-32" data-play>
+          <div className="pb-16 pt-16 md:pb-24 md:pt-32" data-play>
             <p className="kicker">{f.kicker}</p>
             <h2 data-split className="display lit mt-6 max-w-[14ch] text-[clamp(3rem,8.5vw,7.5rem)]">
               {f.title}
@@ -37,8 +37,8 @@ export function Footer({ locale = "en" }: { locale?: Locale }) {
           <div aria-hidden="true" className="border-t border-[rgb(140_165_255/0.12)]" />
         </FooterCta>
 
-        <div className="grid gap-12 pt-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          <div>
+        <div className="grid grid-cols-[2fr_3fr] gap-x-6 gap-y-10 pt-12 sm:grid-cols-2 sm:gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div className="max-sm:col-span-2">
             <Link href={homeHref} className="inline-flex items-center gap-3" aria-label={`${person.name}, ${t.home}`}>
               <Monogram size={44} />
               <span className="text-lg font-[700] [font-stretch:110%]">{person.name}</span>
@@ -75,15 +75,15 @@ export function Footer({ locale = "en" }: { locale?: Locale }) {
               ))}
             </ul>
           </nav>
-          <div>
+          <div className="max-sm:col-span-2">
             <p className="text-sm font-[600] text-dim">{f.elsewhere}</p>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-4 space-y-2.5 max-sm:grid max-sm:grid-cols-[2fr_3fr] max-sm:gap-x-6 max-sm:gap-y-2.5 max-sm:space-y-0">
               <li>
                 <a className="link-glow text-mist" href={person.linkedin} target="_blank" rel="noopener noreferrer">
                   LinkedIn
                 </a>
               </li>
-              <li>
+              <li className="max-sm:order-1">
                 <a className="link-glow text-mist" href={person.github} target="_blank" rel="noopener noreferrer">
                   GitHub
                 </a>
@@ -93,7 +93,7 @@ export function Footer({ locale = "en" }: { locale?: Locale }) {
                   {f.studioInstagram}
                 </a>
               </li>
-              <li>
+              <li className="max-sm:order-2">
                 <a className="link-glow text-mist" href={`mailto:${person.email}`}>
                   {person.email}
                 </a>
@@ -102,7 +102,7 @@ export function Footer({ locale = "en" }: { locale?: Locale }) {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-3 text-sm text-dim sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex items-center justify-between gap-3 text-sm text-dim sm:mt-16">
           <p>© 2026 {person.name}</p>
           <p>{person.location}</p>
         </div>

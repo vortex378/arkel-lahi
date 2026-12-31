@@ -31,7 +31,7 @@ export default function HomeSq() {
 
       <Suspense>
         {/* Certifikimet */}
-        <section className="cv-auto relative isolate overflow-hidden py-28 md:py-40" aria-labelledby="creds">
+        <section className="cv-auto relative isolate overflow-hidden py-16 md:py-40" aria-labelledby="creds">
           <div className="shell">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
@@ -46,7 +46,7 @@ export default function HomeSq() {
                 Të gjitha certifikimet
               </Link>
             </div>
-            <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div className="mt-9 md:mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
               {microsoftCerts.map((c) => (
                 <div key={c.credentialId} data-reveal className="min-w-0">
                   <HoloCard cert={c} locale="sq" />
@@ -75,7 +75,7 @@ export default function HomeSq() {
 
       <Suspense>
         {/* Projektet */}
-        <section className="shell cv-auto py-24 md:py-36" aria-labelledby="work">
+        <section className="shell cv-auto py-16 md:py-36" aria-labelledby="work">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h2 id="work" data-split className="heading max-w-[18ch] text-[clamp(2.4rem,5vw,4.4rem)]">
               Produkte me demo të gjalla dhe kod të hapur.
@@ -84,10 +84,10 @@ export default function HomeSq() {
               Të gjitha projektet
             </Link>
           </div>
-          <ul className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-9 md:mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((p) => (
               <li key={p.slug} data-reveal>
-                <Link href={`/work/${p.slug}`} className="spot group flex h-full flex-col p-7" style={spot("76 141 255")}>
+                <Link href={`/work/${p.slug}`} className="spot group flex h-full flex-col p-6 md:p-7" style={spot("76 141 255")}>
                   <span className="text-[0.9rem] text-mist">{projectsSq[p.slug]?.kind ?? p.kind}</span>
                   <span className="heading mt-1 text-[1.7rem]">{p.name}</span>
                   <span className="mt-3 text-mist">{projectsSq[p.slug]?.line ?? p.summary}</span>
@@ -104,19 +104,19 @@ export default function HomeSq() {
 
       <Suspense>
         {/* Ekspertiza */}
-        <section className="shell cv-auto py-24 md:py-36" aria-labelledby="build">
+        <section className="shell cv-auto py-16 md:py-36" aria-labelledby="build">
           <h2 id="build" data-split className="heading max-w-[20ch] text-[clamp(2.4rem,5vw,4.4rem)]">
             Nga databaza te pikseli i fundit, me AI aty ku ndihmon.
           </h2>
-          <div className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2">
+          <div className="mt-9 md:mt-14 grid grid-cols-1 gap-5 md:grid-cols-2">
             {capabilitiesSq.map((c) => (
-              <article key={c.title} data-reveal className="spot min-w-0 p-7 md:p-9">
+              <article key={c.title} data-reveal className="spot min-w-0 p-6 md:p-9">
                 <h3 className="heading text-[1.7rem]">{c.title}</h3>
                 <p className="mt-3 max-w-xl text-mist">{c.body}</p>
               </article>
             ))}
           </div>
-          <nav aria-label="Specializimet" className="mt-12 flex flex-wrap gap-3">
+          <nav aria-label="Specializimet" className="pill-grid mt-9 md:mt-12">
             {specializationsSq.map((l) => (
               <Link key={l.href} href={l.href} data-reveal className="btn-ghost">
                 {l.label}
@@ -128,7 +128,7 @@ export default function HomeSq() {
 
       <Suspense>
         {/* Faqet aktive */}
-        <section className="shell cv-auto py-24 md:py-36" aria-labelledby="live">
+        <section className="shell cv-auto py-16 md:py-36" aria-labelledby="live">
           <div className="grid gap-x-10 gap-y-6 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:items-end">
             <h2 id="live" data-split className="heading max-w-[16ch] text-[clamp(2.4rem,5vw,4.4rem)]">
               Aktive në internet tani.
@@ -138,13 +138,13 @@ export default function HomeSq() {
               rregullova, i përshpejtova ose i rikthyeva online.
             </p>
           </div>
-          <h3 data-reveal className="mt-16 text-[0.95rem] font-[600] text-mist">
+          <h3 data-reveal className="mt-10 md:mt-16 text-[0.95rem] font-[600] text-mist">
             Biznese
           </h3>
           <div className="mt-4">
             <LiveSiteList sites={liveSitesSq("business")} />
           </div>
-          <h3 data-reveal className="mt-14 text-[0.95rem] font-[600] text-mist">
+          <h3 data-reveal className="mt-10 md:mt-14 text-[0.95rem] font-[600] text-mist">
             Komunitete lojërash
           </h3>
           <div className="mt-4">
@@ -159,8 +159,8 @@ export default function HomeSq() {
 
       <Suspense>
         {/* Loja */}
-        <section className="shell cv-auto py-24 md:py-36" aria-labelledby="game">
-          <Link href={`/${game.slug}`} hrefLang="en" className="spot group relative block overflow-hidden p-8 md:p-14" style={spot("255 46 126")}>
+        <section className="shell cv-auto py-16 md:py-36" aria-labelledby="game">
+          <Link href={`/${game.slug}`} hrefLang="en" className="spot group relative block overflow-hidden p-6 md:p-14" style={spot("255 46 126")}>
             <div aria-hidden="true" className="pointer-events-none" style={glowBox("255 46 126", 0.2, "34rem", { right: "-12rem", top: "-14rem" })} />
             <p className="text-[0.98rem] font-[600] text-[#ff7fb0]">{game.name}</p>
             <h2 id="game" className="heading mt-3 max-w-[18ch] text-[clamp(2.2rem,4.6vw,4rem)]">
@@ -180,7 +180,7 @@ export default function HomeSq() {
 
       <Suspense>
         {/* Artikuj */}
-        <section className="shell cv-auto py-24 md:py-36" aria-labelledby="articles">
+        <section className="shell cv-auto py-16 md:py-36" aria-labelledby="articles">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h2 id="articles" data-split className="heading max-w-[18ch] text-[clamp(2.4rem,5vw,4.4rem)]">
               Shënime inxhinierike.
@@ -189,7 +189,7 @@ export default function HomeSq() {
               Të gjithë artikujt
             </Link>
           </div>
-          <div className="mt-12">
+          <div className="mt-9 md:mt-12">
             <JournalList locale="sq" limit={3} />
           </div>
         </section>
@@ -197,8 +197,8 @@ export default function HomeSq() {
 
       <Suspense>
         {/* Punësim */}
-        <section className="shell cv-auto pb-24 md:pb-36" aria-labelledby="hire-cta">
-          <div className="spot relative overflow-hidden p-8 md:p-14" style={spot("88 230 255")}>
+        <section className="shell cv-auto pb-16 md:pb-36" aria-labelledby="hire-cta">
+          <div className="spot relative overflow-hidden p-6 md:p-14" style={spot("88 230 255")}>
             <div aria-hidden="true" className="pointer-events-none" style={glowBox("88 230 255", 0.18, "34rem", { right: "-12rem", top: "-14rem" })} />
             <h2 id="hire-cta" data-split className="heading max-w-[20ch] text-[clamp(2.2rem,4.6vw,4rem)]">
               Kërkoni një inxhinier softueri?

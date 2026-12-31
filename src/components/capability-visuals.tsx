@@ -6,14 +6,14 @@ export function CodeVisual() {
   const s = "text-[#9ff5c8]"
   const c = "text-dim"
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-[rgb(140_165_255/0.14)] bg-[rgb(3_5_12/0.7)] font-mono text-[0.8rem] leading-[1.75] shadow-[inset_0_1px_0_rgb(255_255_255/0.05)] md:text-[0.86rem]">
+    <div className="relative overflow-hidden rounded-2xl border border-[rgb(140_165_255/0.14)] bg-[rgb(3_5_12/0.7)] font-mono text-[0.72rem] leading-[1.75] sm:text-[0.8rem] shadow-[inset_0_1px_0_rgb(255_255_255/0.05)] md:text-[0.86rem]">
       <div className="flex items-center gap-2 border-b border-[rgb(140_165_255/0.1)] px-4 py-2.5 text-[0.75rem] text-dim">
         <span className="h-2 w-2 rounded-full bg-[rgb(255_255_255/0.15)]" />
         <span className="h-2 w-2 rounded-full bg-[rgb(255_255_255/0.15)]" />
         <span className="h-2 w-2 rounded-full bg-[rgb(255_255_255/0.15)]" />
         <span className="ml-3">domain/reserve-unit.ts</span>
       </div>
-      <pre className="overflow-x-auto px-5 py-4" aria-label="Example: a business rule written as a pure function">
+      <pre className="overflow-x-auto px-4 py-4 max-sm:[mask-image:linear-gradient(90deg,#000_86%,transparent)] sm:px-5" aria-label="Example: a business rule written as a pure function">
         <code>
           <span className={c}>{"// Two agents, one unit: exactly one wins."}</span>
           {"\n"}
@@ -95,17 +95,17 @@ export function ShieldVisual() {
 export function PipelineVisual() {
   const steps = ["Push", "Build", "Unit tests", "E2E tests", "Preview", "Production"]
   return (
-    <ol className="flex flex-wrap items-center gap-x-2 gap-y-3" aria-hidden="true">
+    <ol className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:items-center sm:gap-x-2 sm:gap-y-3" aria-hidden="true">
       {steps.map((s, i) => (
         <li key={s} className="flex items-center gap-2">
           <span
-            className="pipeline-step flex items-center gap-2 rounded-full border border-[rgb(140_165_255/0.16)] bg-[rgb(255_255_255/0.03)] px-3.5 py-2 text-[0.85rem] text-mist"
+            className="pipeline-step flex w-full items-center sm:w-auto gap-2 rounded-full border border-[rgb(140_165_255/0.16)] bg-[rgb(255_255_255/0.03)] px-3.5 py-2 text-[0.85rem] text-mist"
             style={{ animationDelay: `${i * 0.55}s` }}
           >
             <span className="h-1.5 w-1.5 rounded-full bg-current" />
             {s}
           </span>
-          {i < steps.length - 1 && <span className="h-px w-4 bg-[rgb(140_165_255/0.25)]" />}
+          {i < steps.length - 1 && <span className="hidden h-px w-4 sm:block bg-[rgb(140_165_255/0.25)]" />}
         </li>
       ))}
     </ol>

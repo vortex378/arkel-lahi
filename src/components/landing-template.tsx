@@ -149,9 +149,9 @@ export function LandingTemplate({ page, locale }: { page: Landing; locale: Local
         </div>
       </section>
 
-      <nav aria-label={t.related} className="shell pb-24 md:pb-32">
+      <nav aria-label={t.related} className="shell pb-16 md:pb-32">
         <p className="text-[0.95rem] font-[600] text-mist">{t.related}</p>
-        <ul className="mt-4 flex flex-wrap gap-3">
+        <ul className="pill-grid mt-4">
           {page.related.map((r) => (
             <li key={r.href}>
               <Link href={r.href} className="btn-ghost">

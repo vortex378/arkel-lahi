@@ -165,7 +165,7 @@ export function Header({ locale = "en" }: { locale?: Locale }) {
         id="mobile-menu"
         data-lenis-prevent
         inert={!open}
-        className={`fixed inset-0 -z-10 overflow-y-auto bg-[rgb(3_5_12/0.97)] transition-[opacity,visibility] duration-500 lg:hidden ${open ? "visible opacity-100" : "invisible opacity-0"}`}
+        className={`fixed inset-0 -z-10 overflow-y-auto bg-void transition-[opacity,visibility] duration-500 lg:hidden ${open ? "visible opacity-100" : "invisible opacity-0"}`}
       >
         <div aria-hidden="true" className="pointer-events-none" style={glowBox("76 141 255", 0.25, "36rem", { right: "-14rem", top: "-2rem" })} />
         <nav aria-label="Mobile" className="shell relative pb-12 pt-32">

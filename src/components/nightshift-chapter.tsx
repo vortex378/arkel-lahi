@@ -105,7 +105,7 @@ export function NightshiftChapter() {
             {game.name} is a street racer for phones, made in Albania to take on Asphalt Legends and Need for Speed. As its
             game developer, I design, code and playtest it myself.
           </p>
-          <div className="mt-6 flex flex-wrap items-center gap-3 md:mt-8 md:gap-4">
+          <div className="btn-pair mt-6 flex flex-wrap items-center gap-3 md:mt-8 md:gap-4">
             <IntroPlayer
               id="nightshift-home"
               src={game.intro.src}

@@ -57,7 +57,7 @@ export default function Home() {
 
       <Suspense>
       {/* Trust: certifications and other proof */}
-      <section className="cv-auto relative isolate overflow-hidden py-28 md:py-40" aria-labelledby="creds">
+      <section className="cv-auto relative isolate overflow-hidden py-16 md:py-40" aria-labelledby="creds">
         <div aria-hidden="true" className="aurora pointer-events-none absolute inset-0 -z-10" data-play>
           <span className="aurora-a" />
           <span className="aurora-b" />
@@ -78,7 +78,7 @@ export default function Home() {
               All {microsoftCerts.length + otherCerts.length + courseCerts.length} credentials
             </Link>
           </div>
-          <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="mt-9 grid grid-cols-1 gap-5 md:mt-14 md:gap-6 md:grid-cols-2">
             {microsoftCerts.map((c) => (
               <div key={c.credentialId} data-reveal className="min-w-0">
                 <HoloCard cert={c} />
@@ -127,34 +127,34 @@ export default function Home() {
       <Marquee items={stackMarquee} />
 
       {/* Expertise */}
-      <section className="shell cv-auto py-24 md:py-36" aria-labelledby="build" data-play>
+      <section className="shell cv-auto py-16 md:py-36" aria-labelledby="build" data-play>
         <h2 id="build" data-split className="heading max-w-[20ch] text-[clamp(2.4rem,5vw,4.4rem)]">
           From the database to the last pixel, with AI where it helps.
         </h2>
 
-        <div className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-6">
-          <article data-reveal className="spot min-w-0 p-7 md:col-span-4 md:p-9">
+        <div className="mt-9 grid grid-cols-1 gap-5 md:mt-14 md:grid-cols-6">
+          <article data-reveal className="spot min-w-0 p-6 md:col-span-4 md:p-9">
             <h3 className="heading text-[1.7rem]">{capabilities[0].title}</h3>
             <p className="mt-3 max-w-xl text-mist">{capabilities[0].body}</p>
             <div className="mt-8">
               <CodeVisual />
             </div>
           </article>
-          <article data-reveal className="spot min-w-0 p-7 md:col-span-2 md:p-9" style={spot("139 108 255")}>
+          <article data-reveal className="spot min-w-0 p-6 md:col-span-2 md:p-9" style={spot("139 108 255")}>
             <h3 className="heading text-[1.7rem]">{capabilities[1].title}</h3>
             <p className="mt-3 text-mist">{capabilities[1].body}</p>
             <div className="mt-8">
               <ChatVisual />
             </div>
           </article>
-          <article data-reveal className="spot min-w-0 p-7 md:col-span-3 md:p-9" style={spot("60 227 138")}>
+          <article data-reveal className="spot min-w-0 p-6 md:col-span-3 md:p-9" style={spot("60 227 138")}>
             <h3 className="heading text-[1.7rem]">{capabilities[2].title}</h3>
             <p className="mt-3 text-mist">{capabilities[2].body}</p>
             <div className="mt-8">
               <ShieldVisual />
             </div>
           </article>
-          <article data-reveal className="spot min-w-0 p-7 md:col-span-3 md:p-9" style={spot("76 141 255")}>
+          <article data-reveal className="spot min-w-0 p-6 md:col-span-3 md:p-9" style={spot("76 141 255")}>
             <h3 className="heading text-[1.7rem]">{capabilities[3].title}</h3>
             <p className="mt-3 text-mist">{capabilities[3].body}</p>
             <div className="mt-8">
@@ -162,7 +162,7 @@ export default function Home() {
             </div>
           </article>
         </div>
-        <nav aria-label="Specializations" className="mt-12 flex flex-wrap gap-3">
+        <nav aria-label="Specializations" className="pill-grid mt-9 md:mt-12">
           {specializations.map((l) => (
             <Link key={l.href} href={l.href} data-reveal className="btn-ghost">
               {l.label}
@@ -174,7 +174,7 @@ export default function Home() {
 
       <Suspense>
       {/* Live sites */}
-      <section className="shell cv-auto py-24 md:py-36" aria-labelledby="live">
+      <section className="shell cv-auto py-16 md:py-36" aria-labelledby="live">
         <div className="grid gap-x-10 gap-y-6 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:items-end">
           <h2 id="live" data-split className="heading max-w-[16ch] text-[clamp(2.4rem,5vw,4.4rem)]">
             Live on the web right now.
@@ -184,11 +184,11 @@ export default function Home() {
             up and brought back online.
           </p>
         </div>
-        <h3 data-reveal className="mt-16 text-[0.95rem] font-[600] text-mist">Businesses</h3>
+        <h3 data-reveal className="mt-10 md:mt-16 text-[0.95rem] font-[600] text-mist">Businesses</h3>
         <div className="mt-4">
           <LiveSiteList sites={liveSitesFor("business")} />
         </div>
-        <h3 data-reveal className="mt-14 text-[0.95rem] font-[600] text-mist">Game communities</h3>
+        <h3 data-reveal className="mt-10 md:mt-14 text-[0.95rem] font-[600] text-mist">Game communities</h3>
         <div className="mt-4">
           <LiveSiteList sites={liveSitesFor("gaming")} />
         </div>
@@ -205,7 +205,7 @@ export default function Home() {
 
       <Suspense>
         {/* Journal */}
-        <section className="shell cv-auto py-24 md:py-36" aria-labelledby="articles">
+        <section className="shell cv-auto py-16 md:py-36" aria-labelledby="articles">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h2 id="articles" data-split className="heading max-w-[18ch] text-[clamp(2.4rem,5vw,4.4rem)]">
               Engineering notes.
@@ -214,7 +214,7 @@ export default function Home() {
               All articles
             </Link>
           </div>
-          <div className="mt-12">
+          <div className="mt-9 md:mt-12">
             <JournalList limit={3} />
           </div>
         </section>
@@ -222,8 +222,8 @@ export default function Home() {
 
       <Suspense>
       {/* Hiring */}
-      <section className="shell cv-auto py-24 md:py-36" aria-labelledby="hire-cta">
-        <div className="spot relative overflow-hidden p-8 md:p-14" style={spot("88 230 255")}>
+      <section className="shell cv-auto py-16 md:py-36" aria-labelledby="hire-cta">
+        <div className="spot relative overflow-hidden p-6 md:p-14" style={spot("88 230 255")}>
           <div aria-hidden="true" className="pointer-events-none" style={glowBox("88 230 255", 0.18, "34rem", { right: "-12rem", top: "-14rem" })} />
           <h2 id="hire-cta" data-split className="heading max-w-[20ch] text-[clamp(2.2rem,4.6vw,4rem)]">
             Hiring a software engineer?
@@ -244,9 +244,9 @@ export default function Home() {
       </section>
 
       {/* Beyond the code */}
-      <section className="shell cv-auto pb-24 md:pb-36" aria-label="More about me">
+      <section className="shell cv-auto pb-16 md:pb-36" aria-label="More about me">
         <div className="grid gap-5 md:grid-cols-2">
-          <Link href="/about" data-reveal className="spot group relative overflow-hidden p-8 md:p-10" style={spot("255 122 69")}>
+          <Link href="/about" data-reveal className="spot group relative overflow-hidden p-6 md:p-10" style={spot("255 122 69")}>
             <div aria-hidden="true" className="pointer-events-none" style={glowBox("255 122 69", 0.22, "26rem", { right: "-10rem", top: "-10rem" })} />
             <h2 className="heading text-[clamp(1.9rem,3.2vw,2.8rem)]">Officer cadet in cyber, networks and AI intelligence.</h2>
             <p className="mt-4 max-w-md text-mist">
@@ -257,7 +257,7 @@ export default function Home() {
               <Arrow className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </span>
           </Link>
-          <Link href="/studio" data-reveal className="spot group relative overflow-hidden p-8 md:p-10" style={spot("255 194 75")}>
+          <Link href="/studio" data-reveal className="spot group relative overflow-hidden p-6 md:p-10" style={spot("255 194 75")}>
             <div aria-hidden="true" className="pointer-events-none" style={glowBox("255 194 75", 0.17, "26rem", { right: "-10rem", top: "-10rem" })} />
             <h2 className="heading text-[clamp(1.9rem,3.2vw,2.8rem)]">Need a website? {studio.name} builds them.</h2>
             <p className="mt-4 max-w-md text-mist">Websites, booking and online stores for businesses in Albania and beyond.</p>

@@ -44,7 +44,7 @@ export function HomeHero({ locale = "en" }: { locale?: "en" | "sq" }) {
         <div className="absolute inset-x-0 bottom-0 h-48 bg-[linear-gradient(to_bottom,transparent,#03050c)]" />
       </div>
 
-      <div className="shell grid items-center gap-y-6 pb-14 pt-32 min-[32.5rem]:grid-cols-[minmax(0,1.4fr)_minmax(0,0.6fr)] min-[32.5rem]:gap-x-4 min-[32.5rem]:pb-16 min-[32.5rem]:pt-28 min-[43.75rem]:min-h-[100svh] min-[43.75rem]:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] min-[43.75rem]:gap-x-8 min-[43.75rem]:pb-20">
+      <div className="shell grid items-center gap-y-6 pb-10 pt-28 min-[32.5rem]:grid-cols-[minmax(0,1.4fr)_minmax(0,0.6fr)] min-[32.5rem]:gap-x-4 min-[32.5rem]:pb-16 min-[32.5rem]:pt-28 min-[43.75rem]:min-h-[100svh] min-[43.75rem]:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] min-[43.75rem]:gap-x-8 min-[43.75rem]:pb-20">
         {/* Everything in this column is in the server HTML and visible from the first paint: no fade-ins. */}
         <div data-hero-out="-22" className="relative z-10 min-w-0">
           <Link
@@ -71,7 +71,7 @@ export function HomeHero({ locale = "en" }: { locale?: "en" | "sq" }) {
             </span>
           </h1>
 
-          <p className="hero-rise mt-4 text-[1.02rem] font-[600] text-cyan [--d:0.14s] [font-stretch:108%]">{t.tagline}</p>
+          <p className="hero-rise mt-4 text-balance text-[1.02rem] font-[600] text-cyan [--d:0.14s] [font-stretch:108%]">{t.tagline}</p>
 
           <p className="hero-rise mt-5 max-w-[36rem] [--d:0.18s] text-[clamp(1.05rem,1.45vw,1.25rem)] leading-relaxed text-mist min-[32.5rem]:max-w-[90%] min-[43.75rem]:max-w-[36rem]">
             {t.intro}
